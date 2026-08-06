@@ -1,0 +1,51 @@
+[project]
+name = "finrag"
+version = "0.1.0"
+description = "Evaluation-driven RAG over S&P-500 10-K filings with deterministic guardrails"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Chiheb Bencheikh", email = "bencheikh.chiheb@gmail.com" }]
+requires-python = "==3.11.*"
+
+# Version floors here; exact pins live in the committed uv.lock (install with
+# `uv sync --frozen`). Torch is forced onto the CPU wheel index below: the
+# default PyPI torch drags ~5 GB of CUDA libraries this project never uses.
+dependencies = [
+    "docling>=2.0,<3",
+    # direct deps (not just transitive via docling) so the CPU index pin
+    # below is guaranteed to apply to the resolution
+    "torch>=2.6",
+    "torchvision>=0.21",
+    "pypdf>=5.0",
+    "tokenizers>=0.20",
+    "bm25s>=0.2",
+    "numpy>=1.26",
+    "requests>=2.32",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finrag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

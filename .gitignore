@@ -1,0 +1,23 @@
+# virtualenv / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# raw data blobs (rebuilt by `make ingest-full`; derived md + chunks ARE committed)
+data/raw/
+
+# model weights / embedding caches (never committed)
+models/
+*.safetensors
+*.onnx
+*.faiss
+data/index/
+
+# local scratch
+*.tmp
+.scratch/
