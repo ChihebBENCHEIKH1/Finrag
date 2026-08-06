@@ -138,7 +138,7 @@ class Chunker:
             "doc": self.doc,
             "seq": self.seq,
             "kind": kind,
-            "section_path": list(self.section),
+            "section_path": [s for s in self.section if s],
             "char_start": start,
             "char_end": end,
             "n_tokens": toks,

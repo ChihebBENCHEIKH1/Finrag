@@ -1,0 +1,411 @@
+=== NVDA-0263 kind=table tokens=396 section='Note 6 - Amortizable Intangible Assets' flags=none
+|                                       | Jan 25, 2026          | Jan 25, 2026             | Jan 25, 2026        | Jan 26, 2025          | Jan 26, 2025             | Jan 26, 2025        |
+|---------------------------------------|-----------------------|--------------------------|---------------------|-----------------------|--------------------------|---------------------|
+|                                       | Gross Carrying Amount | Accumulated Amortization | Net Carrying Amount | Gross Carrying Amount | Accumulated Amortization | Net Carrying Amount |
+|                                       | (In millions)         | (In millions)            | (In millions)       | (In millions)         | (In millions)            | (In millions)       |
+| Acquisition-related intangible assets | $ 5,656               | $ (2,580)                | $ 3,076             | $ 2,900               | $ (2,264)                | $ 636               |
+| Patents and licensed technology       | 528                   | (298)                    | 230                 | 449                   | (278)                    | 171                 |
+| Total intangible assets               | $ 6,184               | $ (2,878)                | $ 3,306             | $ 3,349               | $ (2,542)                | $ 807               |
+
+=== MSFT-0297 kind=table tokens=517 section='PART II Item 8' flags=none
+| (In millions) June 30,                                 | 2026       | 2025       |
+|--------------------------------------------------------|------------|------------|
+| Deferred Income Tax Assets                             |            |            |
+| Stock-based compensation expense                       | $ 945      | $ 909      |
+| Accruals, reserves, and other expenses                 | 5,509      | 5,050      |
+| Loss and credit carryforwards                          | 2,124      | 2,114      |
+| Amortization                                           | 3,843      | 4,118      |
+| Leasing liabilities                                    | 22,275     | 12,874     |
+| Unearned revenue                                       | 5,515      | 4,324      |
+| Book/tax basis differences in investments and debt     | 0          | 303        |
+| Capitalized research and development                   | 15,305     | 16,891     |
+| Other                                                  | 545        | 529        |
+| Deferred income tax assets                             | 56,061     | 47,112     |
+| Less valuation allowance                               | (1,332)    | (1,169)    |
+| Deferred income tax assets, net of valuation allowance | $ 54,729   | $ 45,943   |
+| Deferred Income Tax Liabilities                        |            |            |
+| Book/tax basis differences in investments and debt     | $ (2,972)  | $ 0        |
+| Leasing assets                                         | (21,474)   | (12,696)   |
+| Depreciation                                           | (17,675)   | (5,699)    |
+| Deferred tax on foreign earnings                       | (396)      | (1,148)    |
+| Other                                                  | (152)      | (127)      |
+| Deferred income tax liabilities                        | $ (42,669) | $ (19,670) |
+| Net deferred income tax assets                         | $ 12,060   | $ 26,273   |
+| Reported As                                            |            |            |
+| Other long-term assets                                 | $ 15,114   | $ 29,108   |
+| Long-term deferred income tax liabilities              | (3,054)    | (2,835)    |
+| Net deferred income tax assets                         | $ 12,060   | $ 26,273   |
+
+=== COST-0227 kind=table tokens=484 section='Note 11-Segment Reporting' flags=none
+|                                              | 2025      | 2024      | 2023      |
+|----------------------------------------------|-----------|-----------|-----------|
+| United States                                |           |           |           |
+| Total revenue                                | $ 200,046 | $ 184,143 | $ 176,630 |
+| Merchandise costs                            | 174,021   | 160,573   | 154,858   |
+| Selling, general and administrative expenses | 19,147    | 17,353    | 16,380    |
+| Operating income                             | $ 6,878   | $ 6,217   | $ 5,392   |
+| Canada                                       |           |           |           |
+| Total revenue                                | $ 36,923  | $ 34,874  | $ 33,056  |
+| Merchandise costs                            | 32,204    | 30,543    | 29,019    |
+| Selling, general and administrative expenses | 2,870     | 2,683     | 2,589     |
+| Operating income                             | $ 1,849   | $ 1,648   | $ 1,448   |
+| Other International                          |           |           |           |
+| Total revenue                                | $ 38,266  | $ 35,436  | $ 32,604  |
+| Merchandise costs                            | 33,661    | 31,242    | 28,709    |
+| Selling, general and administrative expenses | 2,949     | 2,774     | 2,621     |
+| Operating income                             | $ 1,656   | $ 1,420   | $ 1,274   |
+| Total                                        |           |           |           |
+| Total revenue                                | $ 275,235 | $ 254,453 | $ 242,290 |
+| Merchandise costs                            | 239,886   | 222,358   | 212,586   |
+| Selling, general and administrative expenses | 24,966    | 22,810    | 21,590    |
+| Operating income                             | 10,383    | 9,285     | 8,114     |
+| Other income (1)                             | 435       | 455       | 373       |
+| Income before income taxes                   | $ 10,818  | $ 9,740   | $ 8,487   |
+
+=== MSFT-0235 kind=table tokens=168 section='Net Recognized Gains (Losses) on Investments' flags=none
+| (In millions)                                  |         | 2025    | 2024   |
+|------------------------------------------------|---------|---------|--------|
+| Net realized gains on investments sold         | $ 125   | $ 83    | $ 18   |
+| Net unrealized gains on investments still held | 4,391   | 536     | 146    |
+| Impairments of investments                     | (152)   | (951)   | (229)  |
+| Total                                          | $ 4,364 | $ (332) | $ (65) |
+
+=== COST-0204 kind=table tokens=132 section='Summary of Stock-Based Compensation' flags=none
+|                                       | 2025   | 2024   | 2023   |
+|---------------------------------------|--------|--------|--------|
+| Stock-based compensation expense      | $ 860  | $ 818  | $ 774  |
+| Less recognized income tax benefit    | 183    | 173    | 163    |
+| Stock-based compensation expense, net | $ 677  | $ 645  | $ 611  |
+
+=== ADBE-0301 kind=table tokens=281 section='NOTE 8.\xa0\xa0GOODWILL AND OTHER INTANGIBLES' flags=none
+| (in millions)                 | Digital Media   | Digital Experience   | Publishing and Advertising   | Total Goodwill   |
+|-------------------------------|-----------------|----------------------|------------------------------|------------------|
+| Balances at December 1, 2023  | $ 3,890         | $ 8,517              | $ 398                        | $ 12,805         |
+| Foreign currency translation  | (1)             | (16)                 | -                            | (17)             |
+| Balances at November 29, 2024 | $ 3,889         | $ 8,501              | $ 398                        | $ 12,788         |
+| Acquisitions                  | 14              | -                    | -                            | 14               |
+| Foreign currency translation  | 3               | 52                   | -                            | 55               |
+| Balances at November 28, 2025 | $ 3,906         | $ 8,553              | $ 398                        | $ 12,857         |
+
+=== NVDA-0285 kind=table tokens=250 section='Notes to the Consolidated Financial Statements' flags=none
+|                                             | Jan 25, 2026   | Jan 26, 2025   |
+|---------------------------------------------|----------------|----------------|
+| Accrued and Other Current Liabilities:      | (In            | millions)      |
+| Customer program accruals                   | $ 5,318        | $ 4,880        |
+| Accrued purchase consideration              | 3,921          | 9              |
+| Product warranty                            | 2,807          | 1,290          |
+| Excess inventory purchase obligations (1)   | 2,739          | 2,095          |
+| Taxes payable                               | 2,669          | 881            |
+| Deferred revenue (2)                        | 1,379          | 837            |
+| Accrued payroll and related expenses        | 1,146          | 848            |
+| Other                                       | 1,373          | 897            |
+| Total accrued and other current liabilities | $ 21,352       | $ 11,737       |
+
+=== COST-0187 kind=table tokens=141 section='Note 5-Leases' flags=none
+|                                               | 2025   | 2024   |
+|-----------------------------------------------|--------|--------|
+| Weighted-average remaining lease term (years) |        |        |
+| Operating leases                              | 20     | 19     |
+| Finance leases                                | 25     | 23     |
+| Weighted-average discount rate                |        |        |
+| Operating leases                              | 3.05 % | 2.67 % |
+| Finance leases                                | 4.63 % | 4.59 % |
+
+=== ADBE-0159 kind=table tokens=264 section='Segment Information' flags=none
+| (dollars in millions)                                           | 2025     | 2024     | 2023     | % Change 2025-2024   | % Change 2024-2023   |
+|-----------------------------------------------------------------|----------|----------|----------|----------------------|----------------------|
+| Creative & Marketing Professionals                              | $ 16,303 | $ 14,749 | $ 13,425 | 11 %                 | 10 %                 |
+| Business Professionals & Consumers                              | 6,495    | 5,662    | 4,744    | 15 %                 | 19 %                 |
+| Total Digital Media and Digital Experience subscription revenue | $ 22,798 | $ 20,411 | $ 18,169 | 12 %                 | 12 %                 |
+
+=== AAPL-0144 kind=table tokens=620 section="CONSOLIDATED STATEMENTS OF SHAREHOLDERS' EQUITY" flags=none
+|                                                                        | Years ended        | Years ended        | Years ended        |
+|------------------------------------------------------------------------|--------------------|--------------------|--------------------|
+|                                                                        | September 27, 2025 | September 28, 2024 | September 30, 2023 |
+| Total shareholders' equity, beginning balances                         | $ 56,950           | $ 62,146           | $ 50,672           |
+| Common stock and additional paid-in capital:                           |                    |                    |                    |
+| Beginning balances                                                     | 83,276             | 73,812             | 64,849             |
+| Common stock issued                                                    | 1,498              | 1,423              | 1,346              |
+| Common stock withheld related to net share settlement of equity awards | (4,452)            | (3,993)            | (3,521)            |
+| Share-based compensation                                               | 13,246             | 12,034             | 11,138             |
+| Ending balances                                                        | 93,568             | 83,276             | 73,812             |
+| Accumulated deficit:                                                   |                    |                    |                    |
+| Beginning balances                                                     | (19,154)           | (214)              | (3,068)            |
+| Net income                                                             | 112,010            | 93,736             | 96,995             |
+| Dividends and dividend equivalents declared                            | (15,413)           | (15,218)           | (14,996)           |
+| Common stock withheld related to net share settlement of equity awards | (1,655)            | (1,612)            | (2,099)            |
+| Common stock repurchased                                               | (90,052)           | (95,846)           | (77,046)           |
+| Ending balances                                                        | (14,264)           | (19,154)           | (214)              |
+| Accumulated other comprehensive loss:                                  |                    |                    |                    |
+| Beginning balances                                                     | (7,172)            | (11,452)           | (11,109)           |
+| Other comprehensive income/(loss)                                      | 1,601              | 4,280              | (343)              |
+| Ending balances                                                        | (5,571)            | (7,172)            | (11,452)           |
+| Total shareholders' equity, ending balances                            | $ 73,733           | $ 56,950           | $ 62,146           |
+| Dividends and dividend equivalents declared per share or RSU           | $ 1.02             | $ 0.98             | $ 0.94             |
+
+=== COST-0113 kind=table tokens=134 section='INDEX TO CONSOLIDATED FINANCIAL STATEMENTS' flags=none
+|                                                          |   Page |
+|----------------------------------------------------------|--------|
+| Reports of Independent Registered Public Accounting Firm |     34 |
+| Consolidated Statements of Income                        |     37 |
+| Consolidated Statements of Comprehensive Income          |     38 |
+| Consolidated Balance Sheets                              |     39 |
+| Consolidated Statements of Equity                        |     40 |
+| Consolidated Statements of Cash Flows                    |     41 |
+| Notes to Consolidated Financial Statements               |     42 |
+
+=== MSFT-0258 kind=table tokens=282 section='PART II Item 8' flags=none
+| (In millions) Year Ended June 30,                                                   | 2026   | 2025   | 2024   |
+|-------------------------------------------------------------------------------------|--------|--------|--------|
+| Designated as Fair Value Hedging Instruments                                        |        |        |        |
+| Interest rate contracts                                                             |        |        |        |
+| Derivatives                                                                         | $ (5)  | $ 5    | $ (23) |
+| Hedged items                                                                        | (25)   | (45)   | (25)   |
+| Designated as Cash Flow Hedging Instruments                                         |        |        |        |
+| Foreign exchange contracts Amount reclassified from accumulated other comprehensive | (63)   | 103    | (48)   |
+| Not Designated as Hedging Instruments                                               |        |        |        |
+| Foreign exchange contracts                                                          | 592    | (938)  | 367    |
+| Equity contracts                                                                    | 1,864  | (266)  | (177)  |
+| Other contracts                                                                     | (1)    | 21     | (15)   |
+
+=== MSFT-0303 kind=table tokens=262 section='Uncertain Tax Positions' flags=none
+| (In millions)                                           |          |          |          |
+|---------------------------------------------------------|----------|----------|----------|
+| Beginning unrecognized tax benefits                     | $ 24,729 | $ 22,760 | $ 17,120 |
+| Decreases related to settlements                        | (221)    | (240)    | (76)     |
+| Increases for tax positions related to the current year | 1,517    | 2,066    | 1,903    |
+| Increases for tax positions related to prior years      | 263      | 468      | 4,289    |
+| Decreases for tax positions related to prior years      | (404)    | (300)    | (464)    |
+| Decreases due to lapsed statutes of limitations         | (53)     | (25)     | (12)     |
+| Ending unrecognized tax benefits                        | $ 25,831 | $ 24,729 | $ 22,760 |
+
+=== COST-0127 kind=table tokens=255 section='CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (amounts in millions)' flags=none
+|                                                        | 52 Weeks Ended August 31, 2025   | 52 Weeks Ended September 1, 2024   | 53 Weeks Ended September 3, 2023   |
+|--------------------------------------------------------|----------------------------------|------------------------------------|------------------------------------|
+| NET INCOME                                             | $ 8,099                          | $ 7,367                            | $ 6,292                            |
+| Foreign-currency translation adjustment and other, net | 58                               | (23)                               | 24                                 |
+| COMPREHENSIVE INCOME                                   | $ 8,157                          | $ 7,344                            | $ 6,316                            |
+
+=== NVDA-0197 kind=table tokens=442 section='Item\xa015. Exhibits and Financial Statement Schedules' flags=none
+|        |                                                                                                                                                |   Page |
+|--------|------------------------------------------------------------------------------------------------------------------------------------------------|--------|
+| (a) 1. | Financial Statements                                                                                                                           |        |
+|        | Report of Independent Registered Public Accounting Firm (PCAOB ID: 238)                                                                        |     49 |
+|        | Consolidated Statements of Income for the years ended January 25, 2026, January 26, 2025, and January 28, 2024                                 |     51 |
+|        | Consolidated Statements of Comprehensive Income for the years ended January 25, 2026, January 26, 2025, and January 28, 2024                   |     52 |
+|        | Consolidated Balance Sheets as of January 25, 2026 and January 26, 2025                                                                        |     53 |
+|        | Consolidated Statements of Shareholders' Equity for the years ended January 25, 2026, January 26, 2025, and January 28, 2024                   |     54 |
+|        | Consolidated Statements of Cash Flows for the years ended January 25, 2026, January 26, 2025, and January 28, 2024                             |     55 |
+|        | Notes to the Consolidated Financial Statements                                                                                                 |     56 |
+| 2.     | Financial Statement Schedule                                                                                                                   |        |
+|        | Schedule II Valuation and Qualifying Accounts for the years ended January 25, 2026, January 26, 2025, and January 28, 2024                     |     81 |
+| 3.     | Exhibits                                                                                                                                       |        |
+|        | The exhibits listed in the accompanying index to exhibits are filed or incorporated by reference as a part of this Annual Report on Form 10-K. |     82 |
+
+=== MSFT-0038 kind=table tokens=194 section='INFORMATION ABOUT OUR EXECUTIVE OFFICERS' flags=none
+| Name              |   Age | Position with the Company                                  |
+|-------------------|-------|------------------------------------------------------------|
+| Satya Nadella     |    58 | Chairman and Chief Executive Officer                       |
+| Judson B. Althoff |    53 | Chief Executive Officer, Microsoft Commercial Business     |
+| Amy L. Coleman    |    54 | Executive Vice President and Chief Human Resources Officer |
+| Amy E. Hood       |    54 | Executive Vice President and Chief Financial Officer       |
+| Takeshi Numoto    |    55 | Executive Vice President and Chief Marketing Officer       |
+| Bradford L. Smith |    67 | Vice Chair and President                                   |
+
+=== MSFT-0282 kind=table tokens=111 section='PART II Item 8' flags=none
+| (In millions)        |          |
+|----------------------|----------|
+| Year Ending June 30, |          |
+| 2027                 | $ 3,097  |
+| 2028                 | 2,141    |
+| 2029                 | 1,944    |
+| 2030                 | 1,477    |
+| 2031                 | 1,128    |
+| Thereafter           | 8,822    |
+| Total                | $ 18,609 |
+
+=== ADBE-0216 kind=table tokens=466 section='(In millions)' flags=none
+|                                                                                            | Years Ended         | Years Ended         | Years Ended         |
+|--------------------------------------------------------------------------------------------|---------------------|---------------------|---------------------|
+|                                                                                            | November 28, 2025   | November 29, 2024   | December 1, 2023    |
+|                                                                                            | Increase/(Decrease) | Increase/(Decrease) | Increase/(Decrease) |
+| Net income                                                                                 | $ 7,130             | $ 5,560             | $ 5,428             |
+| Other comprehensive income (loss), net of taxes:                                           |                     |                     |                     |
+| Available-for-sale securities:                                                             |                     |                     |                     |
+| Unrealized gains / losses on available-for-sale securities                                 | 1                   | 11                  | 24                  |
+| Reclassification adjustment for recognized gains / losses on available-for-sale securities | -                   | -                   | 5                   |
+| Net increase (decrease) from available-for-sale securities                                 | 1                   | 11                  | 29                  |
+| Derivatives designated as hedging instruments:                                             |                     |                     |                     |
+| Unrealized gains / losses on derivative instruments                                        | (132)               | 89                  | (12)                |
+| Reclassification adjustment for realized gains / losses on derivative instruments          | 7                   | 17                  | (31)                |
+| Net increase (decrease) from derivatives designated as hedging instruments                 | (125)               | 106                 | (43)                |
+| Foreign currency translation adjustments                                                   | 80                  | (33)                | 22                  |
+| Other comprehensive income (loss), net of taxes                                            | (44)                | 84                  | 8                   |
+| Total comprehensive income, net of taxes                                                   | $ 7,086             | $ 5,644             | $ 5,436             |
+
+=== NVDA-0310 kind=table tokens=305 section='Note 13 - Income Taxes' flags=none
+|                        | Year Ended    | Year Ended    | Year Ended    |
+|------------------------|---------------|---------------|---------------|
+|                        | Jan 25, 2026  | Jan 26, 2025  | Jan 28, 2024  |
+|                        | (In millions) | (In millions) | (In millions) |
+| Current income taxes:  |               |               |               |
+| Federal                | $ 19,039      | $ 14,032      | $ 5,710       |
+| State                  | 1,218         | 892           | 335           |
+| Foreign                | 2,550         | 699           | 502           |
+| Total current          | 22,807        | 15,623        | 6,547         |
+| Deferred income taxes: |               |               |               |
+| Federal                | (1,364)       | (4,515)       | (2,499)       |
+| State                  | (885)         | (242)         | (206)         |
+| Foreign                | 825           | 280           | 216           |
+| Total deferred         | (1,424)       | (4,477)       | (2,489)       |
+| Income tax expense     | $ 21,383      | $ 11,146      | $ 4,058       |
+
+=== AAPL-0208 kind=table tokens=104 section='Term Debt' flags=none
+| 2026                      | $ 12,393   |
+|---------------------------|------------|
+| 2027                      | 10,078     |
+| 2028                      | 9,300      |
+| 2029                      | 5,235      |
+| 2030                      | 4,972      |
+| Thereafter                | 49,303     |
+| Total term debt principal | $ 91,281   |
+
+=== ADBE-0218 kind=table tokens=972 section='(In millions)' flags=none
+|                                                              | Common Stock   | Common Stock   | Additional Paid-In   | Retained   | Accumulated Other Comprehensive   | Treasury Stock   | Treasury Stock   |          |
+|--------------------------------------------------------------|----------------|----------------|----------------------|------------|-----------------------------------|------------------|------------------|----------|
+|                                                              | Shares         | Amount         | Capital              | Earnings   | Income (Loss)                     | Shares           | Amount           | Total    |
+| Balances at December 2, 2022                                 | 601            | -              | $ 9,868              | $ 28,319   | $ (293)                           | (139)            | $ (23,843)       | $ 14,051 |
+| Net income                                                   | -              | -              | -                    | 5,428      | -                                 | -                | -                | 5,428    |
+| Other comprehensive income (loss), net of taxes              | -              | -              | -                    | -          | 8                                 | -                | -                | 8        |
+| Re-issuance of treasury stock under stock compensation plans | -              | -              | -                    | (401)      | -                                 | 5                | 126              | (275)    |
+| Repurchases of common stock                                  | -              | -              | -                    | -          | -                                 | (12)             | (4,414)          | (4,414)  |
+| Stock-based compensation                                     | -              | -              | 1,718                | -          | -                                 | -                | -                | 1,718    |
+| Value of shares in deferred compensation plan                | -              | -              | -                    | -          | -                                 | -                | 2                | 2        |
+| Balances at December 1, 2023                                 | 601            | -              | $ 11,586             | $ 33,346   | $ (285)                           | (146)            | $ (28,129)       | $ 16,518 |
+| Net income                                                   | -              | -              | -                    | 5,560      | -                                 | -                | -                | 5,560    |
+| Other comprehensive income (loss), net of taxes              | -              | -              | -                    | -          | 84                                | -                | -                | 84       |
+| Re-issuance of treasury stock under stock compensation plans | -              | -              | -                    | (436)      | -                                 | 4                | 120              | (316)    |
+| Repurchases of common stock                                  | -              | -              | -                    | -          | -                                 | (18)             | (9,574)          | (9,574)  |
+| Stock-based compensation                                     | -              | -              | 1,833                | -          | -                                 | -                | -                | 1,833    |
+| Balances at November 29, 2024                                | 601            | -              | $ 13,419             | $ 38,470   | $ (201)                           | (160)            | $ (37,583)       | $ 14,105 |
+| Net income                                                   | -              | -              | -                    | 7,130      | -                                 | -                | -                | 7,130    |
+| Other comprehensive income (loss), net of taxes              | -              | -              | -                    | -          | (44)                              | -                | -                | (44)     |
+| Re-issuance of treasury stock under stock compensation plans | -              | -              | -                    | (246)      | -                                 | 3                | 119              | (127)    |
+| Repurchases of common stock                                  | -              | -              | -                    | -          | -                                 | (31)             | (11,386)         | (11,386) |
+| Stock-based compensation                                     | -              | -              | 1,942                | -          | -                                 | -                | -                | 1,942    |
+| Value of shares in deferred compensation plan                | -              | -              | -                    | -          | -                                 | -                | 3                | 3        |
+| Balances at November 28, 2025                                | 601            | -              | $ 15,361             | $ 45,354   | $ (245)                           | (188)            | $ (48,847)       | $ 11,623 |
+
+=== ADBE-0339 kind=table tokens=153 section='NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Continued)' flags=none
+| (in millions)              | 2025    | 2024    | 2023    |
+|----------------------------|---------|---------|---------|
+| Cost of revenue            | $ 122   | $ 117   | $ 115   |
+| Research and development   | 1,010   | 932     | 874     |
+| Sales and marketing        | 557     | 535     | 495     |
+| General and administrative | 253     | 249     | 234     |
+| Total (1)                  | $ 1,942 | $ 1,833 | $ 1,718 |
+
+=== ADBE-0269 kind=table tokens=402 section='NOTE 3.\xa0\xa0CASH, CASH EQUIVALENTS AND SHORT-TERM INVESTMENTS' flags=none
+| (in millions)                                           | Amortized Cost   | Unrealized Gains   | Unrealized Losses   | Estimated Fair Value   |
+|---------------------------------------------------------|------------------|--------------------|---------------------|------------------------|
+| Current assets:                                         |                  |                    |                     |                        |
+| Cash                                                    | $ 711            | $ -                | $ -                 | $ 711                  |
+| Cash equivalents:                                       |                  |                    |                     |                        |
+| Corporate debt securities                               | 928              | -                  | -                   | 928                    |
+| Money market funds                                      | 3,607            | -                  | -                   | 3,607                  |
+| Time deposits                                           | 85               | -                  | -                   | 85                     |
+| U.S. Treasury securities                                | 100              | -                  | -                   | 100                    |
+| Total cash equivalents                                  | 4,720            | -                  | -                   | 4,720                  |
+| Total cash and cash equivalents                         | 5,431            | -                  | -                   | 5,431                  |
+| Short-term fixed income securities:                     |                  |                    |                     |                        |
+| Corporate debt securities                               | 914              | -                  | -                   | 914                    |
+| U.S. Treasury securities                                | 250              | -                  | -                   | 250                    |
+| Total short-term investments                            | 1,164            | -                  | -                   | 1,164                  |
+| Total cash, cash equivalents and short-term investments | $ 6,595          | $ -                | $ -                 | $ 6,595                |
+
+=== NVDA-0274 kind=table tokens=98 section='Notes to the Consolidated Financial Statements' flags=none
+|                    | Jan 25, 2026 (In millions)   |
+|--------------------|------------------------------|
+| Less than one year | $ 20,427                     |
+| Due in 1 - 5 years | 19,093                       |
+| Total              | $ 39,520                     |
+
+=== NVDA-0069 kind=text tokens=230 section='Adverse economic conditions may harm our business.' flags=none
+Adverse developments affecting financial institutions, such as bank failures or instability, or concerns or speculation about similar events or  risks,  could  lead  to  market-wide  liquidity  problems  and  other  disruptions,  which  could  impact  our  customers'  ability  to  fulfill  their payment obligations to us, our vendors' ability to fulfill their contractual obligations to us, or our ability to fulfill our own obligations.
+
+Additionally,  we  maintain  a  portfolio  of  liquid  investments  for  cash  management  purposes,  including  various  holdings,  types,  and maturities. These investments are subject to general credit, liquidity, market and interest rate risks, which may be exacerbated by market downturns  or  events  that  affect  global  financial  markets,  as  described  above. A  majority  of  our  investment  portfolio  comprises  USG securities. A decline in global financial markets for long periods or a downgrade of the USG credit rating due to an actual or threatened default on government debt could result in higher interest rates, a decline in the value of the U.S. dollar, reduced market liquidity or other adverse  conditions.  These  factors  could  cause  an  unrealized  or  realized  loss  position  in  our  investments  or  require  us  to  record impairment charges.
+
+=== ADBE-0231 kind=text tokens=246 section='Judgments' flags=none
+Our contracts with customers may include promises to transfer multiple products and services. Determining whether products and services are distinct performance obligations to be accounted for separately or combined as part of a single performance obligation may require significant judgment, primarily for our solutions that include both on-premise and/or on-device software licenses and cloud services. We have concluded that certain subscription offerings, which include both on-premise/on-device software licenses and cloud services,  represent  a  single,  highly  integrated  performance  obligation.  This  conclusion  reflects  the  high  degree  of  integration, interdependency and interrelation between the software and the cloud services, such that customers receive the intended benefit only when these components operate together. The nature of our promise to customers is to deliver a complete end-to-end solution, and the intended functionality and workflow efficiencies cannot be obtained from either the software or the cloud services on a standalone basis. Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided.
+
+Standalone selling price is established by maximizing the amount of observable inputs, primarily actual historical selling prices for performance obligations where available, and includes consideration of factors such as go-to-market model and
+
+=== COST-0138 kind=text tokens=91 section='Use of Estimates' flags=none
+The  preparation  of  financial  statements  in  conformity  with  U.S.  GAAP  requires  management  to  make  estimates  and assumptions that affect the reported amounts of assets and liabilities and the disclosure of contingent assets and liabilities at the date of the financial statements and the reported amounts of revenues and expenses during the reporting period. These estimates and assumptions take into account historical and forward-looking factors that the Company believes are reasonable. Actual results could differ from those estimates and assumptions.
+
+=== NVDA-0029 kind=text tokens=441 section='Sales and Marketing' flags=none
+Our  worldwide  sales  and  marketing  strategy  is  key  to  achieving  our  objective  of  providing  markets  with  our  high-performance  and efficient  computing  platforms  and  software.  Our  sales  and  marketing  teams,  located  across  our  global  markets,  work  closely  with customers  and  various  industry  ecosystems  through  our  partner  network.  Our  partner  network  incorporates  global,  regional  and specialized  CSPs,  OEMs,  ODMs,  ISVs,  global  system  integrators,  add-in  board  manufacturers,  or  AIBs,  distributors,  automotive manufacturers and tier-1 automotive suppliers, and other ecosystem participants.
+
+Members  of  our  sales  team  have  technical  expertise  and  product  and  industry  knowledge.  We  also  employ  a  team  of  application engineers and solution architects to provide pre-sales assistance to our partner network in designing, testing, and qualifying system designs that incorporate our platforms. For example, our solution architects work with CSPs to provide pre-sales assistance to enable our customers to optimize their hardware and software infrastructure for generative and agentic AI and LLM training and deployment. They also work with foundation model and enterprise software developers to enable our customers to optimize the training and finetuning of their models and services, and with enterprise end-users, often in collaboration with their global system integrator of choice, to fine-tune models and build AI applications. We believe that the depth and quality of our design support are key to improving our partner network's time-to-market, maintaining a high level of customer satisfaction, and fostering relationships that encourage our customers and partner network to use the next generation of our products within each platform.
+
+To  encourage  the  development  of  applications  optimized  for  our  platforms  and  software,  we  seek  to  establish  and  maintain  strong relationships in the software development community. Engineering and marketing personnel engage with key software developers to promote and discuss our platforms, as well as to ascertain individual product requirements and solve technical problems. Our developer program supports the development of AI frameworks, SDKs, and APIs for software applications and game titles that are optimized for our platforms. Our Deep Learning Institute provides in-person and online training for developers in industries and organizations around the world to build AI and accelerated computing applications that leverage our platforms.
+
+=== ADBE-0030 kind=text tokens=56 section='Adobe Illustrator' flags=none
+Adobe Illustrator  is  our  industry-standard  vector  graphics  app  used  worldwide  by  designers  of  all  types  who  want  to  create digital graphics and illustrations for all kinds of media-print, web, interactive, video and mobile-from web and mobile graphics to product packaging to book illustrations and billboards.
+
+=== NVDA-0254 kind=text tokens=155 section='Amended and Restated 2012 Employee Stock Purchase Plan' flags=none
+Employees who participate in the NVIDIA Corporation Amended and Restated 2012 Employee Stock Purchase Plan, or as most recently amended and restated, the 2012 Plan, may have up to 25% of their earnings withheld to purchase shares of common stock. The Board may  decrease  this  percentage  at  its  discretion.  Each  offering  period  is  about  24  months,  divided  into  four  purchase  periods  of  six months. The price of common stock purchased under our 2012 Plan will be equal to 85% of the lower of the fair market value of the common stock on the commencement date of each offering period or the fair market value of the common stock on each purchase date within the offering. As of January 25, 2026, we had 2.2 billion shares reserved for future issuance under the 2012 Plan.
+
+=== AAPL-0156 kind=text tokens=15 section='Inventories' flags=none
+Inventories are measured using the first-in, first-out method.
+
+=== COST-0081 kind=text tokens=264 section='Net Sales' flags=none
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+(1) Comparable sales for 2024 were calculated using comparable retail weeks.
+
+Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales  of  $14,788  or  6%.  Comparable  sales  were  positively  impacted  by  increases  of  5%  in  shopping  frequency  and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.
+
+Sales increased $19,086 or 10% in core merchandise categories, increasing in all categories. Sales in warehouse ancillary and other businesses increased $1,201, or 2%.
+
+Lower gasoline prices negatively impacted net sales by $2,329, or 93 basis points, with an 8% decrease in the average price per gallon. The volume of gasoline sold increased approximately 2%, positively impacting net sales by $440, or 18 basis points.
+
+Changes in foreign currencies relative  to  the  U.S.  dollar  negatively  impacted  net  sales  by  approximately  $1,943,  or  78 basis points, attributable to our Other International and Canadian operations.
+
+=== MSFT-0079 kind=text tokens=435 section='PART I Item 1A' flags=none
+AI regulatory areas  include  model  and  system  development  and  deployment,  frontier  model  safety,  transparency,  content provenance, digital replicas, and AI companions.
+- Anti-corruption: The  Foreign  Corrupt  Practices  Act  ('FCPA')  and  other  anti-corruption  laws  and  regulations ('Anti-Corruption Laws') prohibit corrupt payments by our employees, vendors, or agents, and the accounting provisions of the FCPA require us to maintain accurate books and records and adequate internal controls. From time to time, we receive inquiries from authorities in the U.S. and elsewhere which may be based on reports from  employees  and  others  about  our  business  activities  and  our  compliance  with  Anti-Corruption  Laws. Periodically, we receive such reports directly and investigate them and also cooperate with investigations by U.S. and foreign law enforcement authorities.
+- Trade: Increasing trade laws, policies, sanctions, and other regulatory requirements also affect our operations in  and  outside the U.S. relating to trade and investment. Economic sanctions in the U.S., the EU, and other countries could prohibit business with restricted entities or countries. U.S. export controls restrict Microsoft from offering many of its products and services to, or making investments in, certain entities in specified countries. U.S.  import  controls  restrict  us  from  integrating  certain  information  and  communication  technologies  into  our supply  chain  and  allow  for  government  review  of  transactions  involving  information  and  communications technology  from  countries  determined  to  be  foreign  adversaries.  Supply  chain  regulations  may  impact  the availability  of  goods  or  result  in  additional  regulatory  scrutiny.  Restrictions  on  data  flows  and  outbound investment and customer sensitivities may limit our ability to leverage parts of our global engineering footprint to provide  services  in  certain  jurisdictions.  Increased  geopolitical  instabilities  and  changing  U.S.  Administration priorities  create  an  unpredictable  trade  landscape.  U.S.  tariffs,  shifting  AI  export  controls  policies,  and disagreements  among  governments  on  sanctions  policies  toward  third  countries,  has  and  may  continue  to increase  operational  costs,  create  uncertainty  in  the  continuity  of  our  products,  and  accelerate  sovereignty initiatives  among  international  partners  and  customers.  The  volatility  of  U.S.  tariffs  has  triggered  economic uncertainty and could impact cloud and devices supply chain cost competitiveness. 
+
+=== AAPL-0192 kind=text tokens=38 section='Deferred Tax Assets and Liabilities' flags=none
+As of September 27, 2025 and September 28, 2024, the significant components of the Company's deferred tax assets and liabilities were as follows (in millions):
+
+=== MSFT-0344 kind=text tokens=120 section='Savings Plans' flags=none
+We have savings plans  in  the  U.S.  that  qualify  under  Section  401(k)  of  the  Internal  Revenue  Code,  and  a  number  of savings plans in international locations. Eligible U.S. employees may contribute a portion of their salary into the savings plans, subject to certain limitations. We match a portion of each dollar a participant contributes into the plans. Employerfunded retirement benefits for all plans were $1.8 billion, $1.8 billion, and $1.7 billion in fiscal years 2026, 2025, and 2024, respectively, and were expensed as contributed.
+
+=== MSFT-0234 kind=text tokens=13 section='Net Recognized Gains (Losses) on Investments' flags=none
+Net recognized gains (losses) on equity investments were as follows:
+
+=== NVDA-0258 kind=text tokens=19 section='Note 4 - Net Income Per Share' flags=none
+The following is the basic and diluted net income per share computations for the periods presented:
+
+=== NVDA-0161 kind=text tokens=334 section='Income Taxes' flags=none
+Income tax expense was $21.4 billion and $11.1 billion for fiscal years 2026 and 2025, respectively. Income tax as a percentage of income before income tax was an expense of 15.1% and 13.3% for fiscal years 2026 and 2025, respectively.
+
+The effective tax rate increased primarily due to a lower percentage of tax benefits from stock-based compensation, FDDEI, and U.S. federal research tax credit relative to the increase in income before income tax.
+
+Our effective  tax  rates  for  fiscal  years  2026  and  2025  were  lower  than  the  U.S.  federal  statutory  rate  of  21.0%  primarily  due  to  tax benefits from FDDEI, stock-based compensation, income earned in jurisdictions that are subject to taxes at rates lower than the U.S. federal statutory tax rate, and the U.S. federal research tax credit.
+
+In July 2025, the One Big Beautiful Bill Act (OBBBA) was enacted into law and contains several changes to key U.S. federal income tax laws. We have recognized the tax effects of currently effective OBBBA provisions in our results for fiscal year 2026. We will continue to evaluate the impact of these legislative changes as tax authorities provide additional guidance and interpretation.
+
+As of January 25, 2026, based on recent jurisdictional taxable income and expected future earnings, we concluded certain state deferred tax assets are more likely than not realizable and released $711 million of valuation allowance.
+
+Refer to Note 13 of the Notes to the Consolidated Financial Statements in Part IV, Item 15 of this Annual Report on Form 10-K for additional information.
+
+=== ADBE-0068 kind=text tokens=231 section='Compensation, Benefits and Wellbeing' flags=none
+Adobe offers fair, competitive compensation and benefits that support our employees' overall wellbeing. To ensure alignment with our short- and long-term objectives, our compensation programs for all employees include base pay, short-term incentives and opportunities for long-term incentives. We believe this alignment, whether through equity awards issued by Adobe or participation in our employee stock purchase plan, makes employee shareholders more deeply connected to Adobe and engaged in contributing to our long-term success.
+
+Our benefit programs focus on four key wellbeing pillars: physical, emotional, financial and work and life. We offer a wide array of  benefits  including  comprehensive  health  and  welfare  insurance,  ergonomic  support,  employee  assistance  programs,  wellbeing support  programs,  retirement,  financial  coaches  and  generous  time-off  and  leave.  In  addition,  we  provide  educational  tools  and resources, such as the global wellbeing speaker series, to help employees reach their personal wellbeing goals. We also strive to build community  by  bringing  together  our  employees  through  onsite  events,  discussion  groups,  messaging  forums  and  our  Employee Networks as we believe that a sense of belonging contributes to our employees' overall wellbeing.
+
+=== MSFT-0076 kind=text tokens=201 section='LEGAL, REGULATORY, AND LITIGATION RISKS' flags=none
+We are subject to a variety of new, existing, and evolving legal and regulatory requirements that could adversely affect our results of operations. We are subject to a wide range of laws, regulations, and legal requirements in the U.S. and  globally,  including  those  that  may  apply  to  our  products  and  online  services  offerings,  and  those  that  impose requirements related to user privacy, cybersecurity, telecommunications, data storage and protection, digital accessibility, advertising,  and  online  safety.  Laws  in  several  jurisdictions,  including  EU  Member  State  laws  under  the  European Electronic  Communications  Code,  increasingly  define  certain  of  our  services  as  regulated  services.  This  trend  may continue  with  our  offerings  becoming  subject  to  additional  data  protection,  security,  digital  safety,  law  enforcement surveillance, and other obligations. Regulators and private litigants may assert that our collection, use, and management of customer data and other information is inconsistent with their laws and regulations, including laws that apply to the tracking of users via technology such as cookies. In addition, laws requiring us to

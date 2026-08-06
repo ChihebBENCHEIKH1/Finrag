@@ -125,7 +125,7 @@ def write_corpus_yaml(docs: dict[str, dict], totals: dict) -> None:
     )
 
 
-def ingest_all() -> None:
+def ingest_all(force: bool = False) -> None:
     MD_DIR.mkdir(parents=True, exist_ok=True)
     session = requests.Session()
     docs: dict[str, dict] = {}
@@ -149,11 +149,17 @@ def ingest_all() -> None:
         timings[ticker]["print_s"] = round(time.perf_counter() - t0, 1)
         pages = count_pages(pdf_path)
 
-        t0 = time.perf_counter()
-        md = pdf_to_markdown(pdf_path)
-        timings[ticker]["docling_s"] = round(time.perf_counter() - t0, 1)
         md_path = MD_DIR / f"{ticker}.md"
-        md_path.write_text(md)
+        t0 = time.perf_counter()
+        if md_path.exists() and not force:
+            # resume: a ~40 CPU-minute docling pass per document is too costly
+            # to redo on interruption; --force rebuilds everything from PDFs
+            md = md_path.read_text()
+            timings[ticker]["docling_s"] = "skipped (resume)"
+        else:
+            md = pdf_to_markdown(pdf_path)
+            timings[ticker]["docling_s"] = round(time.perf_counter() - t0, 1)
+            md_path.write_text(md)
 
         docs[ticker] = {
             "form": f.form,
@@ -200,12 +206,13 @@ def verify() -> int:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="run the full ingest")
+    ap.add_argument("--force", action="store_true", help="redo docling even when markdown exists")
     ap.add_argument("--verify", action="store_true", help="verify hashes vs corpus.yaml")
     args = ap.parse_args()
     if args.verify:
         sys.exit(verify())
     if args.all:
-        ingest_all()
+        ingest_all(force=args.force)
         from finrag.chunk import main as chunk_main
 
         chunk_main()
