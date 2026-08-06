@@ -1,0 +1,21 @@
+{
+ "key": "68b479b7d2dcaa6abd834a284ae621b30fe45b170e7b26bef5d53079388caee2",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "0ee680657c7d5e00ed7c6632beb86409cfbcf9f977195c6df526faf1c29873f3",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Note 3 - Stock-Based Compensation):\n|                                   | Year Ended    | Year Ended    | Year Ended    |\n|-----------------------------------|---------------|---------------|---------------|\n|                                   | Jan 25, 2026  | Jan 26, 2025  | Jan 28, 2024  |\n|                                   | (In millions) | (In millions) | (In millions) |\n| Cost of revenue                   | $ 261         | $ 178         | $ 141         |\n| Research and development          | 4,676         | 3,423         | 2,532         |\n| Sales, general and administrative | 1,449         | 1,136         | 876           |\n| Total                             | $ 6,386       | $ 4,737       | $ 3,549       |\n",
+ "response_text": "{\n  \"question\": \"What was the total stock-based compensation expense for NVIDIA for the fiscal year that concluded on January 25, 2026?\",\n  \"answer\": \"$ 6,386\",\n  \"quote\": \"$ 6,386\"\n}",
+ "usage": {
+  "tok_in": 490,
+  "tok_out": 64,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:12:06+00:00"
+}

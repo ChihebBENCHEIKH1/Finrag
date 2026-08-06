@@ -1,0 +1,21 @@
+{
+ "key": "7154b3bd6027a4cb6ec206bd31caa9b9579c123d26f877da08e5737705e5c04e",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "8e85c7e89a35a61130db5a957ddfc204b6395e10bd5647a783c1a9d97e7e22d5",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Item 1C.    Cybersecurity):\nThe Audit Committee regularly reviews and discusses the Company's cybersecurity risks with management, including the Company's Head of Corporate Information Security, its  General  Counsel  and  the  Heads  of  Compliance  and  Business  Conduct,  Business  Assurance,  and  Internal  Audit,  and  receives updates, as necessary, regarding cybersecurity incidents. The Chair of the Audit Committee regularly reports the substance of such reviews  and  discussions  to  the  Board,  as  necessary,  and  recommends  to  the  Board  such  actions  as  the  Audit  Committee  deems appropriate.\n\nFor a discussion of the Company's cybersecurity-related risks, see Item 1A of this Form 10-K under the heading 'Risk Factors.'\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-09-27, which committee at Apple Inc. is responsible for regularly reviewing and discussing the company's cybersecurity risks with management?\",\n  \"answer\": \"The Audit Committee\",\n  \"quote\": \"The Audit Committee regularly reviews and discusses the Company's cybersecurity risks with management\"\n}",
+ "usage": {
+  "tok_in": 451,
+  "tok_out": 80,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:17+00:00"
+}

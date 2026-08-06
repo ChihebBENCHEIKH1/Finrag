@@ -1,0 +1,21 @@
+{
+ "key": "dc02f1e609a3808c4c5b67f7c011958a71b69e80133ce0ca086a2281545cf090",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "2c4a5ecd3b5e60f55a6fe6cee2bf20cc8b2d2652ebc25900592e5b8a68f91eca",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Competition):\nThe markets for the Company's products and services are highly competitive and are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses. The markets in which the Company competes are further defined by frequent introduction of new products and services, short product life cycles, evolving industry standards, and rapid adoption of technological advancements by competitors. Many of the Company's  competitors  seek  to  compete  primarily  through  aggressive  pricing  and  very  low  cost  structures,  and  by  imitating  the Company's products and infringing on its intellectual property.\n\nThe Company's ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies to the marketplace. The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services. Principal competitive factors important to the Company include price, product and service features (including security features), relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution  capability,  service  and  support,  corporate  reputation,  and  the  ability  to  effectively  protect  and  enforce  the  Company's intellectual property rights.\n",
+ "response_text": "{\n  \"question\": \"What are the key competitive factors for Apple Inc. for the fiscal year ended 2025-09-27?\",\n  \"answer\": \"Price, product and service features (including security features), relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, corporate reputation, and the ability to effectively protect and enforce the Company's intellectual property rights.\",\n  \"quote\": \"Principal competitive factors important to the Company include price, product and service features (including security features), relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, corporate reputation, and the ability to effectively protect and enforce the Company's intellectual property rights.\"\n}",
+ "usage": {
+  "tok_in": 552,
+  "tok_out": 188,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:21+00:00"
+}

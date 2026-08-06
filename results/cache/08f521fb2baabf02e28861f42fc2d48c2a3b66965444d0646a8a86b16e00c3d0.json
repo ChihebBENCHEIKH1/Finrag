@@ -1,0 +1,21 @@
+{
+ "key": "08f521fb2baabf02e28861f42fc2d48c2a3b66965444d0646a8a86b16e00c3d0",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "561337af3e07dadde320ad0d1199d6fbfe2b8b1f26aa59c7f19edc45412b8105",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Issues relating to the development and use of AI in our solutions may result in reputational harm, liability and adverse business and financial results.):\nAdditionally, as we offer more third-party AI models in our solutions, we face risks inherent in how third-party AI models used in our solutions have been developed and deployed, including situations in which the third party may lack a proper license or consent for the training data used for their  model. The use and availability of third-party AI models in our solutions could result in scrutiny and legal liability, including intellectual property infringement claims. Such claims or scrutiny could cause reputational harm and loss of customers, and adversely impact our business and financial results. In addition, new competition regulations on AI development and deployment could impose new requirements on our markets that could impact our business and financial results.\n",
+ "response_text": "{\n  \"question\": \"For Adobe's fiscal year ending November 28, 2025, what is a potential consequence if third-party AI models integrated into their solutions were developed or deployed without proper licensing or consent for their training data?\",\n  \"answer\": \"scrutiny and legal liability, including intellectual property infringement claims\",\n  \"quote\": \"The use and availability of third-party AI models in our solutions could result in scrutiny and legal liability, including intellectual property infringement claims.\"\n}",
+ "usage": {
+  "tok_in": 429,
+  "tok_out": 108,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:48+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "0428fb220618d1a69bd42130eff0fa2731c1a5d29da8202c8b1c6a26fdaafe3e",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "be90a4ac454ecff4876ce34af9b996e6365fbb500ee218f0440378927200936c",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: NOTE 9 - INTANGIBLE ASSETS):\n| (In millions)     | Gross Carrying Amount   | Accumulated Amortization   | Net Carrying Amount   | Gross Carrying Amount   | Accumulated Amortization   | Net Carrying Amount   |\n|-------------------|-------------------------|----------------------------|-----------------------|-------------------------|----------------------------|-----------------------|\n| June 30,          |                         |                            | 2026                  |                         |                            | 2025                  |\n| Marketing-related | $ 16,506                | $ (4,690)                  | $ 11,816              | $ 16,502                | $ (3,901)                  | $ 12,601              |\n| Technology-based  | 22,779                  | (18,136)                   | 4,643                 | 22,560                  | (14,959)                   | 7,601                 |\n| Customer-related  | 4,171                   | (2,520)                    | 1,651                 | 4,278                   | (2,050)                    | 2,228                 |\n| Contract-based    | 623                     | (124)                      | 499                   | 217                     | (43)                       | 174                   |\n| Total             | $ 44,079                | $ (25,470)                 | $ 18,609              | $ 43,557                | $ (20,953)                 | $ 22,604              |\n",
+ "response_text": "{\n  \"question\": \"What was Microsoft's accumulated amortization for technology-based intangible assets as of June 30, 2026?\",\n  \"answer\": \"$ (18,136) million\",\n  \"quote\": \"(18,136)\"\n}",
+ "usage": {
+  "tok_in": 669,
+  "tok_out": 64,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:22+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "99e9301b63cf2faa5ef82cded8c342e9e4f185e7c0a1f8f28c5042f6cf23bd76",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "af8f0a5746b046416b042d69c12cd096c0a211664fc50c6fe791e324bbc00331",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Markets and Distribution):\nThe Company's customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells its products and resells third-party products in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company sells its services in the same markets through its various service platforms. The Company also employs a variety of indirect distribution channels, such as third-party cellular network carriers and other resellers, for the sale of its products and certain of its services. During 2025, the Company's net sales through its direct and indirect distribution channels accounted for 40% and 60%, respectively, of total net sales.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ending September 27, 2025, what percentage of Apple's total net sales were generated through its indirect distribution channels?\",\n  \"answer\": \"60%\",\n  \"quote\": \"60%\"\n}",
+ "usage": {
+  "tok_in": 415,
+  "tok_out": 60,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:27+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "d2cf514024a575aaafa318e02bc5839ed81b9ec592320ebce89c96fd0fb73231",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "e50d25f32fcebd8aea745a10e35c8a2353e15e8c2d938d0ffc64d574edc05b7f",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Note 13 - Segment Information and Geographic Data):\nThe Company manages its business primarily on a geographic basis. The Company's CEO is its CODM.\n\nThe Company's reportable segments consist of the Americas, Europe, Greater China, Japan and Rest of Asia Pacific. Americas includes both North and South America. Europe includes European countries, as well as India, the Middle East and Africa. Greater China includes China mainland, Hong Kong and Taiwan. Rest of Asia Pacific includes Australia, New Zealand and those Asian countries not included in the  Company's  other  reportable  segments.  Although  the  reportable  segments  provide  similar  hardware  and  software  products  and similar services, each one is managed separately to better align with the location of the Company's customers and distribution partners and the unique market dynamics of each geographic region.\n\nThe CODM uses segment net sales and operating income information to make certain decisions, such as product and service pricing, and to decide how to allocate resources related to sales activities and marketing investments. Net sales for geographic segments are generally  based  on  the  location  of  customers  and  sales  through  the  Company's  retail  stores  located  in  those  geographic  locations. Operating  income  for  each  segment  consists  of  net  sales  to  third  parties,  related  cost  of  sales,  and  operating  expenses  directly attributable  to  the  segment.  The  information  provided  to  the  CODM  for  purposes  of  making  decisions  and  assessing  segment performance excludes asset information.\n\nThe following tables show information by reportable segment for 2025, 2024 and 2023 (in millions):\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-09-27, what is the primary method Apple Inc. uses to organize its business operations?\",\n  \"answer\": \"on a geographic basis\",\n  \"quote\": \"The Company manages its business primarily on a geographic basis.\"\n}",
+ "usage": {
+  "tok_in": 646,
+  "tok_out": 69,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:03+00:00"
+}

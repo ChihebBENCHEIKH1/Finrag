@@ -1,0 +1,350 @@
+[
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "What potential impact could tariffs and other trade measures have on Apple's business operations and financial health fo"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "When does Apple Inc. plan to implement ASU 2024-03, regarding the disaggregation of income statement expenses, for the f"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-09-27, what financial instruments does Apple Inc. utilize to mitigate risks associated wi"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For Apple's fiscal year ended 2025-09-27, what is the purpose of communicating a critical audit matter?"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-09-27, what proportion of Apple's total net sales are generated from outside the U.S.?"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-09-27, what types of data are considered sensitive under applicable laws, in addition to "
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-09-27, what is a primary strategy many of Apple Inc.'s competitors use to compete?"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "What types of information does Apple's business require it to use and store, as stated in its 2025 fiscal year 10-K fili"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "What financial instruments does Apple Inc. utilize to convert fixed interest rates to floating interest rates on some of"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ending September 27, 2025, what was the conclusion of Apple's principal executive and financial offi"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "missing/oversized fields",
+  "question": "What are the key competitive factors for Apple Inc. for the fiscal year ended 2025-09-27?"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-09-27, what types of events could lead to information technology system failures or netwo"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended September 27, 2025, what specific event occurred on September 2, 2025, related to Google LLC a"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "multi",
+  "reason": "missing/oversized fields",
+  "question": "For the fiscal year ended 2025-09-27, what are some of the key elements that Apple considers important for its competiti"
+ },
+ {
+  "company": "AAPL",
+  "qtype": "multi",
+  "reason": "quote1 not found verbatim in source",
+  "question": "For the fiscal year ended 2025-09-27, what factors contribute to Apple Inc.'s heightened vulnerability to cyberattacks c"
+ },
+ {
+  "company": "ADBE",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-11-28, what specific rule did the U.S. Department of Justice issue that restricts data tr"
+ },
+ {
+  "company": "ADBE",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-11-28, what is the primary function of Adobe Analytics for ADBE's customers?"
+ },
+ {
+  "company": "ADBE",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-11-28, what are the two primary customer segments that Adobe targets with its product inn"
+ },
+ {
+  "company": "ADBE",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-11-28, what is Adobe's primary method for licensing its software products?"
+ },
+ {
+  "company": "ADBE",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "What was the total value of outstanding commercial paper issued by Adobe as of November 28, 2025?"
+ },
+ {
+  "company": "ADBE",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-11-28, what is Adobe's strategy for addressing the entire content lifecycle, from ideatio"
+ },
+ {
+  "company": "ADBE",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For Adobe's fiscal year ending November 28, 2025, what could be the consequence if the company fails to adequately plan "
+ },
+ {
+  "company": "COST",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For Costco Wholesale Corporation's fiscal year ended 2025-08-31, what is the purpose of communicating a critical audit m"
+ },
+ {
+  "company": "COST",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-08-31, what organization registers the public accounting firm responsible for auditing CO"
+ },
+ {
+  "company": "COST",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For Costco's fiscal year ending in 2025, what was the total notional value of open, unsettled forward foreign-exchange c"
+ },
+ {
+  "company": "COST",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For Costco Wholesale Corporation's fiscal year ending August 31, 2025, what is a characteristic of some operations withi"
+ },
+ {
+  "company": "COST",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2025-08-31, what factors influence COST's net sales growth and gross margins, according to the"
+ },
+ {
+  "company": "COST",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For Costco's fiscal year ending in 2025, what was the total reduction in sales due to Executive member rewards, accordin"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "factual",
+  "reason": "missing/oversized fields",
+  "question": "For the fiscal year ended June 30, 2026, what is Microsoft's strategy for its gaming platform to compete against rival p"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For Microsoft's fiscal year ending June 30, 2026, how are returns and credits accounted for in relation to revenue recog"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2026-06-30, what approach does Microsoft employ to protect its internal infrastructure, cloud "
+ },
+ {
+  "company": "MSFT",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended June 30, 2026, what is Microsoft's stance on engaging in related party transactions that could"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2026-06-30, what framework does Microsoft's Enterprise Risk Management organization use for it"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2026-06-30, what is Microsoft's policy regarding informing customers whose systems have been a"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "table",
+  "reason": "quote not found verbatim in source",
+  "question": "What was the total square footage of Microsoft's international properties in millions for the fiscal year ended 2026-06-"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "multi",
+  "reason": "missing/oversized fields",
+  "question": "For Microsoft's fiscal year ended 2026-06-30, what factors could negatively impact the company's financial health and op"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For Microsoft's fiscal year ending in 2026, what are some of the potential negative consequences that could arise from n"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For Microsoft's fiscal year ended June 30, 2026, what factors could lead to increased operating and construction expense"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For Microsoft's fiscal year ended 2026-06-30, what was the earliest year that Mr. Numoto began working for the company?"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended June 30, 2026, what is the name of the initiative Microsoft launched in November 2023 to impro"
+ },
+ {
+  "company": "MSFT",
+  "qtype": "multi",
+  "reason": "missing/oversized fields",
+  "question": "For Microsoft's fiscal year ending June 30, 2026, what factors, beyond the availability of land and power, could hinder "
+ },
+ {
+  "company": "MSFT",
+  "qtype": "multi",
+  "reason": "quote1 not found verbatim in source",
+  "question": "For Microsoft's fiscal year ending in 2026, what are some potential negative consequences if the company's software deve"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended January 25, 2026, what is NVIDIA's position on accrued contingent liabilities related to the l"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended January 25, 2026, what type of products from NVIDIA are increasingly targeted by export contro"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended January 25, 2026, what amount of net interest and penalties related to unrecognized tax benefi"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "What is the primary purpose of NVIDIA's accelerated computing technology stack, as described in their 2026 fiscal year f"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "factual",
+  "reason": "missing/oversized fields",
+  "question": "For the fiscal year ended January 25, 2026, what types of estimates does NVIDIA's management regularly review when prepa"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "What would be the estimated reduction in the fair value of NVIDIA's investment portfolio if the yield curve decreased by"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "factual",
+  "reason": "quote not found verbatim in source",
+  "question": "What is a potential consequence for NVIDIA's financial results if the company cannot successfully integrate acquired bus"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For NVIDIA's fiscal year ended January 25, 2026, what specific financial risk could arise from a prolonged downturn in g"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "missing/oversized fields",
+  "question": "For NVIDIA's fiscal year ending January 25, 2026, what are some of the ways the company's competitive standing and futur"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "missing/oversized fields",
+  "question": "For the fiscal year ended January 25, 2026, what is NVIDIA's approach to advancing AI technology, considering both its s"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "quote1 not found verbatim in source",
+  "question": "For the fiscal year ended 2026-01-25, what is the approximate number of NVIDIA employees located in the Israel region wh"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended 2026-01-25, which NVIDIA executive held positions at Texas Instruments Incorporated before joi"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended January 25, 2026, which companies are listed as both suppliers of hardware and software for di"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "missing/oversized fields",
+  "question": "For NVIDIA's fiscal year ending January 25, 2026, what factors could lead to inaccuracies in forecasting customer needs,"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "For the fiscal year ended January 25, 2026, what types of products from NVIDIA are increasingly subject to export contro"
+ },
+ {
+  "company": "NVDA",
+  "qtype": "multi",
+  "reason": "quote not found verbatim in source",
+  "question": "What was the total amount of investments made by NVIDIA in fiscal year 2026, combining both private companies/infrastruc"
+ }
+]

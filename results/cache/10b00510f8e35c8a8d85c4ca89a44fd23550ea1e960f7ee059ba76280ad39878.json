@@ -1,0 +1,21 @@
+{
+ "key": "10b00510f8e35c8a8d85c4ca89a44fd23550ea1e960f7ee059ba76280ad39878",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "16abf4a0ef64a9bb9885de6c5f8136ea8b1b99c9958a44b501e012c69f945a23",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Competition):\nWindows  faces  competition  from  various  software  products  and  from  alternative  platforms  and  devices.  We  believe Windows  competes  effectively  by  giving  customers  choice,  value,  flexibility,  security,  an  easy-to-use  interface,  and compatibility with a broad range of hardware and software applications, including those that enable productivity. Devices face competition from various computer, tablet, and hardware manufacturers who offer a unique combination of high-quality industrial design and innovative technologies across various price points. Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs. XBOX  and  our  cloud  gaming  services  face  competition  from  various  online  gaming  ecosystems  and  game  streaming services.  Our  gaming  platform  competes  with  other  console  platforms.  We  believe  our  gaming  platform  is  effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings. Our Search advertising business competes with search engines, and a wide array of websites, social platforms, and portals\n\nthat provide content and online offerings to end users.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended June 30, 2026, what is Microsoft's strategy for its gaming platform to compete against rival products and services?\",\n  \"answer\": \"Microsoft's gaming platform competes through significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and strong content from first-party game franchises and other digital content offerings.\",\n  \"quote\": \"We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\"\n}",
+ "usage": {
+  "tok_in": 552,
+  "tok_out": 154,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:57+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "cff0efdebfa5afd2bdbe40fdb95761b6c4b1d6ecf12cc6e12436197f0ce6e822",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "6e5473c85c968c2578ffac123c46869e69948ea0373ccccb1f93740b71bb8890",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: The Company's business and reputation are impacted by information technology system failures and network disruptions.):\nThe Company and its global supply chain are dependent on complex information technology systems and are exposed to information technology  system  failures  or  network  disruptions  caused  by  natural  disasters,  accidents,  power  disruptions,  telecommunications failures,  acts  of  terrorism  or  war,  computer  viruses,  physical  or  electronic  break-ins,  ransomware  or  other  cybersecurity  incidents,  or other events or disruptions. System upgrades, redundancy and other continuity measures may be ineffective or inadequate, and the Company's or its vendors' business continuity and disaster recovery planning may not be sufficient for all eventualities. Such failures or disruptions can adversely impact the Company's business by, among other things, preventing access to the Company's online services, interfering  with  customer  transactions  or  impeding  the  manufacturing  and  shipping  of  the  Company's  products.  These  events  could materially adversely affect the Company's business, reputation, results of operations, financial condition and stock price.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-09-27, what types of events could lead to information technology system failures or network disruptions for Apple and its supply chain?\",\n  \"answer\": \"natural disasters, accidents, power disruptions, telecommunications failures, acts of terrorism or war, computer viruses, physical or electronic break-ins, ransomware or other cybersecurity incidents, or other events or disruptions\",\n  \"quote\": \"natural disasters, accidents, power disruptions, telecommunications failures, acts of terrorism or war, computer viruses, physical or electronic break-ins, ransomware or other cybersecurity incidents, or other events or disruptions\"\n}",
+ "usage": {
+  "tok_in": 513,
+  "tok_out": 139,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:26+00:00"
+}

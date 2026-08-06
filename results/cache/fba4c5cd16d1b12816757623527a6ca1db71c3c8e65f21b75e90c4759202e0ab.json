@@ -1,0 +1,21 @@
+{
+ "key": "fba4c5cd16d1b12816757623527a6ca1db71c3c8e65f21b75e90c4759202e0ab",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "702b5274736646268fae3326e5d674716f03bb472511371bd62e1d3567b1aada",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Revenue Recognition):\nOur revenue is derived from the sale of cloud-enabled software subscriptions, cloud-hosted offerings, term-based, royalty, and perpetual  software  licenses,  associated  software  maintenance  and  support  plans,  consulting  services,  training  and  technical  support. Most of our enterprise customer arrangements involve multiple promises to our customers.\n\nRevenue is recognized when a contract exists between us and a customer and upon transfer of control of promised products or services to customers in an amount that reflects the consideration we expect to receive in exchange for those products or services. We enter  into  contracts  that  can  include  various  combinations  of  products  and  services,  which  may  be  capable  of  being  distinct  and accounted for as separate performance obligations, or as in the case of certain cloud-enabled software subscription offerings, accounted for as a single performance obligation. Revenue is recognized net of allowances for returns and any taxes collected from customers, which are subsequently remitted to governmental authorities.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-11-28, what is the primary method by which Adobe recognizes revenue from its customer agreements?\",\n  \"answer\": \"Revenue is recognized upon transfer of control of promised products or services to customers.\",\n  \"quote\": \"Revenue is recognized when a contract exists between us and a customer and upon transfer of control of promised products or services to customers in an amount that reflects the consideration we expect to receive in exchange for those products or services.\"\n}",
+ "usage": {
+  "tok_in": 479,
+  "tok_out": 111,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:54+00:00"
+}

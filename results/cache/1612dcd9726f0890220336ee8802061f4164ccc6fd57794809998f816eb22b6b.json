@@ -1,0 +1,21 @@
+{
+ "key": "1612dcd9726f0890220336ee8802061f4164ccc6fd57794809998f816eb22b6b",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "0403f6323ecd6d659299e12f42b00e6ec2f4f0b56e4773996b5986dae678afab",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Non-Designated Hedges of Foreign Currency Assets and Liabilities):\nOur derivatives not designated as hedging instruments consist of foreign currency forward contracts that we primarily use to hedge monetary assets and liabilities denominated in non-functional currencies to reduce the risk that our earnings and cash flows will be adversely affected by changes in foreign currency exchange rates. These foreign exchange contracts are carried at fair value with changes  in  fair  value  of  these  contracts  recorded  to  other  income  (expense),  net  in  our  Consolidated  Statements  of  Income.  These contracts reduce the impact of currency exchange rate movements on our assets and liabilities. At November 28, 2025, the outstanding balance sheet hedging derivatives had maturities of 180 days or less.\n\nSee Note 5 of our Notes to Consolidated Financial Statements for information regarding our derivative financial instruments.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ending November 28, 2025, what is the maximum maturity period for Adobe's outstanding balance sheet hedging derivatives?\",\n  \"answer\": \"180 days or less\",\n  \"quote\": \"At November\\u00a028, 2025, the outstanding balance sheet hedging derivatives had maturities of 180 days or less.\"\n}",
+ "usage": {
+  "tok_in": 447,
+  "tok_out": 94,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:05+00:00"
+}

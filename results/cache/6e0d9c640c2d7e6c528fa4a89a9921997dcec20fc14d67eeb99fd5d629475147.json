@@ -1,0 +1,21 @@
+{
+ "key": "6e0d9c640c2d7e6c528fa4a89a9921997dcec20fc14d67eeb99fd5d629475147",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "af297338550fb994d9e087a74ab1f0d2f738dcf7e464e9864c248860a7a726a5",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: NOTE 13.  ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS)):\n| (in millions)                                                                             | November 29, 2024   | Increase / Decrease   | Reclassification Adjustments   | November 28, 2025   |\n|-------------------------------------------------------------------------------------------|---------------------|-----------------------|--------------------------------|---------------------|\n| Net unrealized gains / losses on available-for-sale securities                            | $ (1)               | $ 1                   | $ -                            | $ -                 |\n| Net unrealized gains / losses on derivative instruments designated as hedging instruments | 80                  | (132)                 | 7 (1)                          | (45)                |\n| Cumulative foreign currency translation adjustments                                       | (280)               | 80                    | -                              | (200)               |\n| Total accumulated other comprehensive income (loss), net of taxes                         | $ (201)             | $ (51)                | $ 7                            | $ (245)             |\n",
+ "response_text": "{\n  \"question\": \"For Adobe's fiscal year ending November 28, 2025, what was the total accumulated other comprehensive income (loss), net of taxes, after all adjustments?\",\n  \"answer\": \"$ (245)\",\n  \"quote\": \"$ (245)\"\n}",
+ "usage": {
+  "tok_in": 511,
+  "tok_out": 68,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:11+00:00"
+}

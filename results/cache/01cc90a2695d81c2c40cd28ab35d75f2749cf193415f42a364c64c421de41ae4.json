@@ -1,0 +1,21 @@
+{
+ "key": "01cc90a2695d81c2c40cd28ab35d75f2749cf193415f42a364c64c421de41ae4",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "7bcfff1aef964572ee872602ec134e46b372ca8111fead007f4852226ba7f427",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Short-Term Investments):\nShort-term investments generally consist of debt securities (U.S. government and agency securities), with maturities at the date of purchase of three months to five years. Investments with maturities beyond five years may be classified, based on the Company's determination, as short-term based on their highly liquid nature and because they represent the investment of cash that is available for current operations.\n\n42\n\nShort-term investments classified as available-for-sale are recorded at fair value using the specific identification method with the unrealized gains and losses reflected in accumulated other comprehensive income (loss) until realized. Realized gains and losses from the sale of available-for-sale securities, if any, are determined on a specific identification basis and are  recorded  in  interest  income  and  other,  net  in  the  consolidated  statements  of  income.  These  available-for-sale investments have a low level of inherent credit risk given they are issued by the U.S. government and agencies. Changes in  their  fair  value  are  primarily  attributable  to  changes  in  interest  rates  and  market  liquidity.  Short-term  investments classified as held-to-maturity are financial instruments that the Company has the intent and ability to hold to maturity and are reported net of any related amortization and are not remeasured to fair value on a recurring basis.\n\nThe  Company  periodically  evaluates  unrealized  losses  in  its  investment  securities  for  credit  impairment,  using  both qualitative  and  quantitative  criteria.  In  the  event  a  security  is  deemed  to  be  impaired  as  the  result  of  a  credit  loss,  the Company recognizes the loss in interest income and other, net in the consolidated statements of income.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-08-31, what is the primary factor causing changes in the fair value of COST's available-for-sale short-term investments?\",\n  \"answer\": \"changes in interest rates and market liquidity\",\n  \"quote\": \"Changes in  their  fair  value  are  primarily  attributable  to  changes  in  interest  rates  and  market  liquidity.\"\n}",
+ "usage": {
+  "tok_in": 665,
+  "tok_out": 105,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:21+00:00"
+}

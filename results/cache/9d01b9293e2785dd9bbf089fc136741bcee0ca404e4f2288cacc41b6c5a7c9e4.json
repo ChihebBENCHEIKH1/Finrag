@@ -1,0 +1,21 @@
+{
+ "key": "9d01b9293e2785dd9bbf089fc136741bcee0ca404e4f2288cacc41b6c5a7c9e4",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "8a100e445d1f31305e7f480ab2f331125619f64204aa406ace404b20b717ffb2",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Increasing  regulatory  focus  on  privacy  and  security  issues  and  expanding  laws  and  regulatory  requirements  could  impact  our business models and expose us to increased liability.):\nCertain  other  countries  in  which  we  do  business  have  also  established  specific  legal requirements  for  cross-border  transfers  of  personal  information  and  data  localization.  If  these  or  other  countries  implement  more restrictive  regulations  for  cross-border  data  transfers  or  do  not  permit  data  to  leave  the  country  of  origin,  such  developments  could adversely impact our business and our enterprise customers' business, our financial condition and our results of operations in those jurisdictions.\n\nWe may be subject to certain aspects of the EU's Digital Services Act, which imposes additional legal requirements on certain types of digital service providers, including online platforms and content sharing sites. Moreover, some of our customers are subject to the EU's Digital Operational Resilience Act and similar UK regulatory requirements on operational resilience. There may be certain aspects of the EU's Data Act that could apply to certain types of cloud services providers and require them to facilitate data portability (e.g., switching between services), as well as certain requirements concerning cross border international transfers of, and governmental access  to,  non-personal  information  outside  of  the  European  Economic Area.  Further,  the  U.S.  Department  of  Justice  issued  a  rule entitled Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons, which placed additional restriction on certain data transactions involving countries of concern and covered individuals that may impact certain business activities, and has impacted the transfer of data in connection with certain transactions.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-11-28, what specific rule did the U.S. Department of Justice issue that restricts data transactions involving certain countries and individuals?\",\n  \"answer\": \"Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons\",\n  \"quote\": \"the U.S. Department of Justice issued a rule entitled Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons\"\n}",
+ "usage": {
+  "tok_in": 656,
+  "tok_out": 120,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:55+00:00"
+}

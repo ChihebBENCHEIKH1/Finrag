@@ -1,0 +1,21 @@
+{
+ "key": "5b6355563fb3c1bd69fef753c27643c010e96ae36f9e734e4ba32802ea4312a8",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "54dc12cc679fc7106e014d53b83a9f293548bdfdf482f70c233446af7f4fc84b",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Fair Value of Financial Instruments):\nThe carrying value of cash equivalents, accounts receivable, accounts payable and accrued liabilities approximate their fair values due to their relatively short maturities as of January 25, 2026 and January 26, 2025. Marketable debt and equity securities are reported at fair value. Derivative instruments are recognized as either assets or liabilities and are measured at fair value. The accounting for changes in the fair  value  of  a  derivative  depends  on  the  intended  use  of  the  derivative  and  the  resulting  designation.  For  derivative  instruments designated as accounting hedges, the effective portion of the gains or losses on the derivatives is initially reported as a component of other comprehensive income or loss and is subsequently recognized in earnings when the hedged exposure is recognized in earnings. For derivative instruments not designated as accounting hedges, changes in fair value are recognized in earnings.\n\nFinancial instruments measured and disclosed at fair value are classified and disclosed based on the observability of inputs used in the determination of fair value as follows:\n\n- Level 1: Observable inputs such as quoted prices in active markets.\n- Level 2: Observable inputs other than Level 1 prices, such as quoted prices in less active markets or model-derived valuations that are observable either directly or indirectly.\n",
+ "response_text": "{\n  \"question\": \"For NVIDIA's fiscal year ending January 25, 2026, what is the classification for financial instruments measured at fair value that use observable inputs like quoted prices in active markets?\",\n  \"answer\": \"Level 1\",\n  \"quote\": \"Level 1: Observable inputs such as quoted prices in active markets.\"\n}",
+ "usage": {
+  "tok_in": 540,
+  "tok_out": 79,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:40+00:00"
+}

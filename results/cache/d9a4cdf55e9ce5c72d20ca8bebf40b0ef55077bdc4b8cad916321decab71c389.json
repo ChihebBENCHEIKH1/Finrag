@@ -1,0 +1,21 @@
+{
+ "key": "d9a4cdf55e9ce5c72d20ca8bebf40b0ef55077bdc4b8cad916321decab71c389",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "5c48f548e1430a0eecc9dde5d13ade4b2c6988d896ee8ac92e3e3da81c35cb45",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: PART II Item 8):\n| (In millions) June 30,                                 | 2026       | 2025       |\n|--------------------------------------------------------|------------|------------|\n| Deferred Income Tax Assets                             |            |            |\n| Stock-based compensation expense                       | $ 945      | $ 909      |\n| Accruals, reserves, and other expenses                 | 5,509      | 5,050      |\n| Loss and credit carryforwards                          | 2,124      | 2,114      |\n| Amortization                                           | 3,843      | 4,118      |\n| Leasing liabilities                                    | 22,275     | 12,874     |\n| Unearned revenue                                       | 5,515      | 4,324      |\n| Book/tax basis differences in investments and debt     | 0          | 303        |\n| Capitalized research and development                   | 15,305     | 16,891     |\n| Other                                                  | 545        | 529        |\n| Deferred income tax assets                             | 56,061     | 47,112     |\n| Less valuation allowance                               | (1,332)    | (1,169)    |\n| Deferred income tax assets, net of valuation allowance | $ 54,729   | $ 45,943   |\n| Deferred Income Tax Liabilities                        |            |            |\n| Book/tax basis differences in investments and debt     | $ (2,972)  | $ 0        |\n| Leasing assets                                         | (21,474)   | (12,696)   |\n| Depreciation                                           | (17,675)   | (5,699)    |\n| Deferred tax on foreign earnings                       | (396)      | (1,148)    |\n| Other                                                  | (152)      | (127)      |\n| Deferred income tax liabilities                        | $ (42,669) | $ (19,670) |\n| Net deferred income tax assets                         | $ 12,060   | $ 26,273   |\n| Reported As                                            |            |            |\n| Other long-term assets                                 | $ 15,114   | $ 29,108   |\n| Long-term deferred income tax liabilities              | (3,054)    | (2,835)    |\n| Net deferred income tax assets                         | $ 12,060   | $ 26,273   |\n",
+ "response_text": "{\n  \"question\": \"What was the value of Microsoft's deferred income tax assets attributable to capitalized research and development for the fiscal year ending June 30, 2026?\",\n  \"answer\": \"15,305\",\n  \"quote\": \"Capitalized research and development                   | 15,305\"\n}",
+ "usage": {
+  "tok_in": 923,
+  "tok_out": 77,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:17+00:00"
+}

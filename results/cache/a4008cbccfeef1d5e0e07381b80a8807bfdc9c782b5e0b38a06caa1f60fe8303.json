@@ -1,0 +1,21 @@
+{
+ "key": "a4008cbccfeef1d5e0e07381b80a8807bfdc9c782b5e0b38a06caa1f60fe8303",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "c3201b56a3da19ae441801630e405b3755142156d9627fdf44dc7390def54a53",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: We are subject to complex laws, rules, regulations, and political and other actions, including restrictions on the export of our products, which may adversely impact our business.):\nOur  position  in  markets  relating  to AI  has  led  to increased interest in our business from regulators worldwide, including the European Union, the United States, the United Kingdom, South Korea, Japan, and China. For example, the French Competition Authority collected information from us regarding our business and competition in the graphics card and CSP market as part of an ongoing inquiry into competition in those markets. We have also received, and continue to receive, broad requests for information from competition regulators in the European Union, the United States, the United Kingdom, China, and South Korea regarding our sales of GPUs and other NVIDIA products, our efforts to allocate supply, foundation models and our investments, partnerships and other agreements with companies developing foundation models, the markets in which we compete and our competition, our strategies, roadmaps, and efforts to develop, market, and sell hardware, software, and system solutions, and our agreements with customers, suppliers, and partners. We expect to receive additional requests for information in the future. Such requests have been and are likely to be expensive and burdensome and could negatively impact our business and our relationships with customers, suppliers, and partners.\n",
+ "response_text": "{\n  \"question\": \"Which regulatory body in France has sought information from NVIDIA regarding its business and competition in the graphics card and CSP market, as mentioned in NVIDIA's 10-K filing for the fiscal year ended January 25, 2026?\",\n  \"answer\": \"the French Competition Authority\",\n  \"quote\": \"the French Competition Authority collected information from us regarding our business and competition in the graphics card and CSP market\"\n}",
+ "usage": {
+  "tok_in": 533,
+  "tok_out": 98,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:12:00+00:00"
+}

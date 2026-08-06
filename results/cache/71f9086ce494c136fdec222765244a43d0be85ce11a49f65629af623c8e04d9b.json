@@ -1,0 +1,21 @@
+{
+ "key": "71f9086ce494c136fdec222765244a43d0be85ce11a49f65629af623c8e04d9b",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "b6828043d189d49fddfb75617ac342cc5a4244a76efe43c9501eac233addee25",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Fluctuations in foreign-exchange rates may adversely affect our results of operations.):\nDuring  2025,  our  international  operations,  including  Canada,  generated  27%  and  34%  of  our  net  sales  and  operating income. Our international operations have accounted for an increasing portion of our warehouses, and we plan to continue international  growth.  To  prepare  our  consolidated  financial  statements,  we  translate  the  financial  statements  of  our international  operations  from  local  currencies  into  U.S.  dollars  using  current  exchange  rates.  Future  fluctuations  in exchange  rates  that  are  unfavorable  to  us  may  adversely  affect  the  financial  performance  of  our  Canadian  and  Other International operations and have a corresponding adverse period-over-period effect on our results of operations. As we continue to expand internationally, our exposure to fluctuations in foreign-exchange rates may increase.\n\nA portion of the products we purchase is paid for in a currency other than the local currency of the country in which the goods are sold. Currency fluctuations may increase our merchandise costs and may not be passed on to members and thus may adversely affect our results of operations.\n",
+ "response_text": "{\n  \"question\": \"What percentage of Costco's net sales for the fiscal year 2025 came from its international operations?\",\n  \"answer\": \"27%\",\n  \"quote\": \"During  2025,  our  international  operations,  including  Canada,  generated  27%  and  34%  of  our  net  sales  and  operating income.\"\n}",
+ "usage": {
+  "tok_in": 538,
+  "tok_out": 92,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:35+00:00"
+}

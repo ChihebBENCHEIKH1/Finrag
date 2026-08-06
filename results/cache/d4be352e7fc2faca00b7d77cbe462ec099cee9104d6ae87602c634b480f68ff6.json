@@ -1,0 +1,21 @@
+{
+ "key": "d4be352e7fc2faca00b7d77cbe462ec099cee9104d6ae87602c634b480f68ff6",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "6556e8e3fe2dc969b256ce4c25182fe2ecd5028bf3b9eee2531ec2e09d91460d",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Notes to the Consolidated Financial Statements (Continued)):\n|                                         | Year Ended Jan 25, 2026 (In millions)   |\n|-----------------------------------------|-----------------------------------------|\n| Federal                                 | $ 16,755                                |\n| State                                   |                                         |\n| California                              | 1,049                                   |\n| Other                                   | 1,041                                   |\n| Foreign                                 |                                         |\n| Israel                                  | 1,287                                   |\n| Other                                   | 156                                     |\n| Total income taxes paid, net of refunds | $ 20,288                                |\n",
+ "response_text": "{\n  \"question\": \"What was the total amount of income taxes paid by NVIDIA, net of refunds, for the fiscal year that concluded on January 25, 2026?\",\n  \"answer\": \"$ 20,288 million\",\n  \"quote\": \"$ 20,288\"\n}",
+ "usage": {
+  "tok_in": 425,
+  "tok_out": 72,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:12:01+00:00"
+}

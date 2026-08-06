@@ -1,0 +1,21 @@
+{
+ "key": "3eca6914e0c36dbdea505109fde41fd5fe935a786c783f5a45d8fa5e7adaa8c5",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "fda80caec23f860ff2cbcec6148a058b3598433643357b6861e651391802f3dd",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Development and deployment of defensive measures):\nTo defend against security threats to our internal infrastructure, our cloud-based services, and our customers' systems, we must  take  a  complex  and  multifaceted  approach.  This  includes  continuously  engineering  more  secure  products  and services, and enhancing security, threat detection, and reliability features, including through the deployment of AI-based and automated defenses. We must also escalate and improve our development processes and the deployment of software updates to address security vulnerabilities in our own products as well as those provided by others in a timely manner. In addition, we must develop mitigation technologies that help to secure customers from attacks even\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2026-06-30, what approach does Microsoft employ to protect its internal infrastructure, cloud services, and customer systems from security threats?\",\n  \"answer\": \"a complex and multifaceted approach\",\n  \"quote\": \"To defend against security threats to our internal infrastructure, our cloud-based services, and our customers' systems, we must take a complex and multifaceted approach.\"\n}",
+ "usage": {
+  "tok_in": 403,
+  "tok_out": 96,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:06+00:00"
+}

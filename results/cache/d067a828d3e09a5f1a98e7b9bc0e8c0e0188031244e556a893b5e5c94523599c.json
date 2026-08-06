@@ -1,0 +1,21 @@
+{
+ "key": "d067a828d3e09a5f1a98e7b9bc0e8c0e0188031244e556a893b5e5c94523599c",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "5651ec9d51e4938ea0b1a38c99594e3c2fa3bc7a76e19ee477d10791b5eb539e",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Continued)):\n| (in millions)              | 2025     | 2024     | 2023     |\n|----------------------------|----------|----------|----------|\n| Digital Media              | $ 17,389 | $ 15,547 | $ 13,838 |\n| Digital Experience         | 5,409    | 4,864    | 4,331    |\n| Publishing and Advertising | 106      | 110      | 115      |\n| Total subscription revenue | $ 22,904 | $ 20,521 | $ 18,284 |\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ending November 28, 2025, what was Adobe's total revenue generated from subscriptions, in millions?\",\n  \"answer\": \"$ 22,904 million\",\n  \"quote\": \"$ 22,904\"\n}",
+ "usage": {
+  "tok_in": 442,
+  "tok_out": 68,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:07+00:00"
+}

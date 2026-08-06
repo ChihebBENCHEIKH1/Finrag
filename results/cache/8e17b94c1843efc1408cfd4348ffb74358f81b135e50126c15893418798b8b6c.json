@@ -1,0 +1,21 @@
+{
+ "key": "8e17b94c1843efc1408cfd4348ffb74358f81b135e50126c15893418798b8b6c",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "61f806482b74e5861aedd94dcc29142a7b2fa291ca92a25349d0c500fd46d6e9",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Membership):\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\n(1) Executive members represented 38,700, 35,400, and 32,300 of total paid members in 2025, 2024, and 2023.\n\nThese membership counts include active memberships as well as memberships that have expired and not renewed within the 12 months prior to the reporting date. These expired memberships make up a small percentage of these membership counts, and many of them are subsequently renewed.\n\nOur member renewal rate was 92.3% in the U.S. and Canada and 89.8% worldwide at the end of 2025. That rate, which excludes affiliates of Business members, is a trailing calculation that captures renewals during the period seven to eighteen months prior to the reporting date. Memberships that have an expiration date in the six months prior to the end of our reporting period are excluded from this calculation, regardless of whether or not they have been renewed. Although most members renew prior to expiration, the vast majority of those who renew late do so within six months of expiration. The timing of renewal after expiration is impacted by a variety of factors, such as warehouse openings and promotional activity.\n",
+ "response_text": "{\n  \"question\": \"What was Costco's worldwide member renewal rate at the close of the 2025 fiscal year?\",\n  \"answer\": \"89.8%\",\n  \"quote\": \"Our member renewal rate was 92.3% in the U.S. and Canada and 89.8% worldwide at the end of 2025.\"\n}",
+ "usage": {
+  "tok_in": 536,
+  "tok_out": 85,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:33+00:00"
+}

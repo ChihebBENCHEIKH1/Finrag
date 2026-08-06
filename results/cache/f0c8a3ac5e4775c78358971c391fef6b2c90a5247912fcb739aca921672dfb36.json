@@ -1,0 +1,21 @@
+{
+ "key": "f0c8a3ac5e4775c78358971c391fef6b2c90a5247912fcb739aca921672dfb36",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "e727ec396f07a3e107e0ba5def1cdf7378a8313d63a95200de0fca564df3a9e5",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Critical Accounting Estimates):\nThe  preparation  of  financial  statements  and  related  disclosures  in  conformity  with  U.S.  generally  accepted  accounting  principles ('GAAP') and the Company's discussion and analysis of its financial condition and operating results require the Company's management to make judgments, assumptions and estimates that affect the amounts reported. Note 1, 'Summary of Significant Accounting Policies' of the Notes to Consolidated Financial Statements in Part II, Item 8 of this Form 10-K describes the significant accounting policies and methods used in the preparation of the Company's consolidated financial statements. Management bases its estimates on historical experience and on various other assumptions it believes to be reasonable under the circumstances, the results of which form the basis for making judgments about the carrying values of assets and liabilities.\n",
+ "response_text": "{\n  \"question\": \"What is the basis for management's estimates regarding the carrying values of assets and liabilities for Apple in the fiscal year ended 2025-09-27?\",\n  \"answer\": \"historical experience and on various other assumptions it believes to be reasonable under the circumstances\",\n  \"quote\": \"Management bases its estimates on historical experience and on various other assumptions it believes to be reasonable under the circumstances\"\n}",
+ "usage": {
+  "tok_in": 435,
+  "tok_out": 94,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:25+00:00"
+}

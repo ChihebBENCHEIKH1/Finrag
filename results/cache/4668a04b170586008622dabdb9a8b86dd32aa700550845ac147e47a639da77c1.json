@@ -1,0 +1,21 @@
+{
+ "key": "4668a04b170586008622dabdb9a8b86dd32aa700550845ac147e47a639da77c1",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "131a3e3abcced9a1bb8f6a2a6526337749474e78dcb1d2c779c0c8f841c53567",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Marketing and Sales):\nWe market our solutions directly to enterprise customers through our sales force and local field offices and directly to businesses and consumers. We license our products to end-user customers through app stores and our own website at adobe.com. We offer many of our products via a SaaS model or a managed services model (both of which are referred to as hosted or cloud-based) as well as through term subscription and pay-per-use models. Our Creative Cloud and Firefly subscriptions include a monthly plan-specific number of generative credits for generative AI tools, and our free plans include a limited number of generative credits. We market and distribute our products through sales channels, which include distributors,\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-11-28, what types of subscription models does Adobe offer for its products?\",\n  \"answer\": \"SaaS model, managed services model, term subscription, and pay-per-use models\",\n  \"quote\": \"We offer many of our products via a SaaS model or a managed services model (both of which are referred to as hosted or cloud-based) as well as through term subscription and pay-per-use models.\"\n}",
+ "usage": {
+  "tok_in": 404,
+  "tok_out": 112,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:52+00:00"
+}

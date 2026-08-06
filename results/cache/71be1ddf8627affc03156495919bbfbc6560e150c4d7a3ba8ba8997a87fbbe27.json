@@ -1,0 +1,21 @@
+{
+ "key": "71be1ddf8627affc03156495919bbfbc6560e150c4d7a3ba8ba8997a87fbbe27",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "1b8991d42358ff8a9c98a6acdd907fd8637db0bb9f15129ebbfd733570e35f93",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: NOTE 7.  LEASES):\n| (in millions)                                                                    | 2025   | 2024   | 2023   |\n|----------------------------------------------------------------------------------|--------|--------|--------|\n| Cash paid for amounts included in the measurement of operating lease liabilities | $ 95   | $ 85   | $ 97   |\n| Right-of-use assets obtained in exchange for operating lease liabilities         | $ 86   | $ 62   | $ 32   |\n",
+ "response_text": "{\n  \"question\": \"For its fiscal year ended November 28, 2025, what was the value, in millions, of the right-of-use assets Adobe obtained in exchange for operating lease liabilities?\",\n  \"answer\": \"$ 86\",\n  \"quote\": \"$ 86\"\n}",
+ "usage": {
+  "tok_in": 396,
+  "tok_out": 70,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:08+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "bfcdf24e7be7dafd1b331ff72d60215c103e9acf546ad720c4551af46c3fb5e1",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "b095f71988ab2e3d0bacbca0694d69730edc12b4480d1e36be4f2f337f81f1a1",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Income Taxes):\n|                                      | 2025    | 2025   | 2024    | 2024   | 2023    | 2023   |\n|--------------------------------------|---------|--------|---------|--------|---------|--------|\n| Federal taxes at statutory rate      | $ 2,272 | 21.0 % | $ 2,045 | 21.0 % | $ 1,782 | 21.0 % |\n| State taxes, net                     | 338     | 3.1    | 288     | 3.0    | 302     | 3.6    |\n| Foreign taxes, net                   | 222     | 2.1    | 109     | 1.1    | 160     | 1.9    |\n| Employee stock ownership plan (ESOP) | (28)    | (0.3)  | (120)   | (1.2)  | (25)    | (0.3)  |\n| Other                                | (85)    | (0.8)  | 51      | 0.5    | (24)    | (0.3)  |\n| Total                                | $ 2,719 | 25.1 % | $ 2,373 | 24.4 % | $ 2,195 | 25.9 % |\n",
+ "response_text": "{\n  \"question\": \"What was the total amount of income taxes for Costco Wholesale Corporation for the fiscal year ended 2025-08-31?\",\n  \"answer\": \"$ 2,719\",\n  \"quote\": \"$ 2,719\"\n}",
+ "usage": {
+  "tok_in": 623,
+  "tok_out": 64,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:10:37+00:00"
+}

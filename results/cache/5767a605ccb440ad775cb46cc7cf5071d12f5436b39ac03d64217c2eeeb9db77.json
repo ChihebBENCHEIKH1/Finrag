@@ -1,0 +1,21 @@
+{
+ "key": "5767a605ccb440ad775cb46cc7cf5071d12f5436b39ac03d64217c2eeeb9db77",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "db62ddd09b203b88a82a59b08b1ac1955749a4b194c1ba92b0e0c1c27d9248e8",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Human Capital Management):\nAs of  the  end  of  fiscal  year  2026,  we  had  approximately  42,000  employees  in  38  countries;  31,000  were  engaged  in  research  and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.\n\nTo execute our business strategy successfully, we focus on recruiting, developing, and retaining top global talent.\n\nWithin our workforce, more than 80 percent have technical roles and more than half of the workforce hold an advanced degree. Our employees also help to surface top talent, with over 40 percent of our new hires in fiscal year 2026 coming from employee referrals. In fiscal year 2026, our turnover rate was 3.7 percent.\n\nWe invest in employee development through on-the-job trainings and tuition reimbursement programs.\n\nOur  compensation  and  benefits  are  designed  to  reward  performance  and  align  employee  interests  with  those  of  our  shareholders through equity participation and comprehensive health and financial wellness programs. We also utilize employee listening systems to gather feedback and maintain an inclusive culture where hiring and promotions are based on merit.\n",
+ "response_text": "{\n  \"question\": \"What was the employee turnover rate for NVIDIA in fiscal year 2026?\",\n  \"answer\": \"3.7 percent\",\n  \"quote\": \"In fiscal year 2026, our turnover rate was 3.7 percent.\"\n}",
+ "usage": {
+  "tok_in": 536,
+  "tok_out": 62,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:58+00:00"
+}

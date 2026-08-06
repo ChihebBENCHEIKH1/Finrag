@@ -1,0 +1,21 @@
+{
+ "key": "b707b3fc75360788ca19141a9a93a41cb1930196b1a313cdc76b0fc3b98d6657",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "2abaaba6e020963b1babd1a1173ec6f32f2f4da47885d1c76c838415754383b2",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Disaggregation of Income Statement Expenses):\nIn November 2024, the FASB  issued  ASU No. 2024-03, Income Statement-Reporting  Comprehensive  Income-Expense Disaggregation Disclosures (Subtopic 220-40): Disaggregation of Income Statement Expenses ('ASU 2024-03') and in January 2025, the  FASB  issued  ASU  No.  2025-01, Income  Statement-Reporting  Comprehensive  Income-Expense  Disaggregation  Disclosures (Subtopic  220-40):  Clarifying  the  Effective  Date ,  which  clarified  the  effective  date  of  ASU  2024-03.  ASU  2024-03  will  require  the Company to disclose the amounts of purchases of inventory, employee compensation, depreciation and intangible asset amortization, as applicable,  included  in  certain  expense  captions  in  the  Consolidated  Statements  of  Operations,  as  well  as  qualitatively  describe remaining  amounts  included  in  those  captions.  ASU  2024-03  will  also  require  the  Company  to  disclose  both  the  amount  and  the Company's  definition  of  selling  expenses.  The  Company  will  adopt  ASU  2024-03  in  its  fourth  quarter  of  2028  using  a  prospective transition method.\n",
+ "response_text": "{\n  \"question\": \"When does Apple Inc. plan to implement ASU 2024-03, regarding the disaggregation of income statement expenses, for the fiscal year ended 2025-09-27?\",\n  \"answer\": \"fourth quarter of 2028\",\n  \"quote\": \"The Company will adopt ASU 2024-03 in its fourth quarter of 2028 using a prospective transition method.\"\n}",
+ "usage": {
+  "tok_in": 616,
+  "tok_out": 103,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:07+00:00"
+}

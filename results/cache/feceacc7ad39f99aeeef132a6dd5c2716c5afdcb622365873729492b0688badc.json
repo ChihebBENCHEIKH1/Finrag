@@ -1,0 +1,21 @@
+{
+ "key": "feceacc7ad39f99aeeef132a6dd5c2716c5afdcb622365873729492b0688badc",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "eb4b98d9853bccfc4216f2e7fb9a0ebbcda67798bb21e2f08715ee44f704458e",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Adobe Analytics and Adobe Customer Journey Analytics):\nAdobe  Analytics  helps  our  customers  create  a  holistic  view  of  their  business  by  turning  their  customer  interactions  into actionable insights. Driven by AI and machine learning, Adobe Analytics collects, organizes and structures vast streams of data from virtually any channel, including streaming web data, to deliver real-time insights that are easy for our customers to process, analyze and share to quickly identify problems and opportunities and to drive conversion and relevant customer experiences.\n\nAdobe Customer Journey Analytics brings a powerful set of analytics tools that allow our customers to interactively explore and visualize the end-to-end customer journey across multiple channels and utilize AI-powered insights, while making such analytics more accessible across their organization, to ensure that customer journeys flow seamlessly regardless of channel.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-11-28, what is the primary function of Adobe Analytics for ADBE's customers?\",\n  \"answer\": \"To create a holistic view of their business by turning their customer interactions into actionable insights.\",\n  \"quote\": \"Adobe Analytics helps our customers create a holistic view of their business by turning their customer interactions into actionable insights.\"\n}",
+ "usage": {
+  "tok_in": 434,
+  "tok_out": 91,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:09:57+00:00"
+}

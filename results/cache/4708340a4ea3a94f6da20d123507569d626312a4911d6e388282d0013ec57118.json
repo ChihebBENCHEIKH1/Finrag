@@ -1,0 +1,21 @@
+{
+ "key": "4708340a4ea3a94f6da20d123507569d626312a4911d6e388282d0013ec57118",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "cfa72a743d13203f0e76aa3b3bcc921bb5e4545efa687e26ae0921e64aa47cdc",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: PART II Item 8):\nRevenue  and  costs  are  generally  directly  attributed  to  our  segments.  However,  due  to  the  integrated  structure  of  our business,  certain  revenue  recognized  and  costs  incurred  by  one  segment  may  benefit  other  segments.  Revenue  from certain contracts is allocated among the segments based on the relative value of the underlying products and services, which can include allocation based on actual prices charged, prices when sold separately, or estimated costs plus a profit margin. Cost of revenue is allocated in certain cases based on a relative revenue methodology. Operating expenses that are allocated primarily include those relating to our investments in AI infrastructure and training, as well as marketing of products and services, from which multiple segments benefit and are generally allocated based on relative gross margin.\n\nIn addition, certain costs are incurred at a corporate level and allocated to our segments. These allocated costs generally include legal, including settlements and fines, information technology, human resources, finance, excise taxes, field selling, shared facilities  services,  customer  service  and  support,  and  severance  incurred  as  part  of  a  corporate  program.  Each allocation  is  measured  differently  based  on  the  specific  facts  and  circumstances  of  the  costs  being  allocated  and  is generally based on relative gross margin or relative headcount.\n\nSegment  revenue,  cost  of  revenue,  operating  expenses,  and  operating  income  were  as  follows  during  the  periods presented:\n",
+ "response_text": "{\n  \"question\": \"For Microsoft's fiscal year ended 2026-06-30, what is the primary method used to allocate operating expenses that benefit multiple segments, such as AI infrastructure investments and marketing?\",\n  \"answer\": \"relative gross margin\",\n  \"quote\": \"Operating expenses that are allocated primarily include those relating to our investments in AI infrastructure and training, as well as marketing of products and services, from which multiple segments benefit and are generally allocated based on relative gross margin.\"\n}",
+ "usage": {
+  "tok_in": 608,
+  "tok_out": 109,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:05+00:00"
+}

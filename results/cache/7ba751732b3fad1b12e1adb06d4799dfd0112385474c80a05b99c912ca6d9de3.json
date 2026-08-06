@@ -1,0 +1,21 @@
+{
+ "key": "7ba751732b3fad1b12e1adb06d4799dfd0112385474c80a05b99c912ca6d9de3",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "d3e01cf75fa378f869c91c811ffadc96d5cf7bf9e592b38ee32d8eae8261c94b",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Unrealized Losses on Debt Investments):\n|                                       | Less than 12 Months   | Less than 12 Months   | 12 Months or Greater   | 12 Months or Greater   |                  | Total             |\n|---------------------------------------|-----------------------|-----------------------|------------------------|------------------------|------------------|-------------------|\n| (In millions)                         | Fair Value            | Unrealized Losses     | Fair Value             | Unrealized Losses      | Total Fair Value | Unrealized Losses |\n| June 30, 2026                         |                       |                       |                        |                        |                  |                   |\n| U.S. government and agency securities | $ 19,100              | $ (100)               | $ 22,042               | $ (1,054)              | $ 41,142         | $ (1,154)         |\n| Foreign government bonds              | 74                    | (1)                   | 30                     | (6)                    | 104              | (7)               |\n| Mortgage- and asset-backed securities | 905                   | (5)                   | 129                    | (18)                   | 1,034            | (23)              |\n| Corporate notes and bonds             | 5,066                 | (31)                  | 909                    | (40)                   | 5,975            | (71)              |\n| Municipal securities                  | 0                     | 0                     | 122                    | (19)                   | 122              | (19)              |\n| Total                                 | $ 25,145              | $ (137)               | $ 23,232               | $ (1,137)              | $ 48,377         | $ (1,274)         |\n",
+ "response_text": "{\n  \"question\": \"For Microsoft's fiscal year ending June 30, 2026, what was the total fair value of U.S. government and agency securities with unrealized losses held for 12 months or greater?\",\n  \"answer\": \"$ 22,042\",\n  \"quote\": \"$ 22,042\"\n}",
+ "usage": {
+  "tok_in": 707,
+  "tok_out": 83,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:23+00:00"
+}

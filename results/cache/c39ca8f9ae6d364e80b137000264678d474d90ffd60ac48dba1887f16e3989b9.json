@@ -1,0 +1,21 @@
+{
+ "key": "c39ca8f9ae6d364e80b137000264678d474d90ffd60ac48dba1887f16e3989b9",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "057449a498a36cfdfdfd913ea9d0462a9526b1a83291b143bedddb2431413e70",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Note 11 - Debt):\n|                                              |   Expected Remaining Term (years) | Effective Interest Rate   | Jan 25, 2026   | Jan 26, 2025   |\n|----------------------------------------------|-----------------------------------|---------------------------|----------------|----------------|\n|                                              |                                   |                           | (In millions)  | (In millions)  |\n| 3.20% Notes Due 2026                         |                               0.6 | 3.31%                     | 1,000          | 1,000          |\n| 1.55% Notes Due 2028                         |                               2.4 | 1.64%                     | 1,250          | 1,250          |\n| 2.85% Notes Due 2030                         |                               4.2 | 2.93%                     | 1,500          | 1,500          |\n| 2.00% Notes Due 2031                         |                               5.4 | 2.09%                     | 1,250          | 1,250          |\n| 3.50% Notes Due 2040                         |                              14.2 | 3.54%                     | 1,000          | 1,000          |\n| 3.50% Notes Due 2050                         |                              24.2 | 3.54%                     | 2,000          | 2,000          |\n| 3.70% Notes Due 2060                         |                              34.2 | 3.73%                     | 500            | 500            |\n| Unamortized debt discount and issuance costs |                                   |                           | (32)           | (37)           |\n| Net carrying amount                          |                                   |                           | 8,468          | 8,463          |\n| Less short-term portion                      |                                   |                           | (999)          | -              |\n| Total long-term portion                      |                                   |                           | $ 7,469        | $ 8,463        |\n",
+ "response_text": "{\n  \"question\": \"What was the total long-term portion of debt for NVIDIA as of January 25, 2026?\",\n  \"answer\": \"$ 7,469\",\n  \"quote\": \"$ 7,469\"\n}",
+ "usage": {
+  "tok_in": 791,
+  "tok_out": 60,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:12:07+00:00"
+}

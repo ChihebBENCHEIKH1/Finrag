@@ -1,0 +1,21 @@
+{
+ "key": "df61465a2d9d84c608f2e244766389d1e45db93d440a669cd1e7760b3a1315b0",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "48b0f156a5b95a284a945cd27f65f17a65656fcbfa5d3df3d2bde9c3d9606549",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: PART II Item 7):\nOur products are generally sold with a right of return, we may provide other credits or incentives, and in certain instances we  estimate  customer  usage  of  our  products  and  services,  which  are  accounted  for  as  variable  consideration  when determining the amount of revenue to recognize. Returns and credits are estimated at contract inception and updated at the  end  of  each  reporting  period  if  additional  information  becomes  available.  Changes  to  our  estimated  variable consideration were not material for the periods presented.\n\nRemaining performance obligations represent the revenue we expect to recognize for our products and services for which control  has  not  yet  been  transferred  to  customers.  We  estimate  total  consideration  to  be  received  at  the  outset  of  the agreement and throughout the term of the agreement. Estimating the total consideration and revenue that will be allocated to  remaining  performance  obligation  can  involve  significant  judgments,  including  identifying  and  assessing  variable consideration  and  potential  renegotiation  of  commitments.  We  consider  factors  such  as  the  nature  of  the  terms  and duration of the contract across our portfolio of contracts.\n",
+ "response_text": "{\n  \"question\": \"For Microsoft's fiscal year ending June 30, 2026, how are returns and credits accounted for in relation to revenue recognition?\",\n  \"answer\": \"Returns and credits are estimated at contract inception and updated at the end of each reporting period if additional information becomes available.\",\n  \"quote\": \"Returns and credits are estimated at contract inception and updated at the end of each reporting period if additional information becomes available.\"\n}",
+ "usage": {
+  "tok_in": 548,
+  "tok_out": 98,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:01+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "62b09238605e9affcfd2c00cf47e72243c8572d11144ede46492aa955ee75c09",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "836f2843008e233113b6558d06db52d570db7c2c9fc77ef373a2e72b94f85c2d",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Climate change may have a long-term impact on our business.):\nStakeholder groups may find us insufficiently responsive to the implications of climate change, and therefore we may face legal action or reputational  harm.  We  may  not  achieve  our  stated  sustainability-related  goals,  which  could  harm  our  reputation,  or  we  may  incur additional, unexpected costs to achieve such goals. We may also experience contractual disputes due to supply chain delays arising from climate change-related disruptions, which could result in increased litigation and costs.\n\nWe also face risks related to business trends that may be influenced by climate change concerns. Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.\n",
+ "response_text": "{\n  \"question\": \"What is a potential negative impact on NVIDIA's business due to the energy consumption of its GPUs, as stated in their 10-K filing for the fiscal year ended January 25, 2026?\",\n  \"answer\": \"NVIDIA's business could be negatively impacted by concerns around the high absolute energy requirements of its GPUs.\",\n  \"quote\": \"Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.\"\n}",
+ "usage": {
+  "tok_in": 436,
+  "tok_out": 121,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:42+00:00"
+}

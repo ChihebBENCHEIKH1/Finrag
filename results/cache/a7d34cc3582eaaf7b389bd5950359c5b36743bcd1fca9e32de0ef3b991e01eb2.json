@@ -1,0 +1,21 @@
+{
+ "key": "a7d34cc3582eaaf7b389bd5950359c5b36743bcd1fca9e32de0ef3b991e01eb2",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "0036fb18cae8e52aae20041c10bf29becedc05482c92dfe6c32acec240fe2ae5",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Other Planned Uses of Capital):\nWe  will  continue  to  invest  in  sales,  marketing,  product  support  infrastructure,  and  existing  and  advanced  areas  of technology, as well as acquisitions that align with our business strategy. Additions to property and equipment will continue, including new facilities, datacenters, and computer systems for research and development, sales and marketing, support, and administrative staff. We will continue to invest in capital expenditures to support growth in our cloud offerings and our investments  in  AI  training  and  other  infrastructure.  We  have  operating  and  finance  leases  for  datacenters  and  related infrastructure, servers and network equipment, corporate offices, and research and development facilities. We have not engaged  in  any  related  party  transactions  or  arrangements  with  unconsolidated  entities  or  other  persons  that  are reasonably likely to materially affect liquidity or the availability of capital resources.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended June 30, 2026, what is Microsoft's stance on engaging in related party transactions that could significantly impact its liquidity or capital resources?\",\n  \"answer\": \"Microsoft has not engaged in any such transactions.\",\n  \"quote\": \"We have not engaged in any related party transactions or arrangements with unconsolidated entities or other persons that are reasonably likely to materially affect liquidity or the availability of capital resources.\"\n}",
+ "usage": {
+  "tok_in": 474,
+  "tok_out": 102,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:07+00:00"
+}

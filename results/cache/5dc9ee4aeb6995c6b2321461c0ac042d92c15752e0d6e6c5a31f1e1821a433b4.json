@@ -1,0 +1,21 @@
+{
+ "key": "5dc9ee4aeb6995c6b2321461c0ac042d92c15752e0d6e6c5a31f1e1821a433b4",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "01e3688efa252981bd92c81b22c943e91731c785705a5a9c391fbf434f21351e",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Revenue Allowances):\nFor products sold with a right of return, we record a reduction to revenue by establishing a sales return allowance for estimated product returns at the time revenue is recognized, based primarily on historical return rates. However, if product returns for a fiscal period are anticipated  to  exceed  historical  return  rates,  we  may  determine  that  additional  sales  return  allowances  are  required  to  reflect  our estimated exposure for product returns. Return rights for certain stocking distributors for specific products are contractually limited based on  a  percentage  of  prior  quarter  shipments.  For  shipments  to  other  customers,  we  do  not  allow  returns,  although  we  may  approve returns for credit or refund based on applicable facts and circumstances.\n\nWe account for customer programs, which involve rebates and marketing development funds, or MDFs, as a reduction in revenue and accrue for such programs based on the amount we expect to be claimed by customers. Certain customer programs include distributor price  incentives  or  other  channel  programs  for  specific  products  and  customer  classes  which  require  judgment  as  to  whether  the applicable incentives will be attained. Estimates for customer program accruals include a combination of historical attainment and claim rates and may be adjusted based on relevant internal and external factors.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2026-01-25, how does NVDA account for customer programs involving rebates and marketing development funds?\",\n  \"answer\": \"as a reduction in revenue\",\n  \"quote\": \"We account for customer programs, which involve rebates and marketing development funds, or MDFs, as a reduction in revenue and accrue for such programs based on the amount we expect to be claimed by customers.\"\n}",
+ "usage": {
+  "tok_in": 553,
+  "tok_out": 99,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:55+00:00"
+}

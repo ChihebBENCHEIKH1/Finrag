@@ -1,0 +1,21 @@
+{
+ "key": "0f58bd4295f2f34cd2d405392e1a52b7d500ac9c4b748f315f3362fa8321be5d",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "d7e99ed8e0cec2aed4700f2b2e520a589277e93653af99dbf4ac693b2c995bcd",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing;\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Our business is exposed to the burden and risks associated with litigation, investigations and regulatory proceedings.):\nWe currently and will  likely  continue  to  face  legal,  administrative  and  regulatory  proceedings,  claims,  demands  and/or  investigations involving  shareholder,  consumer, competition, intellectual property and/or other issues relating to our business. For example, we are defending a securities class action lawsuit from multiple shareholders asserting claims that we and certain of our officers made false and/or misleading statements related to channel inventory and the impact of cryptocurrency mining on GPU demand in 2017 and 2018. Litigation and regulatory proceedings are inherently uncertain, and adverse rulings could occur, including monetary damages or fines, or an  injunction  stopping  us  from  manufacturing  or  selling  certain  products,  engaging  in  certain  business  practices,  or  requiring  other remedies,  such  as  compulsory  licensing  of  patents. An  unfavorable  outcome  or  settlement  may  result  in  a  material  adverse  impact. Regardless of the outcome, litigation can be costly, time-consuming, and disruptive to our operations.\n",
+ "response_text": "{\n  \"question\": \"What type of lawsuit is NVIDIA defending against from multiple shareholders regarding statements made in 2017 and 2018, as of the fiscal year ended January 25, 2026?\",\n  \"answer\": \"a securities class action lawsuit\",\n  \"quote\": \"we are defending a securities class action lawsuit from multiple shareholders asserting claims that we and certain of our officers made false and/or misleading statements related to channel inventory and the impact of cryptocurrency mining on GPU demand in 2017 and 2018.\"\n}",
+ "usage": {
+  "tok_in": 526,
+  "tok_out": 124,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:11:52+00:00"
+}
