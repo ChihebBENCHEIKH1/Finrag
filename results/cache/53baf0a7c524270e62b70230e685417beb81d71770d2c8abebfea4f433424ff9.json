@@ -1,0 +1,21 @@
+{
+ "key": "53baf0a7c524270e62b70230e685417beb81d71770d2c8abebfea4f433424ff9",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "c2f4b556de089fa8b9bdadac4e4350b0ec05c4886870cf61680fd68c4923c1a9",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the date of the report issued by the auditors regarding Costco Wholesale Corporation's internal control over financial reporting for the fiscal year ended August 31, 2025?\n\nGOLD_ANSWER:\nOctober 7, 2025\n\nGOLD_EVIDENCE:\nour report dated October 7, 2025 expressed an unqualified opinion on the effectiveness of the Company's internal control over financial reporting.\n\nCANDIDATE_ANSWER:\nWe have audited Costco Wholesale Corporation and subsidiaries ' (the Company) internal control over financial reporting as of August 31, 2025, based on criteria established in Internal Control - Integrated Framework (2013) issued by the Committee of Sponsoring  Organizations  of  the  Treadway  Commission.  In  our  opinion,  the  Company  maintained,  in  all  material  respects, effective  internal  control  over  financial  reporting  as  of  August  31,  2025,  based  on  criteria  established  in Internal  Control  Integrated Framework (2013) issued by the Committee of Sponsoring Organizations of the Treadway Commission.\n\nWe also have audited, in accordance with the standards of the Public Company Accounting Oversight Board (United States) (PCAOB),  the  consolidated  balance  sheets  of  the  Company  as  of  August  31,  2025  and  September  1,  2024,  the  related consolidated statements of income, comprehensive income, equity, and cash flows for each of the fiscal years in the three-year period ended August 31, 2025, and the related notes (collectively, the consolidated financial statements), and our report dated October 7, 2025 expressed an unqualified opinion on those consolidated financial statements.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"our report dated October\\u00a07, 2025 expressed an unqualified opinion on those consolidated financial statements.\",\n  \"reason\": \"The candidate answer explicitly states the date 'October 7, 2025' in relation to the auditor's report, which matches the GOLD_ANSWER.\"\n}",
+ "usage": {
+  "tok_in": 693,
+  "tok_out": 83,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:31+00:00"
+}

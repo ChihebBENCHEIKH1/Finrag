@@ -1,0 +1,21 @@
+{
+ "key": "cdede75be9d432f74921430a357c8ebc9f43294d8a027e176da93a715397d6f4",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "2494784b5b58c33a1716bab4da6ee5160dd7bd10ca59d4852a4af73d4ea5c9e4",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor Apple's fiscal year ending in 2025, what was the total number of weighted-average diluted shares?\n\nGOLD_ANSWER:\n15,004,697\n\nGOLD_EVIDENCE:\n15,004,697\n\nCANDIDATE_ANSWER:\nBasic  net  income  per  share  is  computed  using  the  weighted  average  number  of  common  shares  outstanding  for  the  period, excluding unvested stock-based awards and purchase rights. Diluted net income per share is based upon the weighted average common shares outstanding for the period plus dilutive potential common shares, including unvested restricted stock units, stock purchase rights and performance share awards using the treasury stock method. Performance share awards are included based on the number of shares that would be issued as if the end of the reporting period was the end of the performance period and the result was dilutive.\n\nThe following table sets forth the computation of basic and diluted net income per share for fiscal 2025, 2024 and 2023:\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer provides a definition of basic and diluted net income per share and a table header, but it does not contain the specific numerical value for the weighted-average diluted shares for fiscal year 2025.\"\n}",
+ "usage": {
+  "tok_in": 519,
+  "tok_out": 66,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:11+00:00"
+}

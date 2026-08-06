@@ -1,0 +1,21 @@
+{
+ "key": "8519bc01f75cc084db1e477370d7d287db34ae53bc129bde0165babfc4743396",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "e1572e281358efae175457eeca090f8f8732975a79a391e752c1374a4cb817f6",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended November 28, 2025, what was the total amount of unrecognized tax benefits for ADBE, excluding interest and penalties?\n\nGOLD_ANSWER:\n$693 million\n\nGOLD_EVIDENCE:\nThe gross liabilities for unrecognized tax benefits excluding interest and penalties were $693 million and $683 million at the end of fiscal 2025 and 2024, respectively.\n---\nOur policy is to record interest and penalties related to unrecognized tax benefits in income tax expense.\n\nCANDIDATE_ANSWER:\nAs of September 27, 2025, the total amount of gross unrecognized tax benefits was $23.2 billion, of which $10.6 billion, if recognized, would impact the Company's effective tax rate. As of September 28, 2024, the total amount of gross unrecognized tax benefits was $22.0 billion, of which $10.8 billion, if recognized, would have impacted the Company's effective tax rate.\n\nThe aggregate change in the balance of gross unrecognized tax benefits, which excludes interest and penalties, for 2025, 2024 and 2023 is as follows (in millions):\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer provides figures for unrecognized tax benefits as of September 27, 2025, and September 28, 2024, which are different from the fiscal year ended November 28, 2025, specified in the question. The values provided ($23.2 billion and $22.0 billion) also do not match the gold answer of $693 million. The candidate also mentions 'The aggregate change in the balance of gross unrecognized tax benefits, which excludes interest and penalties, for 2025, 2024 and 2023 is as follows (in millions):' but does not provide the actual values for these years, making it impossible to extract the correct answer from the provided text.\"\n}",
+ "usage": {
+  "tok_in": 555,
+  "tok_out": 184,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:23+00:00"
+}

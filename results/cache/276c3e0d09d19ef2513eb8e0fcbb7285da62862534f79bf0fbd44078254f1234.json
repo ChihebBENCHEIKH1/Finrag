@@ -1,0 +1,21 @@
+{
+ "key": "276c3e0d09d19ef2513eb8e0fcbb7285da62862534f79bf0fbd44078254f1234",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "b5d521a8ef2fc06738924548645e98519abced44e8b60822cd3357d977eeda51",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-09-27, what was the total number of common stock shares issued and outstanding for Apple Inc. as of October 17, 2025?\n\nGOLD_ANSWER:\n14,776,353,000 shares\n\nGOLD_EVIDENCE:\n14,776,353,000 shares of common stock were issued and outstanding as of October 17, 2025.\n---\nIndicate by check mark whether the Registrant has filed a report on and attestation to its management's assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. ☒\n\nCANDIDATE_ANSWER:\nBasic  net  income  per  share  is  computed  using  the  weighted  average  number  of  common  shares  outstanding  for  the  period, excluding unvested stock-based awards and purchase rights. Diluted net income per share is based upon the weighted average common shares outstanding for the period plus dilutive potential common shares, including unvested restricted stock units, stock purchase rights and performance share awards using the treasury stock method. Performance share awards are included based on the number of shares that would be issued as if the end of the reporting period was the end of the performance period and the result was dilutive.\n\nThe following table sets forth the computation of basic and diluted net income per share for fiscal 2025, 2024 and 2023:\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer discusses how basic and diluted net income per share are computed and provides a table for fiscal years 2025, 2024, and 2023. However, it does not state the total number of common stock shares issued and outstanding as of October 17, 2025, which is the specific information requested in the question and provided in the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 657,
+  "tok_out": 107,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:08+00:00"
+}

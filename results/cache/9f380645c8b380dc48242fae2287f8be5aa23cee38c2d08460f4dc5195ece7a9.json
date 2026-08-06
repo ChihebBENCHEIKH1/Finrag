@@ -1,0 +1,21 @@
+{
+ "key": "9f380645c8b380dc48242fae2287f8be5aa23cee38c2d08460f4dc5195ece7a9",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "633cf17372ade53f430d069b8875e931b39a8e299d052a2ae68dd05a96d9c9b2",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-09-27, what is one characteristic of the highly competitive global markets in which Apple Inc. offers its products and services?\n\nGOLD_ANSWER:\naggressive price competition\n\nGOLD_EVIDENCE:\nThese markets are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses.\n\nCANDIDATE_ANSWER:\nThe Company offers a portfolio of fee-based service and support products under the AppleCare brand. The offerings provide priority access to Apple technical support, access to the global Apple authorized service network for repair and replacement services, and in many cases additional coverage for instances of accidental damage or theft and loss, depending on the country and type of product. ®\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer does not mention 'aggressive price competition' or any other characteristic of the highly competitive global markets as described in the gold answer and evidence. It discusses AppleCare services instead.\"\n}",
+ "usage": {
+  "tok_in": 446,
+  "tok_out": 59,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:02+00:00"
+}

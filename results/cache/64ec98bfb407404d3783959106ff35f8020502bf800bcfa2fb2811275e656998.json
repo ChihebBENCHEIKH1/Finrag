@@ -1,0 +1,21 @@
+{
+ "key": "64ec98bfb407404d3783959106ff35f8020502bf800bcfa2fb2811275e656998",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "1314cc8748696c2797a6a0a45f4036a03bdff4410b57991695071a708e06bea1",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the balance of non-marketable equity securities for NVIDIA at the beginning of the period for the fiscal year ended January 25, 2026?\n\nGOLD_ANSWER:\n$ 3,387 million\n\nGOLD_EVIDENCE:\n$ 3,387\n\nCANDIDATE_ANSWER:\n(1)    In the first quarter of fiscal year 2026, one investment was reclassified from non-marketable equity securities to marketable securities following public market trading. The balance as of January 25, 2026 includes $10.5 billion of investments which are subject to short-term lock-up restrictions on the ability to sell.\n\n(2)    The long-term portion of marketable equity securities, which are subject to lock-up restrictions through December 2027 of $4.8 billion as of January 25, 2026, is included in other assets.\n\nPublicly-held equity securities are subject to market price volatility. Net unrealized gains on investments in publicly-held equity securities held at period end were $6.6 billion for fiscal year 2026. Net unrealized gains on investments in publicly-held equity securities held at period end were not significant for fiscal years 2025 and 2024.\n\nNet  realized  gains  on  investments  in  publicly-held  equity  securities  sold  were  not  significant  for  fiscal  years  2026,  2025,  and  2024, reflecting the difference between the sale proceeds and the carrying value of the equity securities at the beginning of the period or the purchase date, if later.\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer discusses marketable securities and reclassifications, but does not provide the balance of non-marketable equity securities for the fiscal year ended January 25, 2026. The gold answer specifies a value for non-marketable equity securities, which is not present in the candidate.\"\n}",
+ "usage": {
+  "tok_in": 669,
+  "tok_out": 84,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:30:02+00:00"
+}

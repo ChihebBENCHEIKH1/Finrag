@@ -1,0 +1,31 @@
+{
+ "tier": "retrieval",
+ "split": "dev",
+ "system": "bm25",
+ "k": 5,
+ "metrics": {
+  "n": 40,
+  "recall@5": 0.875,
+  "recall@5_wilson95": [
+   0.7389,
+   0.9454
+  ],
+  "recall@1": 0.675,
+  "precision@5": 0.195,
+  "mrr@10": 0.7515,
+  "recall_by_qtype": {
+   "factual": 0.85,
+   "multi": 1.0,
+   "table": 0.8571
+  }
+ },
+ "cost_usd_fresh": 0.0,
+ "ts": "2026-08-06T22:28:41+00:00",
+ "git_sha": "b4c9409",
+ "config_hash": "e8ed81af2a90d9bc",
+ "peeks": {
+  "count": 0,
+  "budget": 3,
+  "entries": []
+ }
+}

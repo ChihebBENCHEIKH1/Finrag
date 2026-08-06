@@ -1,0 +1,21 @@
+{
+ "key": "e526a7936a01322a5e88364af623579f541f937eb3fa0cae314ba08f6e0c21a5",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "c9d0852c1896a58cb635b8faad6b291adf16fcf5bc49624b3434fa361902306a",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2026-06-30, what is the basis for allocating operating expenses related to AI infrastructure and training investments across Microsoft's segments?\n\nGOLD_ANSWER:\nrelative gross margin\n\nGOLD_EVIDENCE:\nOperating expenses that are allocated primarily include those relating to our investments in AI infrastructure and training, as well as marketing of products and services, from which multiple segments benefit and are generally allocated based on relative gross margin.\n\nCANDIDATE_ANSWER:\nRevenue increased $50.1 billion or 18% driven by growth in Microsoft Cloud. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue decreased driven by XBOX (formerly Gaming), offset in part by growth in Search advertising.\n\nCost of revenue increased $18.5 billion or 21% driven by growth in Microsoft Cloud.\n\nGross margin increased $31.6 billion or 16% with growth across each of our segments.\n\n- Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.\n- Microsoft Cloud  gross  margin  percentage  decreased  to  66%  driven  by  continued  investments  in AI infrastructure  and  growing  AI  product  usage,  offset  in  part  by  efficiency  gains  in  Azure  and  Microsoft  365 Commercial cloud.\n\nOperating expenses increased $4.9 billion or 7% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio, impairment and other related expenses in our XBOX business, investments in commercial sales, and higher Copilot advertising expenses.\n\nOperating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud.\n\nRevenue and operating income both included a favorable foreign currency impact of 2%.\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer discusses revenue, cost of revenue, gross margin, and operating expenses, including mentions of AI infrastructure and investments. However, it does not state the basis for allocating operating expenses related to AI infrastructure and training investments across Microsoft's segments, which is 'relative gross margin' according to the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 706,
+  "tok_out": 87,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:47+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "0da3384f7f9e6936315abc603bde8b3ec86a67e8190dad402e28e1991a15429c",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "e48329330ca900f8c0f67e657c3286cbd2bbf42b532e6d0d7ee24d6aee87b765",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat kind of claims could arise for ADBE in the fiscal year ended 2025-11-28 due to the use and availability of third-party AI models in their solutions?\n\nGOLD_ANSWER:\nintellectual property infringement claims\n\nGOLD_EVIDENCE:\nThe use and availability of third-party AI models in our solutions could result in scrutiny and legal liability, including intellectual property infringement claims.\n\nCANDIDATE_ANSWER:\nAdditionally, as we offer more third-party AI models in our solutions, we face risks inherent in how third-party AI models used in our solutions have been developed and deployed, including situations in which the third party may lack a proper license or consent for the training data used for their  model. The use and availability of third-party AI models in our solutions could result in scrutiny and legal liability, including intellectual property infringement claims. Such claims or scrutiny could cause reputational harm and loss of customers, and adversely impact our business and financial results. In addition, new competition regulations on AI development and deployment could impose new requirements on our markets that could impact our business and financial results.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"intellectual property infringement claims\",\n  \"reason\": \"The candidate answer explicitly states 'intellectual property infringement claims', which directly matches the GOLD_ANSWER and is supported by the GOLD_EVIDENCE.\"\n}",
+ "usage": {
+  "tok_in": 514,
+  "tok_out": 57,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:17+00:00"
+}

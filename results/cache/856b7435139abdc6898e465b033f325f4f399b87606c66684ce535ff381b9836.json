@@ -1,0 +1,21 @@
+{
+ "key": "856b7435139abdc6898e465b033f325f4f399b87606c66684ce535ff381b9836",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "e51a2d611989efe732e065c90edd36518f31596c22a220b378cb9657d7983273",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat types of components are needed for Microsoft's datacenters, as of the fiscal year ended 2026-06-30?\n\nGOLD_ANSWER:\npermitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components\n\nGOLD_EVIDENCE:\nOur datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components.\n\nCANDIDATE_ANSWER:\nAs of June 30, 2026, we had additional leases, primarily for datacenters, that had not yet commenced of $329.1 billion, with some arrangements subject to certain contractual conditions being met. These leases will commence between fiscal year 2027 and fiscal year 2033 with lease terms of 1 year to 20 years.\n",
+ "response_text": "{\n \"correct\": false,\n \"quote\": \"\",\n \"reason\": \"The candidate answer discusses datacenter leases and their financial value, which is not relevant to the question about the types of components needed for Microsoft's datacenters. The candidate answer does not contain any information about the components themselves.\"\n}",
+ "usage": {
+  "tok_in": 472,
+  "tok_out": 65,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:43+00:00"
+}

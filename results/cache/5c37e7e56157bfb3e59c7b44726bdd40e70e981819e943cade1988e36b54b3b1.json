@@ -1,0 +1,21 @@
+{
+ "key": "5c37e7e56157bfb3e59c7b44726bdd40e70e981819e943cade1988e36b54b3b1",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "08f117843ad1e7e0a80acd3c8a3681bc1b761f1f989475f0ca69ca5907bbb397",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2026-06-30, what type of sales activities does Microsoft use to serve large multinational enterprises and public sector organizations?\n\nGOLD_ANSWER:\nDirect sales activities\n\nGOLD_EVIDENCE:\nDirect sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses.\n\nCANDIDATE_ANSWER:\nDistribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses. Indirect sales activities  serve  customers  through  a  broad  network  of  partners  that  support  the  sale,  deployment,  and  management  of Microsoft products and services worldwide.\n\nThe indirect channel extends the reach of commercial offerings and supports customers across industries, geographies, and organization sizes. Sales and distribution models continue to evolve to support cloud-based, subscription-based, and consumption-based offerings while maintaining multiple options through which customers may acquire and manage our products and services.\n\nOEMs license  and  preinstall  certain  Microsoft  software  on  devices  that  are  sold  to  end  customers.  In  addition,  certain products and services are available through online purchasing channels and digital marketplaces.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses.\",\n  \"reason\": \"The candidate answer explicitly states that 'Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations'.\"\n}",
+ "usage": {
+  "tok_in": 552,
+  "tok_out": 66,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:44+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "28cc2b2f31b3c1f31527e20295717527796a76ab0af616e2944514ef3e7738d3",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "bc6717072e773d68891243408d172d665eba369f6bae1fdd1fbb84e2ef31671c",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total subscription revenue for ADBE in the fiscal year ending November 28, 2025?\n\nGOLD_ANSWER:\n$ 22,904 million\n\nGOLD_EVIDENCE:\n$ 22,904\n\nCANDIDATE_ANSWER:\n- Total Adobe ARR of approximately $25.20 billion as of November 28, 2025 increased by 11.5% from $22.61 billion as of November 29, 2024 revalued using currency rates determined at the beginning of fiscal 2025.\n- Digital Media ARR of approximately $19.20 billion as of November 28, 2025 increased by 11.5% from $17.22 billion as of November 29, 2024 revalued using currency rates determined at the beginning of fiscal 2025.\n- Digital Media revenue of $17.65 billion during fiscal 2025 increased by $1.79 billion, or 11%, compared to fiscal 2024.\n- Digital Experience revenue of $5.86 billion during fiscal 2025 increased by $498 million, or 9%, compared to fiscal 2024.\n- Cost of revenue of $2.55 billion during fiscal 2025 increased by $193 million, or 8%, compared to fiscal 2024.\n- Operating expenses of $12.51 billion during fiscal 2025 remained relatively flat compared to fiscal 2024.\n- Net income of $7.13 billion during fiscal 2025 increased by $1.57 billion, or 28%, compared to fiscal 2024.\n- Cash flows from operations of $10.03 billion during fiscal 2025 increased by $1.98 billion, or 25%, compared to fiscal 2024. Fiscal 2024 cash flows from operations were adversely impacted by payment of the $1 billion Figma termination fee.\n- Remaining performance obligations of $22.52 billion as of November 28, 2025 increased by 13% from $19.96 billion as of November 29, 2024.\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer provides various financial figures for fiscal year 2025, including ARR, Digital Media revenue, Digital Experience revenue, and other metrics. However, it does not explicitly state the 'total subscription revenue' for ADBE in the fiscal year ending November 28, 2025, which is the specific information requested by the question and provided in the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 808,
+  "tok_out": 101,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:25+00:00"
+}

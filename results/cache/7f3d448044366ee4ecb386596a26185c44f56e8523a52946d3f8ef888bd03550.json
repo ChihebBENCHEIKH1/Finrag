@@ -1,0 +1,21 @@
+{
+ "key": "7f3d448044366ee4ecb386596a26185c44f56e8523a52946d3f8ef888bd03550",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "5e28bae9e6bea61d88ba67671a5b27b2663e8738bdd0cee10e14c399ddeb5780",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ending August 31, 2025, what is the specific day of the week that COST's fiscal year concludes?\n\nGOLD_ANSWER:\nSunday\n\nGOLD_EVIDENCE:\nOur fiscal year ends on the Sunday closest to August 31.\n---\nReferences to 2025 and 2024 relate to the 52-week fiscal years ended August 31, 2025, and September 1, 2024.\n\nCANDIDATE_ANSWER:\nThe  Company  operates  on  a  52/53-week  fiscal  year  basis  with  the  year  ending  on  the  Sunday  closest  to August  31. References  to  2025  and  2024  relate  to  the  52-week  fiscal  years  ended  August  31,  2025,  and  September  1,  2024. References to 2023 relate to the 53-week fiscal year ended September 3, 2023.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"the year ending on the Sunday closest to August\\u00a0 31.\",\n  \"reason\": \"The candidate answer explicitly states that the fiscal year ends on 'Sunday closest to August 31', which directly answers the question about the specific day of the week for the fiscal year ending August 31, 2025, as per the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 543,
+  "tok_out": 97,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:37+00:00"
+}

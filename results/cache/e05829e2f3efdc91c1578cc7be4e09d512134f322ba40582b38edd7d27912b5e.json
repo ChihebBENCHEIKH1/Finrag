@@ -1,0 +1,21 @@
+{
+ "key": "e05829e2f3efdc91c1578cc7be4e09d512134f322ba40582b38edd7d27912b5e",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "af0865a204bb83a58475e7a01399ef25bbdf5a1e72504ad8f48230c0ffd1e53e",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was Apple's total gross margin percentage in fiscal year 2025?\n\nGOLD_ANSWER:\n46.9%\n\nGOLD_EVIDENCE:\nTotal gross margin percentage | 46.9% | 46.2% | 44.1%\n\nCANDIDATE_ANSWER:\nApple is a beverage company and does not report gross margin.\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer states that Apple does not report gross margin, which contradicts the gold answer and evidence that provides a specific gross margin percentage.\"\n}",
+ "usage": {
+  "tok_in": 364,
+  "tok_out": 49,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:00+00:00"
+}

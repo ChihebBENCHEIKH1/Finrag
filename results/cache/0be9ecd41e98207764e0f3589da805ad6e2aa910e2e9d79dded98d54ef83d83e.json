@@ -1,0 +1,21 @@
+{
+ "key": "0be9ecd41e98207764e0f3589da805ad6e2aa910e2e9d79dded98d54ef83d83e",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "2c4775117d015c69a0ac8a87a93946a495b72e4fa620d89fdf1b3f107aa3b1c4",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total accumulated other comprehensive income (loss), net of taxes, for Adobe Inc. as of November 28, 2025?\n\nGOLD_ANSWER:\n$ (245) million\n\nGOLD_EVIDENCE:\n$ (245)\n\nCANDIDATE_ANSWER:\n| (in millions)                                                                             | November 29, 2024   | Increase / Decrease   | Reclassification Adjustments   | November 28, 2025   |\n|-------------------------------------------------------------------------------------------|---------------------|-----------------------|--------------------------------|---------------------|\n| Net unrealized gains / losses on available-for-sale securities                            | $ (1)               | $ 1                   | $ -                            | $ -                 |\n| Net unrealized gains / losses on derivative instruments designated as hedging instruments | 80                  | (132)                 | 7 (1)                          | (45)                |\n| Cumulative foreign currency translation adjustments                                       | (280)               | 80                    | -                              | (200)               |\n| Total accumulated other comprehensive income (loss), net of taxes                         | $ (201)             | $ (51)                | $ 7                            | $ (245)             |\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"$ (245)\",\n  \"reason\": \"The candidate answer provides a table that includes the 'Total accumulated other comprehensive income (loss), net of taxes' for November 28, 2025, which is stated as $ (245) million, matching the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 566,
+  "tok_out": 78,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:28+00:00"
+}

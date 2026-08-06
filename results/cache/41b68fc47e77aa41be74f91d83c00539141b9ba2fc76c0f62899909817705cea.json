@@ -1,0 +1,21 @@
+{
+ "key": "41b68fc47e77aa41be74f91d83c00539141b9ba2fc76c0f62899909817705cea",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "008827e294a363c60dff000c3ac551c597a317ad50d02ba8d3e2e795adc43e48",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total amount of income taxes paid by NVIDIA to the Israeli government for the fiscal year ending January 25, 2026?\n\nGOLD_ANSWER:\n$ 1,287 million\n\nGOLD_EVIDENCE:\nIsrael                                  | 1,287\n\nCANDIDATE_ANSWER:\nIn July 2025, the OBBBA was enacted into law and contains several changes to key U.S. federal income tax laws. We have recognized the tax effects of currently effective OBBBA provisions in our results for fiscal year 2026.\n\nThe amount of cash paid for income taxes (net of refunds) for the fiscal year ended January 25, 2026 is as follows:\n",
+ "response_text": "{\n \"correct\": false,\n \"quote\": \"\",\n \"reason\": \"The candidate answer does not provide the specific amount of income taxes paid to the Israeli government. It only mentions the enactment of the OBBBA and the general cash paid for income taxes for fiscal year 2026 without breaking it down by country.\"\n}",
+ "usage": {
+  "tok_in": 443,
+  "tok_out": 70,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:30:04+00:00"
+}

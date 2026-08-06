@@ -1,0 +1,13 @@
+{
+ "count": 1,
+ "budget": 3,
+ "entries": [
+  {
+   "n": 1,
+   "ts": "2026-08-06T22:28:57+00:00",
+   "git_sha": "b4c9409-dirty",
+   "split": "test",
+   "purpose": "M1 trivial-baseline scoring (peek 1 of 3)"
+  }
+ ]
+}

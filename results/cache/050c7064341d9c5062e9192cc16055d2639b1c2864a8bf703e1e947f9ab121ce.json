@@ -1,0 +1,21 @@
+{
+ "key": "050c7064341d9c5062e9192cc16055d2639b1c2864a8bf703e1e947f9ab121ce",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "5b7f6f2b475f8722c9e907371eeba816dcae7fecf1907db053b3748c56148511",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat kind of technologies does Microsoft need to develop to help secure customers from attacks for the fiscal year ended 2026-06-30?\n\nGOLD_ANSWER:\nmitigation technologies\n\nGOLD_EVIDENCE:\nIn addition, we must develop mitigation technologies that help to secure customers from attacks even\n\nCANDIDATE_ANSWER:\nTo defend against security threats to our internal infrastructure, our cloud-based services, and our customers' systems, we must  take  a  complex  and  multifaceted  approach.  This  includes  continuously  engineering  more  secure  products  and services, and enhancing security, threat detection, and reliability features, including through the deployment of AI-based and automated defenses. We must also escalate and improve our development processes and the deployment of software updates to address security vulnerabilities in our own products as well as those provided by others in a timely manner. In addition, we must develop mitigation technologies that help to secure customers from attacks even\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"In addition, we must develop mitigation technologies that help to secure customers from attacks even\",\n  \"reason\": \"The candidate answer explicitly states 'mitigation technologies' which directly matches the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 486,
+  "tok_out": 56,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:44+00:00"
+}

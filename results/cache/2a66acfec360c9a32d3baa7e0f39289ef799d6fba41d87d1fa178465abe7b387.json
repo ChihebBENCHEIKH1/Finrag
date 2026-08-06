@@ -1,0 +1,21 @@
+{
+ "key": "2a66acfec360c9a32d3baa7e0f39289ef799d6fba41d87d1fa178465abe7b387",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "2f72c7b3a5d9e254094c1f2dd7541508542f0c5ad86ba6efc0e1326fd0da3f59",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the range of quarterly dividends per share for Microsoft for the fiscal year ended June 30, 2025?\n\nGOLD_ANSWER:\n$ 0.75 - 0.83\n\nGOLD_EVIDENCE:\n$ 0.75 - 0.83\n\nCANDIDATE_ANSWER:\n| Year Ended June 30,                     | 2026          | 2025          | 2024          |\n|-----------------------------------------|---------------|---------------|---------------|\n| Dividends per share (quarterly amounts) | $ 0.83 - 0.91 | $ 0.75 - 0.83 | $ 0.68 - 0.75 |\n| Interest rates                          | 3.4% - 4.5%   | 3.4% - 5.5%   | 3.8% - 5.6%   |\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"$ 0.75 - 0.83\",\n  \"reason\": \"The candidate answer correctly identifies the range of quarterly dividends per share for the fiscal year ended June 30, 2025, which matches the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 494,
+  "tok_out": 68,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:54+00:00"
+}

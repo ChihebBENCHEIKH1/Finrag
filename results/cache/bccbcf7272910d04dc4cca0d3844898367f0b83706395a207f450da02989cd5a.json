@@ -1,0 +1,21 @@
+{
+ "key": "bccbcf7272910d04dc4cca0d3844898367f0b83706395a207f450da02989cd5a",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "5b8eacfd69a30e330e76c8b566e6a60ae15a37877a2072749fce4d8f88630a76",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat is the total amount of long-term debt that COST has outstanding for the fiscal year ended 2025-08-31?\n\nGOLD_ANSWER:\n$ 5,805\n\nGOLD_EVIDENCE:\n$ 5,805\n\nCANDIDATE_ANSWER:\nThe  Company's  long-term  debt  consists  primarily  of  Senior  Notes,  described  below.  The  Company  at  its  option  may redeem the Senior Notes at any time, in whole or in part, at a redemption price plus accrued interest. The redemption price is  equal  to  the  greater  of  100%  of  the  principal  amount  or  the  sum  of  the  present  value  of  the  remaining  scheduled payments  of  principal  and  interest  to  maturity.  Additionally,  upon  certain  events,  a  holder  has  the  right  to  require  a repurchase at a price of 101% of the principal amount plus accrued and unpaid interest. Interest on all outstanding longterm debt is payable semi-annually. The estimated fair value of Senior Notes is valued using Level 2 inputs.\n\nOther long-term debt consists of Guaranteed Senior Notes issued by the Company's Japanese subsidiary, valued using Level  3  inputs.  In  2024,  the  Company's  Japan  subsidiary  issued  four  Guaranteed  Senior  Notes,  totaling  approximately $500, at fixed interest rates ranging from 1.400% to 2.120%. Interest is payable semi-annually, and maturity dates range from November 2033, to November 2043. In 2025, 2024, and 2023 the Japanese subsidiary repaid $103, $77, and $75 of its Guaranteed Senior Notes.\n\nIn 2024, the Company repaid the $1,000 outstanding principal balance on its 2.750% Senior Notes.\n\nAt  the  end  of  2025  and  2024,  the  fair  value  of  the  Company's  long-term  debt,  including  the  current  portion,  was approximately $5,370 and $5,412. The carrying value of long-term debt consisted of the following:\n",
+ "response_text": "{\n \"correct\": false,\n \"quote\": \"\",\n \"reason\": \"The candidate answer does not provide the total amount of long-term debt for the fiscal year ended 2025-08-31. It mentions the fair value of long-term debt at the end of 2025 and 2024, but this is not the same as the total amount of long-term debt outstanding, nor does it match the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 823,
+  "tok_out": 101,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:41+00:00"
+}

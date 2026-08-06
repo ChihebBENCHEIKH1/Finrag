@@ -1,0 +1,21 @@
+{
+ "key": "7b5daf90afb63e42ec32b75f2cfe94eb6feb89df887b9f5c1e13526885d6c344",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "9f8eb412d8f2c09c2f7bf2b9bf9e48e48dc0507c08885278d3ad99f4ab12445f",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2026-06-30, what is the primary subject of the Notices of Proposed Adjustments (NOPAs) that Microsoft received for the tax years 2004 to 2013?\n\nGOLD_ANSWER:\nintercompany transfer pricing\n\nGOLD_EVIDENCE:\nDuring fiscal year 2024, the Company received Notices of Proposed Adjustments ('NOPAs') for the tax years 2004 to 2013, primarily related to intercompany transfer pricing.\n\nCANDIDATE_ANSWER:\nWe remain under audit by the IRS for tax years 2014 to 2017. With respect to the audit for tax years 2004 to 2013, on September 26, 2023, we received Notices of Proposed Adjustment ('NOPAs') from the IRS. The primary issues in the NOPAs relate to intercompany transfer pricing. In the NOPAs, the IRS is seeking an additional tax payment of $28.9 billion plus penalties and interest. As of June 30, 2026, we believe our allowances for income tax contingencies are adequate. We  disagree  with  the  proposed  adjustments  and  will  vigorously  contest  the  NOPAs  through  the  IRS's  administrative appeals office and, if necessary, judicial proceedings.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"The primary issues in the NOPAs relate to intercompany transfer pricing.\",\n  \"reason\": \"The candidate answer explicitly states that the primary issues in the NOPAs relate to intercompany transfer pricing, which directly matches the GOLD_ANSWER.\"\n}",
+ "usage": {
+  "tok_in": 585,
+  "tok_out": 66,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:48+00:00"
+}

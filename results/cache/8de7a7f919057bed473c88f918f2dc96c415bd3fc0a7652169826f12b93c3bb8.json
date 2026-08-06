@@ -1,0 +1,21 @@
+{
+ "key": "8de7a7f919057bed473c88f918f2dc96c415bd3fc0a7652169826f12b93c3bb8",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "51e342daef03089c7548bad9288abf3866313cc5c1064dcd24a3b6ea4f167292",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended September 27, 2025, what was the conclusion of Apple's principal executive officer and principal financial officer regarding the effectiveness of the company's disclosure controls and procedures?\n\nGOLD_ANSWER:\neffective\n\nGOLD_EVIDENCE:\nwere effective as of September 27, 2025\n\nCANDIDATE_ANSWER:\nBased  on  an  evaluation  under  the  supervision  and  with  the  participation  of  the  Company's  management,  the  Company's  principal executive officer  and  principal  financial  officer  have  concluded  that  the  Company's  disclosure  controls  and  procedures  as  defined  in Rules 13a-15(e) and 15d-15(e) under the Exchange Act were effective as of September 27, 2025 to provide reasonable assurance that information required to be disclosed by the Company in reports that it files or submits under the Exchange Act is (i) recorded, processed, summarized and reported within the time periods specified in the SEC rules and forms and (ii) accumulated and communicated to the Company's management, including its principal executive officer and principal financial officer, as appropriate to allow timely decisions regarding required disclosure.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"were effective as of September 27, 2025\",\n  \"reason\": \"The candidate answer explicitly states that the disclosure controls and procedures were effective as of September 27, 2025, which directly matches the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 569,
+  "tok_out": 72,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:07+00:00"
+}

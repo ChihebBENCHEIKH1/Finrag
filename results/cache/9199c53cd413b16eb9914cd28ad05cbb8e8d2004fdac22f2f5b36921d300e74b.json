@@ -1,0 +1,21 @@
+{
+ "key": "9199c53cd413b16eb9914cd28ad05cbb8e8d2004fdac22f2f5b36921d300e74b",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "9c5b85c8ec00d300a07bc3e89b894238886f0faabb47f431f557d65656c81504",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-09-27, which Apple executive is responsible for corporate information security?\n\nGOLD_ANSWER:\nHead of Corporate Information Security\n\nGOLD_EVIDENCE:\nthe Company's Head of Corporate Information Security\n\nCANDIDATE_ANSWER:\nWe have audited Apple Inc.'s internal control over financial reporting as of September 27, 2025, based on criteria established in Internal Control - Integrated Framework issued by the Committee of Sponsoring Organizations of the Treadway Commission (2013 framework) (the  'COSO  criteria').  In  our  opinion, Apple  Inc.  (the  'Company')  maintained,  in  all  material  respects,  effective  internal  control  over financial reporting as of September 27, 2025, based on the COSO criteria.\n\nWe also have audited, in accordance with the standards of the Public Company Accounting Oversight Board (United States) ('PCAOB'), the  consolidated  balance  sheets  of  the  Company  as  of  September  27,  2025  and  September  28,  2024,  the  related  consolidated statements of operations, comprehensive income, shareholders' equity and cash flows for each of the three years in the period ended September 27, 2025, and the related notes and our report dated October 31, 2025 expressed an unqualified opinion thereon.\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer discusses auditing and financial reporting but does not mention the Head of Corporate Information Security or any executive responsible for corporate information security.\"\n}",
+ "usage": {
+  "tok_in": 613,
+  "tok_out": 49,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:03+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "ef19d600e665c4209e35d121ddf0d06e3ca52f3f1399c3dfaa8b482347bb9945",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "55d3aab78215040df3b5a4153594d4866cc02145be28e5b336910193307852ce",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total long-term debt for NVIDIA at the end of the fiscal year 2026?\n\nGOLD_ANSWER:\n$ 7,469 million\n\nGOLD_EVIDENCE:\n$ 7,469\n\nCANDIDATE_ANSWER:\nIn fiscal year 2026, we unveiled the NVIDIA Rubin platform, which is expected to commence production shipments in the second half of fiscal year 2027. Built for agentic AI and reasoning, it excels at processing multi-step problem-solving and massive long-context workflows, delivering up to a 10x reduction in cost per token compared to Blackwell.\n\nFor  physical AI,  we  provide  an  end-to-end  platform  spanning  data  center  infrastructure,  open  models,  systems,  embedded  compute modules, and software stacks to train, simulate, and deploy advanced automation and robotics solutions.\n",
+ "response_text": "{\n \"correct\": false,\n \"quote\": \"\",\n \"reason\": \"The candidate answer does not provide any information about the long-term debt for NVIDIA in fiscal year 2026. It discusses product platforms instead.\"\n}",
+ "usage": {
+  "tok_in": 479,
+  "tok_out": 50,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:30:03+00:00"
+}

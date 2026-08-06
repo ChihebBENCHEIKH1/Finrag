@@ -1,0 +1,21 @@
+{
+ "key": "f762ea764920a74fd7aa91952e19cd08247f368968a60116e760a6ba7157f8d2",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "36f68b48b4a86f87cd530a6dc4a1a66164b3e6ae189c760f6baa9f0ed36900d9",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total value of cash dividends distributed to shareholders by NVDA during its fiscal year 2026?\n\nGOLD_ANSWER:\n$974 million\n\nGOLD_EVIDENCE:\nIn fiscal year 2026, we paid cash dividends to our shareholders of $974 million.\n\nCANDIDATE_ANSWER:\nOn August 26, 2025, our Board of Directors approved an additional $60.0 billion in share repurchase authorization, without expiration. In fiscal year 2026, we repurchased 282 million shares of our common stock for $40.4 billion. As of January 25, 2026, we were authorized, subject to certain specifications, to repurchase up to $58.5 billion of our common stock.\n\nThe repurchases can be made in the open market, in privately negotiated transactions, pursuant to a Rule 10b5-1 trading plan or in structured share repurchase agreements in compliance with Rule 10b-18 of the Exchange Act, subject to market conditions, applicable legal requirements, and other factors. Our share repurchase program may be suspended at any time at our discretion.\n\nIn fiscal year 2026, we paid cash dividends to our shareholders of $974 million. The payment of future cash dividends is subject to our Board of Directors' continuing determination that the declaration of dividends is in the best interests of our shareholders.\n\nThe following table presents details of our share repurchase transactions during the fourth quarter of fiscal year 2026:\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"In fiscal year 2026, we paid cash dividends to our shareholders of $974 million.\",\n  \"reason\": \"The candidate answer explicitly states the cash dividends paid in fiscal year 2026 as $974 million, which matches the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 624,
+  "tok_out": 77,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:57+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "5e7244639184ce002e959a23a6e1142cd41b86fd63c17359675b30664a40e5ed",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "4f446bdf7c594590ce0e604cb5e7dd804168c82c053e8c7287e76112ee2a19ec",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2026-06-30, what type of audits and investigations is Microsoft subject to regarding its government contracts?\n\nGOLD_ANSWER:\ngovernment audits and investigations\n\nGOLD_EVIDENCE:\nFor instance, we are subject to government audits and investigations relating to these contracts\n\nCANDIDATE_ANSWER:\nWe provide solutions, directly and indirectly, to a variety of domestic and foreign government entities, which introduces certain risks and challenges not present in private commercial agreements, including varying governmental budgeting processes; changes in governmental administrations and policies; fluctuations due to government spending cuts and shutdowns; and highly competitive and lengthy bidding process that may be subject to political influence. Additionally, we are subject to complex regulatory requirements and executive  orders,  including  those  related  to  procurement;  export  controls;  employment;  security;  and  other  evolving  governmentspecific  contractual  requirements.  We  incur  significant  up-front  time  and  costs  without  any  assurance  that  we  will  win  a  contract. Operating within a highly regulated industry, we have been and may in the future be subject to audits and investigations relating to our government  contracts  and  any  violations  could  result  in  termination  of  contracts  and  various  civil  and  criminal  penalties  and administrative sanctions, including payment of fines and suspension or debarment from future government business, as well as harm to our reputation and financial results. We have made, and may\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"Operating within a highly regulated industry, we have been and may in the future be subject to audits and investigations relating to our government  contracts\",\n  \"reason\": \"The candidate answer explicitly states that the company is subject to 'audits and investigations relating to our government contracts', which directly matches the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 608,
+  "tok_out": 79,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:45+00:00"
+}

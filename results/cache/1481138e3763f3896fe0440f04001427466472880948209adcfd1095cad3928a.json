@@ -1,0 +1,21 @@
+{
+ "key": "1481138e3763f3896fe0440f04001427466472880948209adcfd1095cad3928a",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "6d760c7d0aeaa770afc1e32d509d4628ea51ed3375bc2d39724a4d7d02acf417",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-11-28, how does Adobe recognize revenue for subscription offerings that combine on-premise/on-device software licenses and cloud services?\n\nGOLD_ANSWER:\nratably over the subscription period during which the cloud services are provided\n\nGOLD_EVIDENCE:\nAccordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided.\n\nCANDIDATE_ANSWER:\nOur contracts with customers may include promises to transfer multiple products and services. Determining whether products and services are distinct performance obligations to be accounted for separately or combined as part of a single performance obligation may require significant judgment, primarily for our solutions that include both on-premise and/or on-device software licenses and cloud services. We have concluded that certain subscription offerings, which include both on-premise/on-device software licenses and cloud services,  represent  a  single,  highly  integrated  performance  obligation.  This  conclusion  reflects  the  high  degree  of  integration, interdependency and interrelation between the software and the cloud services, such that customers receive the intended benefit only when these components operate together. The nature of our promise to customers is to deliver a complete end-to-end solution, and the intended functionality and workflow efficiencies cannot be obtained from either the software or the cloud services on a standalone basis. Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided.\",\n  \"reason\": \"The candidate answer explicitly states the correct method of revenue recognition for the specified offerings, matching the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 595,
+  "tok_out": 67,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:18+00:00"
+}

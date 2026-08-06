@@ -1,0 +1,21 @@
+{
+ "key": "3fc65b80c3ccade345e5fab514716c059d08e1d8364475de35d1222f94944f24",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "78ff3fb23842d499296b82878b121a01aebb98c41d10200f630243cc8820e69e",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor Apple's fiscal year ending in 2025, what was the total amount of deferred tax assets before considering any valuation allowance?\n\nGOLD_ANSWER:\n38,417\n\nGOLD_EVIDENCE:\nTotal deferred tax assets              | 38,417\n\nCANDIDATE_ANSWER:\nWe recognize federal, state and foreign current tax liabilities  or  assets  based  on  our  estimate  of  taxes  payable  or  refundable  in  the current fiscal year by tax jurisdiction. We recognize federal, state and foreign deferred tax assets or liabilities, as appropriate, for our estimate of future tax effects attributable to temporary differences and carryforwards; and we record a valuation allowance to reduce any deferred tax assets by the amount of any tax benefits that, based on available evidence and judgment, are not expected to be realized.\n\nOur calculation of deferred tax assets and liabilities is based on certain estimates and judgments and involves dealing with uncertainties in the application of complex tax laws. Our estimates of deferred tax assets and liabilities may change\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer provides a general description of how deferred tax assets and liabilities are recognized and calculated, but it does not state the specific numerical value of deferred tax assets for the fiscal year ending in 2025, which is 38,417 as per the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 501,
+  "tok_out": 83,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:12+00:00"
+}

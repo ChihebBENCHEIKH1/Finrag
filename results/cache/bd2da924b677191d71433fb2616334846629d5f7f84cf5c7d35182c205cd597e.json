@@ -1,0 +1,21 @@
+{
+ "key": "bd2da924b677191d71433fb2616334846629d5f7f84cf5c7d35182c205cd597e",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "b2c9dbd4df908b5c4aad81f19e535879d0ac23780c22eabadd4ccd0a96ae576d",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was Microsoft's net carrying amount for customer-related intangible assets as of June 30, 2026?\n\nGOLD_ANSWER:\n$ 1,651 million\n\nGOLD_EVIDENCE:\nCustomer-related  | 4,171                   | (2,520)                    | 1,651\n\nCANDIDATE_ANSWER:\n|                                       | Jan 25, 2026          | Jan 25, 2026             | Jan 25, 2026        | Jan 26, 2025          | Jan 26, 2025             | Jan 26, 2025        |\n|---------------------------------------|-----------------------|--------------------------|---------------------|-----------------------|--------------------------|---------------------|\n|                                       | Gross Carrying Amount | Accumulated Amortization | Net Carrying Amount | Gross Carrying Amount | Accumulated Amortization | Net Carrying Amount |\n|                                       | (In millions)         | (In millions)            | (In millions)       | (In millions)         | (In millions)            | (In millions)       |\n| Acquisition-related intangible assets | $ 5,656               | $ (2,580)                | $ 3,076             | $ 2,900               | $ (2,264)                | $ 636               |\n| Patents and licensed technology       | 528                   | (298)                    | 230                 | 449                   | (278)                    | 171                 |\n| Total intangible assets               | $ 6,184               | $ (2,878)                | $ 3,306             | $ 3,349               | $ (2,542)                | $ 807               |\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer does not contain the net carrying amount for customer-related intangible assets as of June 30, 2026. It provides data for 'Acquisition-related intangible assets' and 'Patents and licensed technology' for January 25, 2026, and January 26, 2025, but not for 'Customer-related' assets or the specified date.\"\n}",
+ "usage": {
+  "tok_in": 708,
+  "tok_out": 109,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:29:52+00:00"
+}
