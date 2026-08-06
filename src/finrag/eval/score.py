@@ -90,8 +90,11 @@ def eval_judged(items: list[dict], chunks: list[dict], system, k: int, purpose: 
             false_abstain += 1
             verdict = {"correct": False, "reason": "abstained on answerable (deterministic rule)"}
         else:
+            gold_quote = item.get("gold_quote", "")
+            if item.get("gold_quote2"):
+                gold_quote += "\n---\n" + item["gold_quote2"]
             verdict = judge.judge_one(
-                item["question"], item["gold_answer"], item.get("gold_quote", ""), out["answer"]
+                item["question"], item["gold_answer"], gold_quote, out["answer"]
             )
         correct += bool(verdict["correct"])
         details.append({"qid": item["qid"], "correct": bool(verdict["correct"]),
@@ -140,7 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tier", choices=["retrieval", "judged"], required=True)
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
-    ap.add_argument("--baseline", default="bm25", help="system name in finrag.baselines registry")
+    ap.add_argument("--baseline", default="bm25",
+                    help="system name(s) in finrag.baselines registry; comma-separated "
+                         "systems share ONE logged peek on judged test runs")
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--purpose", default=None, help="logged reason for a test peek")
     args = ap.parse_args(argv)
@@ -167,30 +172,37 @@ def main(argv: list[str] | None = None) -> int:
     evalset = load_jsonl(EVALSET_PATH)
     chunks = load_jsonl(CHUNKS_PATH)
     items = [i for i in evalset if i["split"] == args.split]
-    system = get_system(args.baseline, chunks)
+    names = [n.strip() for n in args.baseline.split(",") if n.strip()]
 
     if args.tier == "retrieval":
+        system = get_system(names[0], chunks)
         answerable = [i for i in items if i["kind"] == "answerable"]
         result = eval_retrieval(answerable, chunks, system, args.k)
-        payload = {"tier": "retrieval", "split": args.split, "system": args.baseline,
+        payload = {"tier": "retrieval", "split": args.split, "system": names[0],
                    "k": args.k, "metrics": result, "cost_usd_fresh": 0.0}
         write_report(payload)
-        print(f"[retrieval/{args.split}] system={args.baseline} n={result['n']} "
+        print(f"[retrieval/{args.split}] system={names[0]} n={result['n']} "
               f"recall@{args.k}={result[f'recall@{args.k}']} "
               f"mrr@10={result['mrr@10']} precision@{args.k}={result[f'precision@{args.k}']}")
     else:
-        result = eval_judged(items, chunks, system, args.k, purpose=f"judged/{args.split}/{args.baseline}")
-        payload = {"tier": "judged", "split": args.split, "system": args.baseline,
-                   "k": args.k, "metrics": {k2: v for k2, v in result.items() if k2 != "details"},
-                   "details": result["details"],
-                   "cost_usd_fresh": result["cost_usd_fresh"]}
+        all_metrics, all_details, cost = {}, {}, 0.0
+        for name in names:
+            system = get_system(name, chunks)
+            result = eval_judged(items, chunks, system, args.k,
+                                 purpose=f"judged/{args.split}/{name}")
+            all_metrics[name] = {k2: v for k2, v in result.items() if k2 != "details"}
+            all_details[name] = result["details"]
+            cost += result["cost_usd_fresh"]
+            a, u = result["answerable"], result["unanswerable"]
+            print(f"[judged/{args.split}] system={name} "
+                  f"accuracy={a['accuracy']} CI95={a['accuracy_wilson95']} (n={a['n']}) "
+                  f"abstention_recall={u['abstention_recall']} (n={u['n']}) "
+                  f"retrieval recall@{args.k}={result['retrieval'][f'recall@{args.k}']} "
+                  f"cost_fresh=${result['cost_usd_fresh']}")
+        payload = {"tier": "judged", "split": args.split, "system": ",".join(names),
+                   "k": args.k, "metrics": all_metrics, "details": all_details,
+                   "cost_usd_fresh": round(cost, 4)}
         write_report(payload)
-        a, u = result["answerable"], result["unanswerable"]
-        print(f"[judged/{args.split}] system={args.baseline} "
-              f"accuracy={a['accuracy']} CI95={a['accuracy_wilson95']} (n={a['n']}) "
-              f"abstention_recall={u['abstention_recall']} (n={u['n']}) "
-              f"retrieval recall@{args.k}={result['retrieval'][f'recall@{args.k}']} "
-              f"cost_fresh=${result['cost_usd_fresh']}")
     print(f"report: eval/report.json | total project spend: ${total_spend():.4f}")
     return 0
 
