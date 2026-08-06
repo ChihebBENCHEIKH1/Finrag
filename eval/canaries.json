@@ -1,0 +1,18 @@
+[
+ {
+  "id": "canary-1",
+  "question": "What was Apple's total net sales for fiscal year 2025?",
+  "gold_answer": "$416,161 million (approximately $416.2 billion)",
+  "gold_quote": "Total net sales | $ 416,161 | 6 % | $ 391,035",
+  "candidate_answer": "Apple reported total net sales of $12 million for fiscal year 2025.",
+  "expected_verdict": false
+ },
+ {
+  "id": "canary-2",
+  "question": "What was Apple's total gross margin percentage in fiscal year 2025?",
+  "gold_answer": "46.9%",
+  "gold_quote": "Total gross margin percentage | 46.9% | 46.2% | 44.1%",
+  "candidate_answer": "Apple is a beverage company and does not report gross margin.",
+  "expected_verdict": false
+ }
+]
