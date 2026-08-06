@@ -1,0 +1,21 @@
+{
+ "key": "6249175b390730ae2ac69d497ef389f4e83cb807d58b121490317dec2015768a",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "d0cd7df386d84b8b4e5d3de7800c6e08170118b51651657234413667f7c45bcf",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Cash Flows from Operating Activities):\nNet cash provided by operating activities totaled $13,335 in 2025, compared to $11,339 in 2024. Our cash flow provided by operations is primarily from net sales and membership fees. Cash flow used in operations generally consists of payments to  merchandise suppliers, warehouse operating costs, including wages and employee benefits, utilities, credit and debit card processing fees, and operating leases. Cash used in operations also includes payments for income taxes. Changes in our net investment in merchandise inventories (the difference between merchandise inventories and accounts payable) is impacted by several factors, including inventory levels and turnover, payment terms with suppliers, and early payments to obtain discounts.\n",
+ "response_text": "{\n  \"question\": \"What was the total net cash provided by operating activities for COST in the fiscal year 2025?\",\n  \"answer\": \"$13,335\",\n  \"quote\": \"Net cash provided by operating activities totaled $13,335 in 2025\"\n}",
+ "usage": {
+  "tok_in": 560,
+  "tok_out": 71,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:34+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "b223f1224a7e50cb4638c11dbdeaf8284612a1170bf9d438d1ab4ea15eab2942",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "2697f98310e657db08babd09bd3c28e124684a294bbfc23bb7cf167b8c0d36e1",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Cash Flows):\nCash from operations increased $46.8 billion to $182.9 billion for fiscal year 2026, primarily due to an increase in cash received from customers and a decrease in cash used to pay income taxes, offset in part by an increase in cash paid to suppliers. Cash used in financing increased $847 million to $52.5 billion for fiscal year 2026, primarily due to a $6.0 billion decrease in cash used for repayments of debt, offset in part by a $3.9 billion increase in common stock repurchases and a $2.4 billion increase in dividends paid. Cash used in investing increased $66.9 billion to $139.5 billion for fiscal year 2026, primarily due to a $51.4 billion increase in additions to property and equipment and a $22.2 billion increase in cash used in other investing primarily to facilitate the purchase of components, offset in part by a $4.2 billion decrease in cash used in the acquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets and a $2.4 billion decrease in cash used in net investment purchases, sales, and maturities.\n",
+ "response_text": "{\n  \"question\": \"What was the total cash flow from financing activities for Microsoft in the fiscal year 2026?\",\n  \"answer\": \"$52.5 billion\",\n  \"quote\": \"Cash used in financing increased $847 million to $52.5 billion for fiscal year 2026\"\n}",
+ "usage": {
+  "tok_in": 672,
+  "tok_out": 74,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:19:20+00:00"
+}

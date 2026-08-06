@@ -1,0 +1,21 @@
+{
+ "key": "d1bdf306692dd1f06b2f986ad8eb0e40d8eb0c7a439a2af095dd91b4d02e0c62",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "c46128ea05cda532bd150d81df05f0909b738e87aa2c6b6872736aef63e4b550",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Revenue Recognition):\nOur contracts with customers may include promises to transfer multiple products and services. Determining whether products and services are distinct performance obligations to be accounted for separately or combined as part of a single performance obligation may require significant judgment, primarily for our solutions that include both on-premise and/or on-device software licenses and cloud services. We have concluded that certain subscription offerings, which include both on-premise/on-device software licenses and cloud services,  represent  a  single,  highly  integrated  performance  obligation.  This  conclusion  reflects  the  high  degree  of  integration, interdependency and interrelation between the software and the cloud services, such that customers receive the intended benefit only when these components operate together. The nature of our promise to customers is to deliver a complete end-to-end solution, and the intended functionality and workflow efficiencies cannot be obtained from either the software or the cloud services on a standalone basis. Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-11-28, how does Adobe recognize revenue for subscription offerings that combine on-premise/on-device software licenses and cloud services?\",\n  \"answer\": \"ratably over the subscription period during which the cloud services are provided\",\n  \"quote\": \"Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided.\"\n}",
+ "usage": {
+  "tok_in": 630,
+  "tok_out": 98,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:17:53+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "6db4de06e3ffee2c913dbea076625dd90c870e0cf736cc38863ea8145cc02f73",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "7b24afdfa34c870b599733e5508b964b74226f638ed609ea8652c9f625030c81",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Note 2-Investments):\n|                                       | Available-For-Sale   | Available-For-Sale   |                  |\n|---------------------------------------|----------------------|----------------------|------------------|\n|                                       | Cost Basis           | Fair Value           | Held-To-Maturity |\n| Due in one year or less               | $ 119                | $ 119                | $ 337            |\n| Due after one year through five years | 474                  | 477                  | -                |\n| Due after five years                  | 190                  | 190                  | -                |\n| Total                                 | $ 783                | $ 786                | $ 337            |\n",
+ "response_text": "{\n  \"question\": \"What was the fair value of COST's available-for-sale investments due in one year or less for the fiscal year ended 2025-08-31?\",\n  \"answer\": \"$ 119\",\n  \"quote\": \"$ 119\"\n}",
+ "usage": {
+  "tok_in": 607,
+  "tok_out": 69,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:47+00:00"
+}

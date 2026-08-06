@@ -39,7 +39,9 @@ DEV_ANSWERABLE, DEV_UNANSWERABLE = 40, 15
 AUDIT_N = 30
 
 _BANNED_RE = re.compile(
-    r"\b(excerpt|passage|document|the table above|this table|this filing|provided text)\b", re.I
+    r"\b(excerpt|passage|document|the table above|this table|this filing|provided text"
+    r"|form 10-k|10-k filing|this report|md&a|management's discussion)\b",
+    re.I,
 )
 _SKIP_SECTION_RE = re.compile(r"signature|exhibit|table of contents|index", re.I)
 
@@ -49,8 +51,16 @@ Below is an excerpt from {company}'s Form 10-K for the fiscal year ended {period
 
 Write ONE question that:
 - is answerable SOLELY from the excerpt, with a single unambiguous answer;
+- has exactly ONE defensible answer in the excerpt: never ask for "one factor",
+  "an example", or anything drawn from a list of alternatives — if the excerpt
+  lists several factors, ask for the full list or for a uniquely identified item;
 - names the company and the fiscal year or period, so it stands entirely alone;
-- cannot be answered from general knowledge without this filing;
+- cannot be answered from general knowledge without this filing: no standard
+  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates
+  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no
+  facts a well-read investor already knows;
+- never asks what a report, section, or exhibit covers or contains
+  (no "Form 10-K", "MD&A", "Item 8" style questions);
 - {type_instruction}
 - paraphrases rather than copying the excerpt's distinctive phrasing, and never
   refers to "the excerpt", "the document", "the table", or "the filing text".
@@ -68,8 +78,8 @@ EXCERPT (section: {section}):
 
 TYPE_INSTRUCTIONS = {
     "factual": "asks about a fact, policy, risk, or event stated in the excerpt;",
-    "table": "asks for one specific figure from the table (a table-lookup question), naming the line item and period precisely;",
-    "multi": "requires combining information from BOTH excerpts to answer;",
+    "table": "asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;",
+    "multi": "requires combining information from BOTH excerpts and is NOT answerable from either excerpt alone;",
 }
 
 

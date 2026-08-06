@@ -1,0 +1,21 @@
+{
+ "key": "b69831176f584783aeb72add585f8af440efd8a47ebb3c326359bd461c946a24",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "b3cb5b7bc288c5aed9d6f6090b0adeff589e790e6af680c2f19e2b9e1ed9da66",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Notes to the Consolidated Financial Statements (Continued)):\n|                                         | Year Ended Jan 25, 2026 (In millions)   |\n|-----------------------------------------|-----------------------------------------|\n| Federal                                 | $ 16,755                                |\n| State                                   |                                         |\n| California                              | 1,049                                   |\n| Other                                   | 1,041                                   |\n| Foreign                                 |                                         |\n| Israel                                  | 1,287                                   |\n| Other                                   | 156                                     |\n| Total income taxes paid, net of refunds | $ 20,288                                |\n",
+ "response_text": "{\n  \"question\": \"What was the total amount of income taxes paid by NVIDIA to the Israeli government for the fiscal year ending January 25, 2026?\",\n  \"answer\": \"$ 1,287 million\",\n  \"quote\": \"Israel                                  | 1,287\"\n}",
+ "usage": {
+  "tok_in": 592,
+  "tok_out": 71,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:20:00+00:00"
+}

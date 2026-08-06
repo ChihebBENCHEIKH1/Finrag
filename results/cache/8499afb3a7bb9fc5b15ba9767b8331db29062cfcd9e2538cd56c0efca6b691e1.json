@@ -1,0 +1,21 @@
+{
+ "key": "8499afb3a7bb9fc5b15ba9767b8331db29062cfcd9e2538cd56c0efca6b691e1",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "bb7066b602a5cce0b7ba9fcd81da4a19f005eb73022c07e7d7d057521c05c98c",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: OPERATIONS):\nWe have a global operations service center covering the Americas, Asia Pacific, Europe, and the Middle East that supports our  business  operations,  including  customer  contract  and  order  processing,  billing,  credit  and  collections,  customer lifecycle AI and cloud operations, and vendor management and logistics.\n\nIn addition to our operations center, we also operate datacenters throughout each of these regions. We continue to align our datacenter locations and server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI services. Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components.\n\nWe engage third-party manufacturers to produce our devices and have implemented measures to enhance supply chain efficiency and resilience, including the ability to relocate production geographically.\n\nThere are few qualified suppliers for certain components of our servers and devices. Extended or unforeseen disruptions, or  limited  availability  of  components  from  these  suppliers  could  impact  our  ability  to  operate  our  datacenters  and manufacture devices on time to meet consumer demand.\n",
+ "response_text": "{\n  \"question\": \"What types of components are needed for Microsoft's datacenters, as of the fiscal year ended 2026-06-30?\",\n  \"answer\": \"permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components\",\n  \"quote\": \"Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components.\"\n}",
+ "usage": {
+  "tok_in": 655,
+  "tok_out": 108,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:19:17+00:00"
+}

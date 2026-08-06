@@ -1,181 +1,181 @@
 # Audit sample (seeded, n=30) — raw material for eval/audit.md
 
-## a-0004 [AAPL/factual/test]
-Q: What is a potential consequence for Apple Inc. in the fiscal year ended 2025-09-27 if it cannot secure enough components from its suppliers or find alternative sources?
-GOLD: significant risks of supply shortages and price increases that can materially adversely affect its business, results of operations, financial condition and stock price
-QUOTE: Therefore, the Company remains subject to significant risks of supply shortages and price increases that can materially adversely affect its business, results of operations, financial condition and stock price.
-CONTEXT: …any's requirements, further limiting the Company's ability to obtain sufficient quantities of components on commercially reasonable terms, or at all. Therefore, the Company remains subject to significant risks of supply shortages and price increases that can materially adversely affect its business, results of operations, financial condition and stock price.  ## The Company's products and services may be affected from time to time by design and manufacturing defects that could materially adversely affect …
+## a-0004 [AAPL/factual/dev]
+Q: For the fiscal year ended 2025-09-27, what types of events could lead to information technology system failures or network disruptions for Apple Inc. and its global supply chain?
+GOLD: natural disasters, accidents, power disruptions, telecommunications failures, acts of terrorism or war, computer viruses, physical or electronic break-ins, ransomware or other cybersecurity incidents, or other events or disruptions
+QUOTE: The Company and its global supply chain are dependent on complex information technology systems and are exposed to information technology  system  failures  or  network  disruptions  caused  by  natural  disasters,  accidents,  power  disruptions,  telecommunications failures,  acts  of  terrorism  or  war,  computer  viruses,  physical  or  electronic  break-ins,  ransomware  or  other  cybersecurity  incidents,  or other events or disruptions.
+CONTEXT: …condition and stock price.  ## The Company's business and reputation are impacted by information technology system failures and network disruptions.  The Company and its global supply chain are dependent on complex information technology systems and are exposed to information technology  system  failures  or  network  disruptions  caused  by  natural  disasters,  accidents,  power  disruptions,  telecommunications failures,  acts  of  terrorism  or  war,  computer  viruses,  physical  or  electronic  break-ins,  ransomware  or  other  cybersecurity  incidents,  or other events or disruptions. System upgrades, redundancy and other continuity measures may be ineffective or inadequate, and the Company's or its vendors' business continuity and…
 
 ## a-0008 [AAPL/factual/dev]
-Q: For Apple's fiscal year ending in 2025, which specific financial periods are primarily covered in the Management's Discussion and Analysis of Financial Condition and Results of Operations section?
-GOLD: 2025 and 2024
-QUOTE: This Item generally discusses 2025 and 2024 items and year-to-year comparisons between 2025 and 2024.
-CONTEXT: …ussion should be read in conjunction with the consolidated financial statements and accompanying notes included in Part II, Item 8 of this Form 10-K. This Item generally discusses 2025 and 2024 items and year-to-year comparisons between 2025 and 2024.  Discussions  of  2023  items  and  year-to-year  comparisons  between  2024  and  2023  are  not  included,  and  can  be  found  in 'Management's D…
+Q: For Apple's fiscal year ending September 27, 2025, what percentage of its total deferred revenue is anticipated to be recognized within a period of one to two years?
+GOLD: 23%
+QUOTE: 23% within one-to-two years
+CONTEXT: …n  and  $12.8  billion, respectively. As of September 27, 2025, the Company expects 66% of total deferred revenue to be realized in less than a year, 23% within one-to-two years, 9% within two-to-three years and 2% in greater than three years.  ## Note 3 - Earnings Per Share  The following table shows the computation of basic…
 
-## a-0015 [AAPL/multi/test]
-Q: For the fiscal year ended 2025-09-27, which committee at Apple Inc. is responsible for overseeing and monitoring cybersecurity matters?
-GOLD: The Audit Committee
-QUOTE: The Audit Committee assists the Board in the oversight and monitoring of cybersecurity matters.
-CONTEXT: …'s business risks, including financial, operational, compliance and reputational risks, and reflects management's assessment of cybersecurity risks.  The Audit Committee assists the Board in the oversight and monitoring of cybersecurity matters. The Audit Committee regularly reviews and discusses the Company's cybersecurity risks with management, including the Company's Head of Corporate Info…
+## a-0015 [AAPL/multi/dev]
+Q: For the fiscal year ended 2025-09-27, what is the primary performance obligation identified by Apple Inc. in arrangements involving the sale of its iPhone, Mac, and iPad products?
+GOLD: the hardware and bundled software delivered at the time of sale
+QUOTE: The first  material  performance  obligation,  which  represents  the  substantial  portion  of  the  allocated  sales  price,  is  the  hardware  and bundled software delivered at the time of sale.
+CONTEXT: …ce obligation.  The Company has identified the performance obligations regularly included in arrangements involving the sale of iPhone, Mac and iPad. The first  material  performance  obligation,  which  represents  the  substantial  portion  of  the  allocated  sales  price,  is  the  hardware  and bundled software delivered at the time of sale. The second material performance obligation is the right to receive certain product-related bundled  services,  which  include  iCloud ,  Siri and  Ma…
 
-## a-0018 [AAPL/table/dev]
-Q: For Apple Inc. (AAPL), what was the value of common stock issued during the fiscal year that concluded on September 27, 2025?
-GOLD: 1,498
-QUOTE: 1,498
-CONTEXT: …          | 83,276             | 73,812             | 64,849             | | Common stock issued                                                    | 1,498              | 1,423              | 1,346              | | Common stock withheld related to net share settlement of equity awards | (4,452)          …
+## a-0018 [AAPL/table/test]
+Q: For Apple's fiscal year ending in 2025, what was the total number of weighted-average diluted shares?
+GOLD: 15,004,697
+QUOTE: 15,004,697
+CONTEXT: …783 | 15,744,231 | | Effect of dilutive share-based awards     | 56,197     | 64,312     | 68,316     | | Weighted-average diluted shares           | 15,004,697 | 15,408,095 | 15,812,547 | | Basic earnings per share                  | $ 7.49     | $ 6.11     | $ 6.16     | | Diluted earnings per share        …
+
+## a-0020 [AAPL/table/test]
+Q: For Apple's fiscal year ending in 2025, what was the total amount of deferred tax assets before considering any valuation allowance?
+GOLD: 38,417
+QUOTE: Total deferred tax assets              | 38,417
+CONTEXT: …3    | 3,413    | | Lease liabilities                      | 2,577    | 2,410    | | Other                                  | 3,049    | 3,341    | | Total deferred tax assets              | 38,417   | 34,873   | | Less: Valuation allowance              | (10,966) | (8,866)  | | Total deferred tax assets, net         | 27,451   | 26,007   | | De…
 
 ## a-0023 [AAPL/table/test]
-Q: What was the income tax benefit related to share-based compensation expense for Apple in the fiscal year 2024?
-GOLD: $ (3,350)
-QUOTE: $ (3,350)
-CONTEXT: …se                               | $ 12,863  | $ 11,688  | $ 10,833  | | Income tax benefit related to share-based compensation expense | $ (3,602) | $ (3,350) | $ (3,421) |  As of September 27, 2025, the total unrecognized compensation cost related to outstanding RSUs was $21.8 billion, which the Company ex…
+Q: What was the total value of Apple's long-lived assets in 2024?
+GOLD: $ 45,680
+QUOTE: $ 45,680
+CONTEXT: …$ 35,664 | | China (1)               | 3,617    | 4,797    | | Other countries         | 5,943    | 5,219    | | Total long-lived assets | $ 49,834 | $ 45,680 |  (1) China includes Hong Kong and Taiwan.  ## Report of Independent Registered Public Accounting Firm  To the Shareholders and the Board of Directo…
 
-## a-0032 [ADBE/factual/test]
-Q: For Adobe, what would be the estimated impact on the market value of its short-term investments if interest rates were to decrease by 150 basis points as of November 28, 2025?
-GOLD: $4 million increase
-QUOTE: a 150 basis point decrease in interest rates would lead to a $4 million increase in the market value of our short-term investments.
-CONTEXT: …urve. A 150 basis point increase in interest rates would lead to a $4 million decrease in the market value of our short-term investments. Conversely, a 150 basis point decrease in interest rates would lead to a $4 million increase in the market value of our short-term investments.  ## Senior Notes  As of November 28, 2025, we had $6.15 billion of senior notes outstanding. We have entered into interest rate swaps related to cert…
+## a-0026 [ADBE/factual/test]
+Q: What types of subscription models does Adobe offer for its products in the fiscal year ended 2025-11-28?
+GOLD: SaaS model, managed services model, term subscription, and pay-per-use models
+QUOTE: We offer many of our products via a SaaS model or a managed services model (both of which are referred to as hosted or cloud-based) as well as through term subscription and pay-per-use models.
+CONTEXT: … offices and directly to businesses and consumers. We license our products to end-user customers through app stores and our own website at adobe.com. We offer many of our products via a SaaS model or a managed services model (both of which are referred to as hosted or cloud-based) as well as through term subscription and pay-per-use models. Our Creative Cloud and Firefly subscriptions include a monthly plan-specific number of generative credits for generative AI tools, and our free plans…
 
-## a-0033 [ADBE/factual/dev]
-Q: For the fiscal year ended 2025-11-28, what is the primary method by which Adobe recognizes revenue from its customer agreements?
-GOLD: Revenue is recognized upon transfer of control of promised products or services to customers.
-QUOTE: Revenue is recognized when a contract exists between us and a customer and upon transfer of control of promised products or services to customers in an amount that reflects the consideration we expect to receive in exchange for those products or services.
-CONTEXT: …  consulting  services,  training  and  technical  support. Most of our enterprise customer arrangements involve multiple promises to our customers.  Revenue is recognized when a contract exists between us and a customer and upon transfer of control of promised products or services to customers in an amount that reflects the consideration we expect to receive in exchange for those products or services. We enter  into  contracts  that  can  include  various  combinations  of  products  and  services,  which  may  be  capable  of  being  distinct  and…
+## a-0032 [ADBE/factual/dev]
+Q: For the fiscal year ended 2025-11-28, what types of revenue does Adobe derive from its operations?
+GOLD: Cloud-enabled software subscriptions, cloud-hosted offerings, term-based, royalty, and perpetual software licenses, associated software maintenance and support plans, consulting services, training and technical support.
+QUOTE: Our revenue is derived from the sale of cloud-enabled software subscriptions, cloud-hosted offerings, term-based, royalty, and perpetual  software  licenses,  associated  software  maintenance  and  support  plans,  consulting  services,  training  and  technical  support.
+CONTEXT: …he Consolidated Statements of Cash Flows and Notes to Consolidated Financial Statements.  ## Significant Accounting Policies  ## Revenue Recognition  Our revenue is derived from the sale of cloud-enabled software subscriptions, cloud-hosted offerings, term-based, royalty, and perpetual  software  licenses,  associated  software  maintenance  and  support  plans,  consulting  services,  training  and  technical  support. Most of our enterprise customer arrangements involve multiple promises to our customers.  Revenue is recognized when a contract exists between us and…
 
-## a-0036 [ADBE/factual/test]
-Q: For the fiscal year ended 2025-11-28, what action did Adobe take on October 7, 2024, in response to the civil complaint filed by the Department of Justice?
-GOLD: Filed a motion to dismiss the DOJ's civil complaint
-QUOTE: On October 7, 2024, we filed a motion to dismiss the DOJ's civil complaint
-CONTEXT: …n practices in violation of ROSCA and the FTC Act. The DOJ is seeking injunctive relief, civil penalties, equitable monetary relief and other relief. On October 7, 2024, we filed a motion to dismiss the DOJ's civil complaint, and that motion was fully briefed as of December 23, 2024. On May 2, 2025, the Court denied our motion to dismiss the complaint. The discovery phase…
+## a-0033 [ADBE/factual/test]
+Q: For Adobe's 2025 fiscal year, what is the maximum percentage of target performance shares that participants can earn?
+GOLD: 200%
+QUOTE: Participants can earn between 0% and 200% of the target number of performance shares.
+CONTEXT: …evel of achievement of the final performance period in the respective Performance Share Program, contingent upon the participant's continued service. Participants can earn between 0% and 200% of the target number of performance shares.  As  of  November  28,  2025,  the  shares  awarded  under  our  2025,  2024  and  2023  Performance  Share  Programs  remained outstanding and unves…
 
-## a-0038 [ADBE/multi/test]
-Q: For the fiscal year ended 2025-11-28, what is the name of the company that owns the 'Acrobat' trademark?
-GOLD: Adobe
-QUOTE: 'Adobe,' 'Acrobat,' 'Photoshop,' 'Adobe Firefly,' 'Adobe GenStudio' and other trademarks of ours appearing in this report are our property.
-CONTEXT: … available as of the date of this report. Adobe assumes no obligation to, and does not currently intend to, update these forward-looking statements.  'Adobe,' 'Acrobat,' 'Photoshop,' 'Adobe Firefly,' 'Adobe GenStudio' and other trademarks of ours appearing in this report are our property. All other trademarks are the property of their respective owners.  ## PART I  ## ITEM 1.  BUSINESS  ## Table of Contents  ## OVERVIEW  Adobe's missio…
+## a-0036 [ADBE/multi/test]
+Q: What is the purpose of Adobe's AI agents and agentic solutions within their Acrobat offerings, and how do they contribute to expanding the user base for the fiscal year ended 2025-11-28?
+GOLD: They streamline workflows, drive efficiency, unlock productivity, and accelerate time to value, which expands the user base by reducing the need for traditional onboarding and training to unlock the value of AI solutions.
+QUOTE: Our agents and agentic solutions in our Acrobat offerings streamline workflows, drive efficiency, unlock productivity and accelerate time to value.
+CONTEXT: …ion of content, data and journeys. We offer AI assistants powered by agents that unlock creativity and allow for conversational creation and editing. Our agents and agentic solutions in our Acrobat offerings streamline workflows, drive efficiency, unlock productivity and accelerate time to value. Our agents and agentic solutions are expanding our user base across our customer groups by reducing the need for traditional onboarding and training …
 
-## a-0039 [ADBE/multi/dev]
-Q: For the fiscal year ended November 28, 2025, what are the three main components of Adobe's AI platform that power its applications and interfaces?
-GOLD: agents, models, and data
-QUOTE: Adobe's AI platform powers the applications and interfaces that customers use every day across their  creative,  productivity  and  marketing  workflows  by  bringing  together  innovations  across  agents,  models  and  data.
-CONTEXT: …s  choice  of  models  and  harnesses  our  unique  data  assets  to  deliver comprehensive and easy-to-use solutions.  Applications and Interfaces . Adobe's AI platform powers the applications and interfaces that customers use every day across their  creative,  productivity  and  marketing  workflows  by  bringing  together  innovations  across  agents,  models  and  data.  These integrations increase the value that our product portfolio delivers to customers with a unified experience across our solutions. We drive high…
+## a-0038 [ADBE/table/dev]
+Q: For Adobe Inc. (ADBE) in the fiscal year ended 2025-11-28, what was the total number of shares repurchased between September 27 and October 24?
+GOLD: 2.3 million
+QUOTE: 2.3
+CONTEXT: …                                       | $ 8,088                                                                  | | September 27-October 24, 2025 | 2.3                                           | $ 345.96                                      | 2.3                                                      …
 
-## a-0041 [ADBE/table/dev]
-Q: For Adobe's fiscal year ending November 28, 2025, what was the average price paid per share for repurchases between August 30 and September 26?
-GOLD: $ 353.68
-QUOTE: $ 353.68
-CONTEXT: …lions, except average price per share)                            | | August 30-September 26, 2025  | 2.1                                           | $ 353.68                                      | 2.1                                                                    | $ 8,088                              …
+## a-0039 [ADBE/table/test]
+Q: What was the total revenue for ADBE in the fiscal year 2024?
+GOLD: $ 21,505
+QUOTE: $ 21,505
+CONTEXT: …%                | | Percentage of total revenue | 1 %      | 1 %      | 2 %      |                      | | Total revenue               | $ 23,769 | $ 21,505 | $ 19,409 | 11 %                 |  Revenue from Digital Media increased $1.79 billion and revenue from Digital Experience increased $498 million du…
 
-## a-0047 [ADBE/table/test]
-Q: For its fiscal year ended November 28, 2025, what was the value, in millions, of the right-of-use assets Adobe obtained in exchange for operating lease liabilities?
-GOLD: $ 86
-QUOTE: $ 86
-CONTEXT: …ment of operating lease liabilities | $ 95   | $ 85   | $ 97   | | Right-of-use assets obtained in exchange for operating lease liabilities         | $ 86   | $ 62   | $ 32   |  The  weighted-average  remaining  lease  term  and  weighted-average  discount  rate  for  our  operating  lease  liabilities …
+## a-0041 [ADBE/table/test]
+Q: What was the total subscription revenue for ADBE in the fiscal year ending November 28, 2025?
+GOLD: $ 22,904 million
+QUOTE: $ 22,904
+CONTEXT: … Experience         | 5,409    | 4,864    | 4,331    | | Publishing and Advertising | 106      | 110      | 115      | | Total subscription revenue | $ 22,904 | $ 20,521 | $ 18,284 |  ## ADOBE INC.  ## NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Continued)  Digital Media and Digital Experience subscription …
 
-## a-0050 [COST/factual/test]
-Q: What was Costco's worldwide member renewal rate at the close of the 2025 fiscal year?
+## a-0047 [COST/factual/dev]
+Q: What was Costco's worldwide member renewal rate at the close of fiscal year 2025?
 GOLD: 89.8%
 QUOTE: Our member renewal rate was 92.3% in the U.S. and Canada and 89.8% worldwide at the end of 2025.
 CONTEXT: …r to the reporting date. These expired memberships make up a small percentage of these membership counts, and many of them are subsequently renewed.  Our member renewal rate was 92.3% in the U.S. and Canada and 89.8% worldwide at the end of 2025. That rate, which excludes affiliates of Business members, is a trailing calculation that captures renewals during the period seven to eighteen months…
 
+## a-0050 [COST/factual/test]
+Q: What is the end date of the five-year period used for comparing the cumulative total shareholder return of Costco common stock, the S&P 500 Index, and the S&P Retail Select Index?
+GOLD: August 31, 2025
+QUOTE: August 31, 2025
+CONTEXT: …n investment of $100 in Costco common stock, S&amp;P 500 Index, and the S&amp;P Retail Select Index over the five years from August 30, 2020, through August 31, 2025. The S&amp;P Retail Select Index comprises stocks in the S&amp;P Total Market Index that are classified in the GICS Apparel Retail, Automotive Retail…
+
 ## a-0052 [COST/factual/test]
-Q: For the fiscal year ended 2025-08-31, what is one factor that could make it difficult for Costco to manage its labor and benefits expenses?
-GOLD: regulatory changes
-QUOTE: Our ability to control labor and benefit  costs  is  subject  to  numerous  internal  and  external  factors,  including  regulatory  changes,  prevailing  wage  rates, union relations and healthcare and other insurance costs.
-CONTEXT: …t attract, train and retain a large and growing number of qualified employees, while controlling related labor costs and maintaining our core values. Our ability to control labor and benefit  costs  is  subject  to  numerous  internal  and  external  factors,  including  regulatory  changes,  prevailing  wage  rates, union relations and healthcare and other insurance costs. We compete with other retail and non-retail businesses for these employees and invest significant resources in training and motivating them. There is…
+Q: What was the total net cash provided by operating activities for COST in the fiscal year 2025?
+GOLD: $13,335
+QUOTE: Net cash provided by operating activities totaled $13,335 in 2025
+CONTEXT: …d that our U.S. current and projected asset position is sufficient to meet our U.S. liquidity requirements.  ## Cash Flows from Operating Activities  Net cash provided by operating activities totaled $13,335 in 2025, compared to $11,339 in 2024. Our cash flow provided by operations is primarily from net sales and membership fees. Cash flow used in operations gene…
 
 ## a-0054 [COST/factual/test]
-Q: What percentage of Costco's total warehouse locations were situated outside the U.S. at the close of the 2025 fiscal year?
-GOLD: 31%
-QUOTE: At the end of 2025, we operated 285 warehouses outside of the U.S. (31% of all warehouse locations)
-CONTEXT: …the  countries  or  regions  in  which  we  operate,  which  could  adversely  affect  our  business, financial condition and results of operations.  At the end of 2025, we operated 285 warehouses outside of the U.S. (31% of all warehouse locations), and we plan to continue expanding our international operations. Future operating results internationally could be negatively affected by a variety o…
+Q: For the fiscal year ended 2025-08-31, what is the responsibility of COST's management regarding the consolidated financial statements?
+GOLD: The consolidated financial statements are the responsibility of the Company's management.
+QUOTE: These  consolidated  financial  statements  are  the  responsibility  of  the  Company's  management.
+CONTEXT: …ober 7, 2025 expressed an unqualified opinion on the effectiveness of the Company's internal control over financial reporting.  ## Basis for Opinion  These  consolidated  financial  statements  are  the  responsibility  of  the  Company's  management.  Our  responsibility  is  to express  an  opinion  on  these  consolidated  financial  statements  based  on  our  audits.  We  are  a  public  accou…
 
-## a-0065 [COST/table/dev]
-Q: For Costco Wholesale Corporation, what was the percentage change in comparable sales for the U.S. region in the fiscal year ending 2025?
-GOLD: 6 %
-QUOTE: U.S.                                                                                                      | 6 %
-CONTEXT: …| | Changes in comparable sales : (1)                                                                         |           |           |           | | U.S.                                                                                                      | 6 %       | 4 %       | 3 %       | | Canada                                                                                                    | 5 %    …
+## a-0065 [COST/table/test]
+Q: What is the total amount of long-term debt that COST has outstanding for the fiscal year ended 2025-08-31?
+GOLD: $ 5,805
+QUOTE: $ 5,805
+CONTEXT: …--------| | 2027       | 2,250   | | 2028       | -       | | 2029       | 148     | | 2030       | 1,750   | | Thereafter | 1,582   | | Total      | $ 5,805 |  ## Note 5-Leases  Information regarding the Company's lease assets and liabilities were as follows:  |                                     | 2025 …
 
-## a-0067 [COST/table/test]
-Q: For Costco's fiscal year ending August 31, 2025, what was the fair value of available-for-sale investments maturing in one year or less?
-GOLD: $ 119
-QUOTE: $ 119
-CONTEXT: … |                                       | Cost Basis           | Fair Value           | Held-To-Maturity | | Due in one year or less               | $ 119                | $ 119                | $ 337            | | Due after one year through five years | 474                  | 477                  | - …
+## a-0067 [COST/table/dev]
+Q: What was the net amount of foreign taxes for COST in the fiscal year 2025?
+GOLD: 222
+QUOTE: 222
+CONTEXT: …| 21.0 % | | State taxes, net                     | 338     | 3.1    | 288     | 3.0    | 302     | 3.6    | | Foreign taxes, net                   | 222     | 2.1    | 109     | 1.1    | 160     | 1.9    | | Employee stock ownership plan (ESOP) | (28)    | (0.3)  | (120)   | (1.2)  | (25)    | (0.3)  …
 
-## a-0070 [COST/table/dev]
-Q: What was the total income tax expense for Costco Wholesale Corporation in the fiscal year ending 2025?
-GOLD: $ 10,818
-QUOTE: $ 10,818
-CONTEXT: …   | |----------|----------|---------|---------| | Domestic | $ 8,324  | $ 7,255 | $ 6,264 | | Foreign  | 2,494    | 2,485   | 2,223   | | Total    | $ 10,818 | $ 9,740 | $ 8,487 |  The provisions for income taxes are as follows:  |                                  | 2025    | 2024    | 2023    | |---------…
+## a-0069 [MSFT/factual/test]
+Q: What types of products does Microsoft offer for the fiscal year ended 2026-06-30?
+GOLD: operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games
+QUOTE: Our products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games.
+CONTEXT: … content,  and  we  provide  solution  support  and  consulting  services.  We  also  deliver  relevant  online  advertising  to  a global audience.  Our products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games. We also design and sell devices, including PCs, tablets, gaming and entertainment consoles, other intelligent devices, and related accessories.  Digi…
 
-## a-0071 [COST/table/test]
-Q: What was the total amount of income taxes for Costco Wholesale Corporation for the fiscal year ended 2025-08-31?
-GOLD: $ 2,719
-QUOTE: $ 2,719
-CONTEXT: …| (0.3)  | | Other                                | (85)    | (0.8)  | 51      | 0.5    | (24)    | (0.3)  | | Total                                | $ 2,719 | 25.1 % | $ 2,373 | 24.4 % | $ 2,195 | 25.9 % |  The Company's effective tax rate in 2025, 2024, and 2023 included tax benefits of $100, $45, and $5…
+## a-0070 [MSFT/factual/dev]
+Q: For the fiscal year ended 2026-06-30, what are the primary factors influencing Microsoft 365 Commercial revenue?
+GOLD: a combination of continued installed base growth and average revenue per user expansion, as well as the continued shift from Office licensed on-premises to Microsoft 365
+QUOTE: Microsoft 365 Commercial revenue is mainly affected by a combination of continued installed base growth and average revenue per user expansion, as well as the continued shift from Office licensed on-premises to Microsoft 365.
+CONTEXT: …re product and service offerings across communication, collaboration, analytics, security, compliance, and other AI business productivity categories. Microsoft 365 Commercial revenue is mainly affected by a combination of continued installed base growth and average revenue per user expansion, as well as the continued shift from Office licensed on-premises to Microsoft 365.  ## Microsoft 365 Consumer Products and Cloud Services  Microsoft  365  Consumer  is  designed  to  increase  personal  productivity  and  creativity…
 
-## a-0082 [MSFT/factual/dev]
-Q: What was the value of shares Microsoft repurchased to cover employee tax withholding for stock awards in fiscal year 2025?
-GOLD: $5.4 billion
-QUOTE: $5.4 billion
-CONTEXT: …14,  2021.  The  above  table  excludes shares repurchased to settle employee tax withholding related to the vesting of stock awards of $5.6 billion, $5.4 billion, and $5.3 billion for fiscal years 2026, 2025, and 2024, respectively.  ## Dividends  Our Board of Directors declared the following dividends:  | Dec…
+## a-0071 [MSFT/factual/test]
+Q: What types of components are needed for Microsoft's datacenters, as of the fiscal year ended 2026-06-30?
+GOLD: permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components
+QUOTE: Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components.
+CONTEXT: …lign our datacenter locations and server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI services. Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components.  We engage third-party manufacturers to produce our devices and have implemented measures to enhance supply chain efficiency and resilience, includin…
 
-## a-0085 [MSFT/multi/test]
-Q: For Microsoft's fiscal year ending June 30, 2026, what was the total market value of the company's common stock held by non-affiliates as of December 31, 2025, given that it is a large accelerated filer?
-GOLD: $3.6 trillion
-QUOTE: Large Accelerated Filer ☒
-CONTEXT: …rge  accelerated  filer,'  'accelerated  filer,'  'smaller  reporting  company,'  and  'emerging  growth company' in Rule 12b-2 of the Exchange Act.  Large Accelerated Filer ☒  - [ ] Accelerated Filer ☐  - [ ] Non-accelerated Filer ☐  - [ ] Smaller Reporting Company ☐  - [ ] Emerging Growth Company ☐  If an emerging growth …
+## a-0082 [MSFT/multi/test]
+Q: For the fiscal year ended 2026-06-30, what factors, besides the availability, reliability, and cost of electrical power, could restrict Microsoft's ability to expand its datacenter capacity?
+GOLD: Land availability, zoning restrictions, environmental reviews, permitting requirements, and other regulatory approvals.
+QUOTE: Our infrastructure capacity depends on the availability of permitted and buildable land, predictable and affordable energy, networking supplies, and servers, including graphics processing units and other components.
+CONTEXT: …pend  substantial  amounts  to  build,  purchase,  or  lease  datacenters  and  equipment  and  to upgrade our technology and network infrastructure. Our infrastructure capacity depends on the availability of permitted and buildable land, predictable and affordable energy, networking supplies, and servers, including graphics processing units and other components. These demands continue to increase as we introduce new products and services and support the growth and the augmentation of existing services, and sc…
 
-## a-0088 [MSFT/multi/dev]
-Q: For Microsoft's fiscal year ending in 2026, what was the impact of foreign exchange rate fluctuations on reported revenue from its international operations?
-GOLD: increased reported revenue
-QUOTE: Fluctuations in the U.S. dollar relative to certain foreign currencies increased reported revenue and did not have a material impact on reported expenses from our international operations in fiscal year 2026.
-CONTEXT: …e denominated in currencies other than the U.S. dollar. As a result, changes in foreign exchange rates may significantly affect revenue and expenses. Fluctuations in the U.S. dollar relative to certain foreign currencies increased reported revenue and did not have a material impact on reported expenses from our international operations in fiscal year 2026.  Further, global, regional, and local economic developments and changes in global trade policies such as restrictions on international  trade,  inclu…
+## a-0085 [MSFT/table/test]
+Q: What was Microsoft's net carrying amount for customer-related intangible assets as of June 30, 2026?
+GOLD: $ 1,651 million
+QUOTE: Customer-related  | 4,171                   | (2,520)                    | 1,651
+CONTEXT: …              | (18,136)                   | 4,643                 | 22,560                  | (14,959)                   | 7,601                 | | Customer-related  | 4,171                   | (2,520)                    | 1,651                 | 4,278                   | (2,050)                    | 2,228                 | | Contract-based    | 623                     | (124…
 
-## a-0091 [MSFT/table/dev]
-Q: For Microsoft's fiscal year ending June 30, 2026, what was the estimated fair value of debt investments due after one year through five years?
-GOLD: $37,395 million
-QUOTE: 37,395
-CONTEXT: …n one year or less               | $ 28,764              | $ 28,697               | | Due after one year through five years | 38,376                | 37,395                 | | Due after five years through 10 years | 3,493                 | 3,586                  | | Due after 10 years                    …
+## a-0086 [MSFT/table/dev]
+Q: What was Microsoft's foreign income before income taxes for the fiscal year ended June 30, 2025?
+GOLD: $54,415 million
+QUOTE: 54,415
+CONTEXT: …--------|-----------| | U.S.                                | $ 103,591 | $ 69,212  | $ 62,886  | | Foreign                             | 62,343    | 54,415    | 44,901    | | Income before income taxes          | $ 165,934 | $ 123,627 | $ 107,787 |  ## PART II Item 8  The following table outlines maturit…
 
-## a-0093 [MSFT/table/dev]
-Q: What was Microsoft's income before income taxes for the fiscal year ending June 30, 2025?
-GOLD: $ 123,627 million
-QUOTE: $ 123,627
-CONTEXT: …69,212  | $ 62,886  | | Foreign                             | 62,343    | 54,415    | 44,901    | | Income before income taxes          | $ 165,934 | $ 123,627 | $ 107,787 |  ## PART II Item 8  The following table outlines maturities of our long-term debt, including the current portion, as of June 30, 2026: …
-
-## a-0095 [MSFT/table/test]
-Q: What was the range of quarterly dividends per share for Microsoft in the fiscal year ended June 30, 2025?
-GOLD: $ 0.75 - 0.83
-QUOTE: $ 0.75 - 0.83
-CONTEXT: …----------------------------------------|---------------|---------------|---------------| | Dividends per share (quarterly amounts) | $ 0.83 - 0.91 | $ 0.75 - 0.83 | $ 0.68 - 0.75 | | Interest rates                          | 3.4% - 4.5%   | 3.4% - 5.5%   | 3.8% - 5.6%   |  During fiscal year 2026, the following…
-
-## a-0096 [MSFT/table/test]
-Q: What was Microsoft's total revenue from other countries for the fiscal year ending June 30, 2025?
-GOLD: $137,178 million
-QUOTE: 137,178
-CONTEXT: …--------|-----------| | United States (a)                   | $ 170,794 | $ 144,546 | $ 124,704 | | Other countries                     | 161,045   | 137,178   | 120,418   | | Total                               | $ 331,839 | $ 281,724 | $ 245,122 |  (a) Includes billings to OEMs and certain multinational …
+## a-0091 [NVDA/factual/test]
+Q: For the fiscal year ended January 25, 2026, what type of AI involves multiple AI models collaborating to autonomously finish a task?
+GOLD: agentic AI
+QUOTE: agentic AI where systems of AI models work in concert to automatically complete a task.
+CONTEXT: …es include generative AI, which can create new content such as text, code, images, audio, video, molecule structures, and recommendation systems; and agentic AI where systems of AI models work in concert to automatically complete a task.  NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, AI models and training data sets, and services…
 
 ## a-0099 [NVDA/factual/dev]
-Q: What is a potential negative impact on NVIDIA's business due to the energy consumption of its GPUs, as stated in their 10-K filing for the fiscal year ended January 25, 2026?
-GOLD: NVIDIA's business could be negatively impacted by concerns around the high absolute energy requirements of its GPUs.
-QUOTE: Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.
-CONTEXT: …ich could result in increased litigation and costs.  We also face risks related to business trends that may be influenced by climate change concerns. Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.  ## We may not be able  to  realize  the  potential  benefits  of  business  investments  or  acquisitions,  and  we  may  not  be  able  to successf…
+Q: For NVIDIA's fiscal year ending January 25, 2026, what would be the estimated reduction in the fair value of its publicly-held equity securities if their market price decreased by 10%?
+GOLD: $1.8 billion
+QUOTE: A hypothetical 10% decrease in our publicly-held equity securities would decrease the fair value of the publicly-held equity securities balance by $1.8 billion and an insignificant amount as of January 25, 2026 and January 26, 2025, respectively.
+CONTEXT: …t IV, Item 15 of this Annual Report on Form 10-K for additional information.  Publicly-held equity securities are subject to market price volatility. A hypothetical 10% decrease in our publicly-held equity securities would decrease the fair value of the publicly-held equity securities balance by $1.8 billion and an insignificant amount as of January 25, 2026 and January 26, 2025, respectively.  Non-marketable equity securities are measured based on cost minus impairment, if any, and are adjusted for observable price changes in orderly trans…
 
-## a-0104 [NVDA/factual/test]
-Q: For the fiscal year ended 2026-01-25, how does NVDA account for customer programs involving rebates and marketing development funds?
-GOLD: as a reduction in revenue
-QUOTE: We account for customer programs, which involve rebates and marketing development funds, or MDFs, as a reduction in revenue and accrue for such programs based on the amount we expect to be claimed by customers.
-CONTEXT: …ther  customers,  we  do  not  allow  returns,  although  we  may  approve returns for credit or refund based on applicable facts and circumstances.  We account for customer programs, which involve rebates and marketing development funds, or MDFs, as a reduction in revenue and accrue for such programs based on the amount we expect to be claimed by customers. Certain customer programs include distributor price  incentives  or  other  channel  programs  for  specific  products  and  customer  classes  which…
+## a-0101 [NVDA/factual/dev]
+Q: What was the depreciation and amortization expense for NVIDIA's Compute & Networking segment in the fiscal year 2025?
+GOLD: $732 million
+QUOTE: Depreciation and amortization expense attributable to our Compute &amp; Networking segment for fiscal years 2026, 2025, and 2024 was $1.6 billion, $732 million, and $457 million, respectively.
+CONTEXT: …  compensation  and  benefits  excluding  stock-based  compensation  expense,  computing infrastructure expenses, and engineering development costs.  Depreciation and amortization expense attributable to our Compute &amp; Networking segment for fiscal years 2026, 2025, and 2024 was $1.6 billion, $732 million, and $457 million, respectively. Depreciation and amortization expense attributable to our Graphics segment for fiscal  years  2026,  2025,  and  2024  was  $590  million,  $372  mil…
 
-## a-0111 [NVDA/multi/dev]
-Q: For NVIDIA's fiscal year ended January 25, 2026, what was the date when the Ninth Circuit's judgment, which was initially entered in August 2023, became effective after the Supreme Court dismissed the writ of certiorari?
-GOLD: February 20, 2025
-QUOTE: On February 20, 2025, the Ninth Circuit's judgment, entered August 25, 2023 and corrected August 28, 2023, took effect, and the case was remanded to the district court for further proceedings.
-CONTEXT: …ment, the Supreme Court dismissed NVIDIA's writ of certiorari as improvidently granted on December 11, 2024, and issued judgment on January 13, 2025. On February 20, 2025, the Ninth Circuit's judgment, entered August 25, 2023 and corrected August 28, 2023, took effect, and the case was remanded to the district court for further proceedings.  The putative derivative lawsuit pending in the United States District Court for the Northern District of California, captioned 4:19-cv-00341HSG,  in…
+## a-0104 [NVDA/table/dev]
+Q: What was the total stock-based compensation expense for NVIDIA in the fiscal year that concluded on January 25, 2026?
+GOLD: $ 6,386 million
+QUOTE: $ 6,386
+CONTEXT: …        | 2,532         | | Sales, general and administrative | 1,449         | 1,136         | 876           | | Total                             | $ 6,386       | $ 4,737       | $ 3,549       |  The following is a summary of equity awards granted under our equity incentive plans:  |                    …
 
-## a-0118 [NVDA/table/dev]
-Q: What was the total amount of income taxes paid by NVIDIA, net of refunds, for the fiscal year that concluded on January 25, 2026?
-GOLD: $ 20,288 million
-QUOTE: $ 20,288
-CONTEXT: …                  | | Other                                   | 156                                     | | Total income taxes paid, net of refunds | $ 20,288                                |  ## NVIDIA Corporation and Subsidiaries  ## Notes to the Consolidated Financial Statements (Continued)  The tax effe…
+## a-0108 [NVDA/table/test]
+Q: What was the total amount of income taxes paid by NVIDIA to the Israeli government for the fiscal year ending January 25, 2026?
+GOLD: $ 1,287 million
+QUOTE: Israel                                  | 1,287
+CONTEXT: …                  | 1,041                                   | | Foreign                                 |                                         | | Israel                                  | 1,287                                   | | Other                                   | 156                                     | | Total income taxes paid, …

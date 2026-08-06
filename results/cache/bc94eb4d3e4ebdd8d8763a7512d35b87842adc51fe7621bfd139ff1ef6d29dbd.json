@@ -1,0 +1,21 @@
+{
+ "key": "bc94eb4d3e4ebdd8d8763a7512d35b87842adc51fe7621bfd139ff1ef6d29dbd",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "fdc609a0dfc5232837cee98125aa9b7b26937753ec9d7e1c8a54441a5d6bf4cc",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Inability to attract, train and retain qualified employees could adversely impact our business, financial condition and results of operations.):\nOur success depends on the continued contributions of our employees, including members of our senior management and other key operations, IT, merchandising and administrative personnel. Failure to identify and implement a succession plan for senior management could negatively impact our business. We must attract, train and retain a large and growing number of qualified employees, while controlling related labor costs and maintaining our core values. Our ability to control labor and benefit  costs  is  subject  to  numerous  internal  and  external  factors,  including  regulatory  changes,  prevailing  wage  rates, union relations and healthcare and other insurance costs. We compete with other retail and non-retail businesses for these employees and invest significant resources in training and motivating them. There is no assurance that we will be able to attract  or  retain  highly  qualified  employees  in  the  future,  which  could  have  a  material  adverse  effect  on  our  business, financial condition and results of operations.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-08-31, what specific internal and external factors influence COST's ability to manage its labor and benefit expenses?\",\n  \"answer\": \"regulatory changes, prevailing wage rates, union relations and healthcare and other insurance costs\",\n  \"quote\": \"Our ability to control labor and benefit  costs  is  subject  to  numerous  internal  and  external  factors,  including  regulatory  changes,  prevailing  wage  rates, union relations and healthcare and other insurance costs.\"\n}",
+ "usage": {
+  "tok_in": 638,
+  "tok_out": 124,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:37+00:00"
+}

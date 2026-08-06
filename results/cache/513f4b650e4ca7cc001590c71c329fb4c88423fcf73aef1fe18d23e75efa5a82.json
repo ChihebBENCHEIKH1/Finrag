@@ -1,0 +1,21 @@
+{
+ "key": "513f4b650e4ca7cc001590c71c329fb4c88423fcf73aef1fe18d23e75efa5a82",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "da2496ecb43e71bcb50700d1222b1745c2a4c63fdecc3f3d20d74464770a7e66",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Note 3 - Earnings Per Share):\n|                                           | 2025       | 2024       | 2023       |\n|-------------------------------------------|------------|------------|------------|\n| Numerator:                                |            |            |            |\n| Net income                                | $ 112,010  | $ 93,736   | $ 96,995   |\n| Denominator:                              |            |            |            |\n| Weighted-average basic shares outstanding | 14,948,500 | 15,343,783 | 15,744,231 |\n| Effect of dilutive share-based awards     | 56,197     | 64,312     | 68,316     |\n| Weighted-average diluted shares           | 15,004,697 | 15,408,095 | 15,812,547 |\n| Basic earnings per share                  | $ 7.49     | $ 6.11     | $ 6.16     |\n| Diluted earnings per share                | $ 7.46     | $ 6.08     | $ 6.13     |\n",
+ "response_text": "{\n  \"question\": \"For Apple's fiscal year ending in 2025, what was the total number of weighted-average diluted shares?\",\n  \"answer\": \"15,004,697\",\n  \"quote\": \"15,004,697\"\n}",
+ "usage": {
+  "tok_in": 741,
+  "tok_out": 69,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:17:37+00:00"
+}

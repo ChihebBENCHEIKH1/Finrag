@@ -1,0 +1,21 @@
+{
+ "key": "7ac20691dea854e5d24ace00e7c18009386fe9a3f454c18ad754ba524e824acd",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "386c243d4f82ea49257a84ec5ce9dd982ace2f9426833fedd4a9ff7d07d52106",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Climate change may have a long-term impact on our business.):\nStakeholder groups may find us insufficiently responsive to the implications of climate change, and therefore we may face legal action or reputational  harm.  We  may  not  achieve  our  stated  sustainability-related  goals,  which  could  harm  our  reputation,  or  we  may  incur additional, unexpected costs to achieve such goals. We may also experience contractual disputes due to supply chain delays arising from climate change-related disruptions, which could result in increased litigation and costs.\n\nWe also face risks related to business trends that may be influenced by climate change concerns. Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.\n",
+ "response_text": "{\n  \"question\": \"What specific business trend, influenced by climate change concerns, could negatively affect NVIDIA's business for the fiscal year ended 2026-01-25?\",\n  \"answer\": \"Concerns around the high absolute energy requirements of their GPUs.\",\n  \"quote\": \"Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.\"\n}",
+ "usage": {
+  "tok_in": 583,
+  "tok_out": 101,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:19:43+00:00"
+}

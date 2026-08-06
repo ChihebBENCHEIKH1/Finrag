@@ -1,0 +1,21 @@
+{
+ "key": "ca2d7eb1a299016b9adbf52cf68702dd04264438b2e4a9e67dd8a7be9566e60a",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "68316e63a3a0b10332c820d17bff1086b27f84d2db402e9734429b187499827f",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Interest Rate Risk):\n| Interest Rate Sensitive Instrument   | Hypothetical Interest Rate Increase   | Potential Impact                    | 2025    | 2024    |\n|--------------------------------------|---------------------------------------|-------------------------------------|---------|---------|\n| Investment portfolio                 | 100 basis points, all tenors          | Decline in fair value               | $ 2,416 | $ 2,755 |\n| Term debt                            | 100 basis points, all tenors          | Increase in annual interest expense | $ 129   | $ 139   |\n",
+ "response_text": "{\n  \"question\": \"For Apple's fiscal year ending in 2025, what was the potential impact on annual interest expense for term debt if interest rates increased by 100 basis points across all tenors?\",\n  \"answer\": \"$ 129\",\n  \"quote\": \"$ 129\"\n}",
+ "usage": {
+  "tok_in": 571,
+  "tok_out": 73,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:17:33+00:00"
+}

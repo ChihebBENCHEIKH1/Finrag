@@ -1,0 +1,21 @@
+{
+ "key": "bb6db8ca595379db89cea1e6da18fba472accd4b8519024e3f3ab0a99edc4254",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "83039cd6638534c71dbcbcd6e219d226b5b820708e0ce412926eccf16a0b150f",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: We are subject  to  risks  associated  with  the  legislative,  judicial,  accounting,  regulatory,  political  and  economic factors  specific  to  the  countries  or  regions  in  which  we  operate,  which  could  adversely  affect  our  business, financial condition and results of operations.):\nAt the end of 2025, we operated 285 warehouses outside of the U.S. (31% of all warehouse locations), and we plan to continue expanding our international operations. Future operating results internationally could be negatively affected by a variety of factors, many similar to those we face in the U.S., certain of which are beyond our control. These factors include political and economic conditions, regulatory constraints, currency regulations, policy changes, and other matters in any of the countries or regions in which we operate, now or in the future. Other factors that may impact international operations include foreign trade (including tariffs and trade sanctions), monetary and fiscal policies and the laws and regulations of the U.S.  and  foreign  governments,  agencies  and  similar  organizations,  and  risks  associated  with  having  major  facilities  in locations  which  have  been  historically  less  stable  than  the  U.S.  Risks  inherent  in  international  operations  also  include, among others, the costs and difficulties of managing international operations, adverse tax consequences, and difficulty in enforcing intellectual  property  rights.  New  reporting  obligations  globally  are  increasing  the  cost  and  complexity  of  doing business.\n",
+ "response_text": "{\n  \"question\": \"What percentage of Costco's total warehouse locations were situated outside the United States at the close of the 2025 fiscal year?\",\n  \"answer\": \"31%\",\n  \"quote\": \"31% of all warehouse locations\"\n}",
+ "usage": {
+  "tok_in": 763,
+  "tok_out": 60,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:33+00:00"
+}

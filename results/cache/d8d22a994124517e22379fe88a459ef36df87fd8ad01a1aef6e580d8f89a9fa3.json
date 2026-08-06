@@ -1,0 +1,21 @@
+{
+ "key": "d8d22a994124517e22379fe88a459ef36df87fd8ad01a1aef6e580d8f89a9fa3",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "be5d9aefae14472d7b4fc2d2ca750250aa17cb6a2a55e25e7e89aceb5924dfbe",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Security of our products, services, devices, and customers' data):\nCyberattacks could adversely impact our customers even if our production services are not directly compromised. We are committed  to  notifying  our  customers  whose  systems  have  been  impacted  as  we  become  aware  and  have  actionable information  for  customers  to  help  protect  themselves.  We  are  also  committed  to  providing  guidance  and  support  on detection, tracking, and remediation. We may not be able to detect the existence or extent of these attacks for all of our customers  or  have  information  on  how  to  detect  or  track  an  attack,  especially  where  an  attack  involves  on-premises software such as Exchange Server where we may have no or limited visibility into our customers' computing environments. Any of the foregoing events could result in reputational harm, loss of revenue, increased costs, or otherwise adversely\n\naffect our business, financial condition, and results of operations.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2026-06-30, what type of software might limit Microsoft's visibility into customer computing environments regarding cyberattacks?\",\n  \"answer\": \"on-premises software such as Exchange Server\",\n  \"quote\": \"especially where an attack involves on-premises software such as Exchange Server where we may have no or limited visibility into our customers' computing environments.\"\n}",
+ "usage": {
+  "tok_in": 637,
+  "tok_out": 93,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:19:15+00:00"
+}

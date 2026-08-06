@@ -1,0 +1,21 @@
+{
+ "key": "f356064f2502455a36ec3b819bf8f39527eb0860ec9d0c191304b16b954ca6e4",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "28711c666820a54805e8a6b82bb825ae5ab14c87629e581e5cf6fa46fd1ea2b9",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Continued)):\n| (in millions)              | 2025     | 2024     | 2023     |\n|----------------------------|----------|----------|----------|\n| Digital Media              | $ 17,389 | $ 15,547 | $ 13,838 |\n| Digital Experience         | 5,409    | 4,864    | 4,331    |\n| Publishing and Advertising | 106      | 110      | 115      |\n| Total subscription revenue | $ 22,904 | $ 20,521 | $ 18,284 |\n",
+ "response_text": "{\n  \"question\": \"What was the total subscription revenue for ADBE in the fiscal year ending November 28, 2025?\",\n  \"answer\": \"$ 22,904 million\",\n  \"quote\": \"$ 22,904\"\n}",
+ "usage": {
+  "tok_in": 609,
+  "tok_out": 63,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:09+00:00"
+}

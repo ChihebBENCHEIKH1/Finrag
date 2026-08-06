@@ -67,6 +67,71 @@ Systematic findings feeding the rubric tightening:
    acceptable phrasing overlap, distinct from prose parroting (5/119 prose
    items auto-flagged with 6-gram overlap by scripts/preaudit_flags.py).
 
+## Audit #2 — after the one pre-registered regeneration (tightened rubric)
+
+The rubric added: unique-answer requirement (no "one factor" questions), an
+explicit ban on GAAP boilerplate and brand trivia, a ban on
+document-structure questions, and exact row+column naming for tables.
+Result on the fresh seeded 30-sample: **5/30 = 16.7% — WORSE.**
+
+| qid (v2) | verdict | note |
+|---|---|---|
+| a-0008 | **LEAKY** | "estimates form the basis for…" — critical-accounting-estimates boilerplate |
+| a-0032 | **AMBIGUOUS** | "one of ADBE's primary uses of cash" — open list survived as "one of" |
+| a-0039 | **AMBIGUOUS** | "some of the potential negative consequences" — same class |
+| a-0070 | **WRONG-GOLD** | identical COST error as v1: pretax income golded as tax expense |
+| a-0104 | **LEAKY** | rebates/MDF boilerplate — generated despite being the banned example |
+| (25 others) | OK | incl. full-list questions now correctly asking for complete lists |
+
+Root cause of the repeated a-0070: the generator received table chunks
+WITHOUT their captions — the caption "Income before income taxes is
+comprised of the following:" is metadata on the chunk, so the model saw a
+bare Domestic/Foreign/Total grid and guessed its meaning.
+
+Protocol position: the one regeneration is spent; 16.7% is between the 10%
+gate and R3's 20% shrink trigger. Escalation chosen: **hand-curation** (the
+R3 direction) — audit findings converted to corpus-wide rules, never applied
+only to the audited sample (cleaning just the sample would bias the measured
+rate):
+
+1. drop open-list questions (regex on question text) — 3 dropped;
+2. drop boilerplate-quote items (regex on gold quotes) — 2 dropped;
+3. **hand arithmetic check of ALL 40 table items** (gold cell vs chunk rows
+   and caption, `scripts/curate_evalset.py` + review sheet): 4 wrong golds
+   found and dropped — the COST pretax/expense confusion, an MSFT
+   unrealized-loss subtotal golded as total holdings, an NVDA investment-
+   maturity schedule golded as "contractual obligations", an NVDA current
+   tax expense golded as "taxes paid". 36/40 table golds verified correct,
+   including two-section derivative tables and twin-column layouts.
+
+## Audit #3 — curated set (fresh seeded 30-sample, full hand read)
+
+**2/30 = 6.7% defects → gate PASSES (≤ 10%).**
+
+- a-0054: **LEAKY** — "financial statements are the responsibility of
+  management" is the PCAOB audit-opinion template. Excised corpus-wide by a
+  new boilerplate rule.
+- a-0091: **LEAKY** — "what type of AI involves multiple models
+  collaborating" = the definition of agentic AI, general knowledge. Dropped
+  by qid.
+- 28/30 OK. Borderline items kept with notes: TSR-period end date (deducible
+  from fiscal calendar), Microsoft product-category list (partially
+  guessable), COST "foreign taxes, net" (relies on the 'net' qualifier).
+  Multi items now include at least one true cross-span synthesis (a-0082).
+
+Both found defects were removed after measurement (drop lists are keyed to
+the evalset revision they were applied to). Residual defect estimate for the
+frozen set: ~6.7% (Wilson 95% CI roughly 2–21% at n=30), reported as-is.
+
+## Frozen eval set (after curation)
+
+**147 items: 107 answerable (55 factual / 36 table / 16 multi; dev 40 /
+test 67) + 40 unanswerable (dev 15 / test 25).** All 107 gold spans verified
+byte-exact against the canonical markdown; qids unique. Plan targets were
+120/80: the shortfall (candidate-pool exhaustion + curation drops) leaves
+the core 100-answerable target satisfied; test-side Wilson intervals widen
+by ~1 point. Recorded here and in the protocol CHANGES.
+
 ## Unanswerable verification (40 hand-written items)
 
 Each item's collision patterns were grepped over all five documents

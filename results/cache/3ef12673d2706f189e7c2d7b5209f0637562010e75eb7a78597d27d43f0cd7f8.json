@@ -1,0 +1,21 @@
+{
+ "key": "3ef12673d2706f189e7c2d7b5209f0637562010e75eb7a78597d27d43f0cd7f8",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "c6c6513998463c3b74d4b9923c83404668ed46763878be0560974bf1a7c8a3aa",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from COST's Form 10-K for the fiscal year ended 2025-08-31.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: LIQUIDITY AND CAPITAL RESOURCES):\n|                                           | 2025     | 2024     | 2023     |\n|-------------------------------------------|----------|----------|----------|\n| Net cash provided by operating activities | $ 13,335 | $ 11,339 | $ 11,068 |\n| Net cash used in investing activities     | (5,311)  | (4,409)  | (4,972)  |\n| Net cash used in financing activities     | (3,775)  | (10,764) | (2,614)  |\n",
+ "response_text": "{\n  \"question\": \"What was COST's net cash provided by operating activities for the fiscal year ending in 2025?\",\n  \"answer\": \"$ 13,335\",\n  \"quote\": \"$ 13,335\"\n}",
+ "usage": {
+  "tok_in": 592,
+  "tok_out": 60,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:49+00:00"
+}

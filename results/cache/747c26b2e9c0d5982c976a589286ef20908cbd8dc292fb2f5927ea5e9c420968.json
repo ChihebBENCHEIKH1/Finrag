@@ -1,0 +1,21 @@
+{
+ "key": "747c26b2e9c0d5982c976a589286ef20908cbd8dc292fb2f5927ea5e9c420968",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "c18020243c7d088b8fcac36da48f248f833c941b4fe2a97cdf06a4d584ed4748",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Short-Term Investments and Fixed Income Securities):\nAt November 28, 2025, we had debt securities classified as short-term investments of $1.16 billion. Changes in interest rates could  adversely  affect  the  market  value  of  these  investments.  A  sensitivity  analysis  was  performed  on  our  short-term  investment portfolio as of November 28, 2025, based on an estimate of the hypothetical changes in market value of the portfolio that would result from an immediate parallel shift in the yield curve. A 150 basis point increase in interest rates would lead to a $4 million decrease in the market value of our short-term investments. Conversely, a 150 basis point decrease in interest rates would lead to a $4 million increase in the market value of our short-term investments.\n",
+ "response_text": "{\n  \"question\": \"For Adobe's fiscal year ended November 28, 2025, what would be the estimated decrease in the market value of its short-term investments if interest rates were to immediately rise by 150 basis points?\",\n  \"answer\": \"$4 million\",\n  \"quote\": \"A 150 basis point increase in interest rates would lead to a $4 million decrease in the market value of our short-term investments.\"\n}",
+ "usage": {
+  "tok_in": 600,
+  "tok_out": 103,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:17:55+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "57e135382f57bc2b67f76f5a28789bd4b0253f6408f5750638141da93c1c9907",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "75d806c0843360c70b6cc565224ca30107313f0ce6a4325f5f3f5872c23ba8c5",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: The Company's business and reputation are impacted by information technology system failures and network disruptions.):\nThe Company and its global supply chain are dependent on complex information technology systems and are exposed to information technology  system  failures  or  network  disruptions  caused  by  natural  disasters,  accidents,  power  disruptions,  telecommunications failures,  acts  of  terrorism  or  war,  computer  viruses,  physical  or  electronic  break-ins,  ransomware  or  other  cybersecurity  incidents,  or other events or disruptions. System upgrades, redundancy and other continuity measures may be ineffective or inadequate, and the Company's or its vendors' business continuity and disaster recovery planning may not be sufficient for all eventualities. Such failures or disruptions can adversely impact the Company's business by, among other things, preventing access to the Company's online services, interfering  with  customer  transactions  or  impeding  the  manufacturing  and  shipping  of  the  Company's  products.  These  events  could materially adversely affect the Company's business, reputation, results of operations, financial condition and stock price.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-09-27, what types of events could lead to information technology system failures or network disruptions for Apple Inc. and its global supply chain?\",\n  \"answer\": \"natural disasters, accidents, power disruptions, telecommunications failures, acts of terrorism or war, computer viruses, physical or electronic break-ins, ransomware or other cybersecurity incidents, or other events or disruptions\",\n  \"quote\": \"The Company and its global supply chain are dependent on complex information technology systems and are exposed to information technology  system  failures  or  network  disruptions  caused  by  natural  disasters,  accidents,  power  disruptions,  telecommunications failures,  acts  of  terrorism  or  war,  computer  viruses,  physical  or  electronic  break-ins,  ransomware  or  other  cybersecurity  incidents,  or other events or disruptions.\"\n}",
+ "usage": {
+  "tok_in": 660,
+  "tok_out": 208,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:17:26+00:00"
+}

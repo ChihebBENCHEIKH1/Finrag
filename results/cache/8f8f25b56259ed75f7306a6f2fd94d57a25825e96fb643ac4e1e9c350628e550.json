@@ -1,0 +1,21 @@
+{
+ "key": "8f8f25b56259ed75f7306a6f2fd94d57a25825e96fb643ac4e1e9c350628e550",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "6a78461583b52752646bbf9a3f15ab5bbfe8e79a40f8b90e37c212486c0ed286",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Competition):\nWindows  faces  competition  from  various  software  products  and  from  alternative  platforms  and  devices.  We  believe Windows  competes  effectively  by  giving  customers  choice,  value,  flexibility,  security,  an  easy-to-use  interface,  and compatibility with a broad range of hardware and software applications, including those that enable productivity. Devices face competition from various computer, tablet, and hardware manufacturers who offer a unique combination of high-quality industrial design and innovative technologies across various price points. Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs. XBOX  and  our  cloud  gaming  services  face  competition  from  various  online  gaming  ecosystems  and  game  streaming services.  Our  gaming  platform  competes  with  other  console  platforms.  We  believe  our  gaming  platform  is  effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings. Our Search advertising business competes with search engines, and a wide array of websites, social platforms, and portals\n\nthat provide content and online offerings to end users.\n",
+ "response_text": "{\n  \"question\": \"What factors contribute to Microsoft's belief that its Windows operating system competes effectively for the fiscal year ended 2026-06-30?\",\n  \"answer\": \"choice, value, flexibility, security, an easy-to-use interface, and compatibility with a broad range of hardware and software applications, including those that enable productivity\",\n  \"quote\": \"We believe Windows competes effectively by giving customers choice, value, flexibility, security, an easy-to-use interface, and compatibility with a broad range of hardware and software applications, including those that enable productivity.\"\n}",
+ "usage": {
+  "tok_in": 699,
+  "tok_out": 129,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:19:03+00:00"
+}

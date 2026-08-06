@@ -1,0 +1,21 @@
+{
+ "key": "b92453d555ea9bfbb69001ed83a1d05d3643e8ba0ad67b0ea2bc3ed4ea4925a0",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "e2feec973597ce975d3b409e2834af1214b0406523524a6bde6520aec3e28fcb",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Adobe Analytics and Adobe Customer Journey Analytics):\nAdobe  Analytics  helps  our  customers  create  a  holistic  view  of  their  business  by  turning  their  customer  interactions  into actionable insights. Driven by AI and machine learning, Adobe Analytics collects, organizes and structures vast streams of data from virtually any channel, including streaming web data, to deliver real-time insights that are easy for our customers to process, analyze and share to quickly identify problems and opportunities and to drive conversion and relevant customer experiences.\n\nAdobe Customer Journey Analytics brings a powerful set of analytics tools that allow our customers to interactively explore and visualize the end-to-end customer journey across multiple channels and utilize AI-powered insights, while making such analytics more accessible across their organization, to ensure that customer journeys flow seamlessly regardless of channel.\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-11-28, what technology is used by Adobe Analytics to process customer interaction data into actionable insights?\",\n  \"answer\": \"AI and machine learning\",\n  \"quote\": \"Driven by AI and machine learning, Adobe Analytics collects, organizes and structures vast streams of data from virtually any channel, including streaming web data, to deliver real-time insights that are easy for our customers to process, analyze and share to quickly identify problems and opportunities and to drive conversion and relevant customer experiences.\"\n}",
+ "usage": {
+  "tok_in": 581,
+  "tok_out": 120,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:01+00:00"
+}

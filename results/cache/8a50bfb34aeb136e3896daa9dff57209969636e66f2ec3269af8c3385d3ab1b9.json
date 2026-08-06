@@ -1,0 +1,21 @@
+{
+ "key": "8a50bfb34aeb136e3896daa9dff57209969636e66f2ec3269af8c3385d3ab1b9",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "4a0d54b4c18d563bf49c27085f535de933d1733f72954edfd0ffab53b356fa99",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from NVDA's Form 10-K for the fiscal year ended 2026-01-25.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Notes to the Consolidated Financial Statements (Continued)):\n(1) Other  segment  items  primarily  include  product  costs  and  inventory  provisions,  compensation  and  benefits  excluding  stock-based  compensation  expense,  computing infrastructure expenses, and engineering development costs.\n\nDepreciation and amortization expense attributable to our Compute &amp; Networking segment for fiscal years 2026, 2025, and 2024 was $1.6 billion, $732 million, and $457 million, respectively. Depreciation and amortization expense attributable to our Graphics segment for fiscal  years  2026,  2025,  and  2024  was  $590  million,  $372  million,  and  $307  million,  respectively.  Acquisition-related  intangible amortization  expense  is  not  allocated  to  either  Compute  &amp;  Networking  or  Graphics  for  purposes  of  making  operating  decisions  or assessing financial performance.\n",
+ "response_text": "{\n  \"question\": \"What was the depreciation and amortization expense for NVIDIA's Compute & Networking segment in the fiscal year 2025?\",\n  \"answer\": \"$732 million\",\n  \"quote\": \"Depreciation and amortization expense attributable to our Compute &amp; Networking segment for fiscal years 2026, 2025, and 2024 was $1.6 billion, $732 million, and $457 million, respectively.\"\n}",
+ "usage": {
+  "tok_in": 646,
+  "tok_out": 108,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:19:45+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "key": "74b20bf1e154f8a6032d5cf56f15d047f9cc3de5d65bc888277185cf0b62c8f5",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "bd1c975bcdec9b206dd87cce50d2e5b66fca266ddfb1150ce06d2a55fcc2e4e9",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from AAPL's Form 10-K for the fiscal year ended 2025-09-27.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Item 1C.    Cybersecurity):\nThe Audit Committee regularly reviews and discusses the Company's cybersecurity risks with management, including the Company's Head of Corporate Information Security, its  General  Counsel  and  the  Heads  of  Compliance  and  Business  Conduct,  Business  Assurance,  and  Internal  Audit,  and  receives updates, as necessary, regarding cybersecurity incidents. The Chair of the Audit Committee regularly reports the substance of such reviews  and  discussions  to  the  Board,  as  necessary,  and  recommends  to  the  Board  such  actions  as  the  Audit  Committee  deems appropriate.\n\nFor a discussion of the Company's cybersecurity-related risks, see Item 1A of this Form 10-K under the heading 'Risk Factors.'\n",
+ "response_text": "{\n  \"question\": \"For the fiscal year ended 2025-09-27, which Apple executive is responsible for corporate information security?\",\n  \"answer\": \"Head of Corporate Information Security\",\n  \"quote\": \"the Company's Head of Corporate Information Security\"\n}",
+ "usage": {
+  "tok_in": 598,
+  "tok_out": 64,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:17:16+00:00"
+}

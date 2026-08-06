@@ -122,4 +122,14 @@ system has to beat simultaneously.
 
 ## CHANGES
 
-- (none yet)
+- 2026-08-06 (M1, before any judged run): final eval-set counts deviate from
+  the §1 targets. Generation landed 119/118 valid items in two passes
+  (candidate-pool exhaustion on NVDA multi); audit #1 measured 13.3% defects
+  (> 10% gate) → the one pre-registered regeneration ran; audit #2 measured
+  16.7% → escalated to hand-curation per the R3 direction (corpus-wide rule
+  drops + arithmetic check of all 40 table golds, 4 wrong golds found);
+  audit #3 on the curated set measured 6.7% → gate passed. Frozen set:
+  **107 answerable (dev 40 / test 67) + 40 unanswerable (dev 15 / test 25)**
+  versus the planned 120/80+40. Test-side Wilson intervals widen by ~1 point
+  (n=67 vs 80). The full trail is in eval/audit.md; judged-test peek budget
+  and all other rules unchanged.

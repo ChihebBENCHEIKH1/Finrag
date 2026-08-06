@@ -1,0 +1,21 @@
+{
+ "key": "cc0ea3c7f5795c6c9ddca95af2a81ed2b8c6af5d0e701de399cc556bca5dc73b",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "d43bfbd5e42be72c4d4050d99ac01c7fd752d91a10829a199cfb29b568145201",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from MSFT's Form 10-K for the fiscal year ended 2026-06-30.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks about a fact, policy, risk, or event stated in the excerpt;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: PART I Item 1A):\nCommission  on  January  19,  2024  and  amended  on  March  8,  2024,  beginning  in  late  November  2023,  a  nation-state associated threat actor used a password spray attack to compromise a legacy test account and, in turn, gain access to Microsoft email accounts. The threat actor used information it obtained to gain unauthorized access to some of our source code repositories and internal systems, and the threat actor could continue to utilize this and other information to attempt to gain access to our systems or otherwise adversely affect our business and results of operations. This incident has and may continue  to  result  in  harm  to  our  reputation  and  customer  relationships.  Nation-state  and  state-sponsored  actors  can sustain malicious activities for extended periods and deploy significant resources to plan and carry out attacks. Nationstate attacks against us, our customers, suppliers, or partners have and may continue to intensify due to our transparency to  our  customers,  other  stakeholders,  and  the  public  about  cyberattacks,  and  during  elections  or  periods  of  intense diplomatic  or  armed  conflict.  Challenges  or  failures  to  update  or  apply  security  patches  to  all  hardware  and  devices connected  to  our  systems,  including  end-of-life  and  end-of-support  equipment,  have  and  may  continue  to  result  in unauthorized access to our systems and data in the future. Cyber incidents and attacks, individually or in the aggregate, could adversely affect our financial condition, results of operations, competitive position, and reputation, or expose us to legal or regulatory risk.\n",
+ "response_text": "{\n  \"question\": \"What type of attack did a nation-state associated threat actor use to compromise a legacy test account and gain access to Microsoft email accounts, beginning in late November 2023, according to Microsoft's 2026 fiscal year 10-K filing?\",\n  \"answer\": \"password spray attack\",\n  \"quote\": \"beginning in late November 2023, a nation-state associated threat actor used a password spray attack to compromise a legacy test account and, in turn, gain access to Microsoft email accounts.\"\n}",
+ "usage": {
+  "tok_in": 797,
+  "tok_out": 121,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:19:20+00:00"
+}

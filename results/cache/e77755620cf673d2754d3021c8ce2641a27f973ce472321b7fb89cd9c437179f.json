@@ -1,0 +1,21 @@
+{
+ "key": "e77755620cf673d2754d3021c8ce2641a27f973ce472321b7fb89cd9c437179f",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "model": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_json": true,
+  "thinking_budget": 0,
+  "purpose": "evalset"
+ },
+ "prompt_sha256": "9aaaf01b133f6a5033bee86504d14c4938775de5f21627b6bf71d1f6b633e1de",
+ "prompt": "You write evaluation questions for a question-answering system over SEC 10-K filings.\n\nBelow is an excerpt from ADBE's Form 10-K for the fiscal year ended 2025-11-28.\n\nWrite ONE question that:\n- is answerable SOLELY from the excerpt, with a single unambiguous answer;\n- has exactly ONE defensible answer in the excerpt: never ask for \"one factor\",\n  \"an example\", or anything drawn from a list of alternatives — if the excerpt\n  lists several factors, ask for the full list or for a uniquely identified item;\n- names the company and the fiscal year or period, so it stands entirely alone;\n- cannot be answered from general knowledge without this filing: no standard\n  accounting-policy boilerplate (e.g., how revenue is recognized, how rebates\n  are treated under GAAP), no brand trivia (e.g., who owns a trademark), no\n  facts a well-read investor already knows;\n- never asks what a report, section, or exhibit covers or contains\n  (no \"Form 10-K\", \"MD&A\", \"Item 8\" style questions);\n- asks for one specific figure from the table, naming the exact row line item AND the exact column (fiscal year or category) so that exactly one cell answers — double-check which column the fiscal year maps to;\n- paraphrases rather than copying the excerpt's distinctive phrasing, and never\n  refers to \"the excerpt\", \"the document\", \"the table\", or \"the filing text\".\n\nAlso produce:\n- \"answer\": the concise gold answer (short phrase; keep units and scale, e.g. \"$391,035 million\");\n- \"quote\": the minimal verbatim substring of the excerpt proving the answer — copy it\n  CHARACTER-FOR-CHARACTER, including \"$\", \"%\", commas, spacing.\n\nReturn JSON only: {\"question\": \"...\", \"answer\": \"...\", \"quote\": \"...\"}\n\nEXCERPT (section: Non-Designated Hedges):\n| (in millions)                                      | 2025                         | 2025                             | 2024                         | 2024                             |\n|----------------------------------------------------|------------------------------|----------------------------------|------------------------------|----------------------------------|\n|                                                    | Fair Value Asset Derivatives | Fair Value Liability Derivatives | Fair Value Asset Derivatives | Fair Value Liability Derivatives |\n| Derivatives designated as hedging instruments:     |                              |                                  |                              |                                  |\n| Foreign exchange contracts                         | $ 82                         | $ 99                             | $ 128                        | $ 10                             |\n| Interest rate swaps                                | 94                           | 8                                | -                            | -                                |\n| Derivatives not designated as hedging instruments: |                              |                                  |                              |                                  |\n| Foreign exchange contracts                         | 2                            | 1                                | 1                            | 1                                |\n| Total derivatives                                  | $ 178                        | $ 108                            | $ 129                        | $ 11                             |\n",
+ "response_text": "{\n  \"question\": \"What was the fair value of Adobe's foreign exchange contracts designated as hedging instruments that were classified as asset derivatives in 2025?\",\n  \"answer\": \"$ 82\",\n  \"quote\": \"$ 82\"\n}",
+ "usage": {
+  "tok_in": 679,
+  "tok_out": 58,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-06T22:18:08+00:00"
+}
