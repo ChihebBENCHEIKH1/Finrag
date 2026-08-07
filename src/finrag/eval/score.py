@@ -39,8 +39,12 @@ def load_jsonl(path: Path) -> list[dict]:
 
 
 def get_system(name: str, chunks: list[dict]):
-    from finrag import baselines  # lazy: baselines are committed after this harness
+    # Lazy: both modules are committed after this harness, and `retrieval`
+    # additionally pulls in torch, which the trivial baselines must not need.
+    from finrag import baselines, retrieval
 
+    if name in retrieval.known():
+        return retrieval.get(name, chunks)
     return baselines.get(name, chunks)
 
 

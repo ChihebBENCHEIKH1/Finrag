@@ -1,0 +1,12 @@
+{
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "pooling": "cls",
+  "max_tokens": 512,
+  "is_query": false,
+  "query_prefix": null,
+  "n": 1679,
+  "dim": 384,
+  "device": "cpu",
+  "dtype": "float32"
+}
