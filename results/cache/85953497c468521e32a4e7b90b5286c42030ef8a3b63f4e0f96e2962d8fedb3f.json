@@ -1,0 +1,21 @@
+{
+ "key": "85953497c468521e32a4e7b90b5286c42030ef8a3b63f4e0f96e2962d8fedb3f",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "f9ee29565ed9589e56560c0a9b4092d3f4a5094fb6f84b2dc0d1b7db5675b917",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor Microsoft's fiscal year ended 2026-06-30, where are gains and losses from changes in fair values primarily recognized for derivative instruments not designated as hedges?\n\nGOLD_ANSWER:\nother income (expense), net\n\nGOLD_EVIDENCE:\nFor derivative instruments that are not designated as hedges, gains and losses from changes in fair values are primarily recognized in other income (expense), net.\n\nCANDIDATE_ANSWER:\nFor derivative instruments that are not designated as hedges, gains and losses from changes in fair values are primarily recognized in other income (expense), net. [MSFT-0216]\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"For derivative instruments that are not designated as hedges, gains and losses from changes in fair values are primarily recognized in other income (expense), net.\",\n  \"reason\": \"The candidate answer directly states the information provided in the gold answer and gold evidence.\"\n}",
+ "usage": {
+  "tok_in": 416,
+  "tok_out": 67,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:57:39+00:00"
+}

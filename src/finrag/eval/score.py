@@ -29,6 +29,9 @@ from finrag.vertex import cost_usd, total_spend
 
 ROOT = Path(__file__).resolve().parents[2].parent
 EVALSET_PATH = ROOT / "eval" / "evalset.jsonl"
+# eval/unanswerable.jsonl is the hand-written SOURCE for the unanswerable
+# items; all 40 are already merged into evalset.jsonl with splits assigned
+# (15 dev / 25 test). Loading both double-counts that slice.
 CHUNKS_PATH = ROOT / "data" / "chunks.jsonl"
 
 SPEND_CEILING_USD = 5.00
@@ -39,10 +42,12 @@ def load_jsonl(path: Path) -> list[dict]:
 
 
 def get_system(name: str, chunks: list[dict]):
-    # Lazy: both modules are committed after this harness, and `retrieval`
+    # Lazy: these modules are committed after this harness, and `retrieval`
     # additionally pulls in torch, which the trivial baselines must not need.
-    from finrag import baselines, retrieval
+    from finrag import baselines, generate, retrieval
 
+    if name in generate.known():
+        return generate.get(name, chunks)
     if name in retrieval.known():
         return retrieval.get(name, chunks)
     return baselines.get(name, chunks)
@@ -79,6 +84,15 @@ def eval_judged(items: list[dict], chunks: list[dict], system, k: int, purpose: 
 
     answerable = [i for i in items if i["kind"] == "answerable"]
     unanswerable = [i for i in items if i["kind"] == "unanswerable"]
+
+    # The abstention slice is the headline guardrail metric, so an empty one is
+    # a broken run, not a zero. The two kinds live in separate files and were
+    # briefly joinable only by accident; assert rather than report 0/0.
+    if not answerable or not unanswerable:
+        raise SystemExit(
+            f"REFUSED: judged run needs both slices, got {len(answerable)} answerable "
+            f"and {len(unanswerable)} unanswerable — check the split assignment"
+        )
 
     correct = 0
     false_abstain = 0

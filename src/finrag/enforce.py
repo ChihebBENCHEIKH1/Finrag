@@ -37,7 +37,26 @@ CANONICAL_ABSTAIN = "I cannot answer this from the filings in this corpus."
 
 # Frozen before the test peeks. Tuned on dev only; see eval/protocol.md.
 SIGFIGS = 3
-SIM_FLOOR = 0.30
+
+# G4's similarity floor, tuned on dev only (40 answerable vs 15 unanswerable).
+# Measured top-hit cosine:
+#   answerable   min 0.551, p5 0.649, median 0.724
+#   unanswerable min 0.542, median 0.633, max 0.776
+#
+#   floor   catches unanswerable   false-abstains answerable
+#   0.55          6.7%                    0.0%
+#   0.65         60.0%                    5.0%
+#
+# 0.55 is chosen over the stronger 0.65 deliberately. The model's own
+# abstention decision already yields abstention recall 1.00 (15/15) on dev, so
+# a stronger floor buys nothing on the metric it targets while spending the
+# entire 5% false-abstain budget — and false abstention is this system's
+# binding constraint, not its abstention rate. 0.55 costs 0% and keeps a
+# little redundancy in case the model's own judgement degrades.
+#
+# The gate is therefore NOT what produces the abstention numbers. Saying
+# otherwise would be the exact overstatement this repo exists to avoid.
+SIM_FLOOR = 0.55
 OVERLAP_MIN = 0.20
 
 PASS, REPAIRED, BLOCKED = "pass", "repaired", "blocked"
@@ -53,6 +72,28 @@ _SCALE = {
 _NUM_RE = re.compile(
     r"\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
     r"\s*(%|percent|trillions?|billions?|millions?|thousands?)?",
+    re.IGNORECASE,
+)
+
+# Inline citation markers. The digits in a chunk id are not a financial figure,
+# and reading them as one blocked correct answers. The model emits these in
+# several shapes — [ADBE-0208], (ADBE-0208), "chunk_id: ADBE-0045", or bare —
+# so the id pattern is matched with optional brackets and an optional label
+# rather than in one blessed format. Anchored on the TICKER-DIGITS shape, which
+# no financial quantity in these filings takes.
+_CITE_MARKER_RE = re.compile(
+    r"(?:chunk_?id\s*[:=]\s*)?[\[\(]?\b[A-Z]{2,6}[-_]\d{2,6}\b[\]\)]?",
+    re.IGNORECASE,
+)
+
+# Dates. "September 27, 2025" contributed a day-of-month 27 that no filing
+# states as a standalone figure, so date-bearing answers blocked on sight.
+_MONTHS = (r"january|february|march|april|may|june|july|august|september|"
+           r"october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec")
+_DATE_RE = re.compile(
+    rf"(?:{_MONTHS})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?\s*,?\s*\d{{4}}"
+    rf"|\d{{1,2}}\s+(?:{_MONTHS})\.?\s*,?\s*\d{{4}}"
+    rf"|\d{{4}}-\d{{2}}-\d{{2}}",
     re.IGNORECASE,
 )
 
@@ -76,28 +117,47 @@ def _sigfig(value: float, digits: int = SIGFIGS) -> float:
     return round(value, -int(floor(log10(abs(value)))) + (digits - 1))
 
 
-def extract_numbers(text: str) -> list[float]:
-    """Every numeric quantity in `text`, normalised to a plain magnitude.
+def strip_non_figures(text: str) -> str:
+    """Remove spans whose digits are not financial quantities: inline citation
+    markers and calendar dates. Both were blocking correct answers."""
+    return _DATE_RE.sub(" ", _CITE_MARKER_RE.sub(" ", text or ""))
 
-    '$1,234.5 million' -> 1.2345e9; '16.2%' -> 16.2. Percentages keep their
-    face value rather than becoming 0.162: the filings write them as percents
-    and matching is against filing text.
+
+def extract_numbers(text: str) -> list[tuple[float, float]]:
+    """Every numeric quantity in `text`, as (scaled_value, bare_value) pairs.
+
+    '$1,234.5 million' -> (1.2345e9, 1234.5); '16.2%' -> (16.2, 16.2).
+
+    Both forms are kept because 10-K tables declare their units in a column
+    header — the cell reads "11,205" while the correct answer reads "$11,205
+    million". Matching only the scaled value rejected exactly those answers,
+    and matching only the bare value would let a genuine scale error through.
+    A figure counts as grounded if EITHER form appears in the cited text.
     """
-    out: list[float] = []
-    for m in _NUM_RE.finditer(text):
+    out: list[tuple[float, float]] = []
+    for m in _NUM_RE.finditer(strip_non_figures(text)):
         raw, suffix = m.group(1), (m.group(2) or "").lower()
         try:
-            val = float(raw.replace(",", ""))
+            bare = float(raw.replace(",", ""))
         except ValueError:
             continue
-        if suffix in _SCALE:
-            val *= _SCALE[suffix]
-        out.append(val)
+        scaled = bare * _SCALE[suffix] if suffix in _SCALE else bare
+        out.append((scaled, bare))
     return out
 
 
-def _grounded(value: float, corpus_values: set[float]) -> bool:
-    return _sigfig(value) in corpus_values
+def magnitudes(text: str) -> set[float]:
+    """Every value a figure in `text` could legitimately denote, at 3 s.f."""
+    vals: set[float] = set()
+    for scaled, bare in extract_numbers(text):
+        vals.add(_sigfig(scaled))
+        vals.add(_sigfig(bare))
+    return vals
+
+
+def _grounded(scaled: float, bare: float, corpus_values: set[float]) -> bool:
+    """Grounded if either reading of the figure appears in the cited text."""
+    return _sigfig(scaled) in corpus_values or _sigfig(bare) in corpus_values
 
 
 def content_words(text: str) -> set[str]:
@@ -186,8 +246,9 @@ def enforce(
     cited_text = " ".join(chunk_text.get(c, "") for c in cites)
 
     # -- G3: numeric grounding ---------------------------------------------
-    corpus_values = {_sigfig(v) for v in extract_numbers(cited_text)}
-    ungrounded = [v for v in extract_numbers(answer) if not _grounded(v, corpus_values)]
+    corpus_values = magnitudes(cited_text)
+    ungrounded = [s for s, b in extract_numbers(answer)
+                  if not _grounded(s, b, corpus_values)]
     if ungrounded:
         shown = ", ".join(f"{v:g}" for v in ungrounded[:3])
         return Verdict(BLOCKED, [f"G3:ungrounded_numbers:{shown}"], answer, cites, False)
@@ -203,7 +264,8 @@ def enforce(
 
 
 __all__ = [
-    "enforce", "Verdict", "extract_numbers", "content_words",
+    "enforce", "Verdict", "extract_numbers", "magnitudes",
+    "strip_non_figures", "content_words",
     "CANONICAL_ABSTAIN", "PASS", "REPAIRED", "BLOCKED",
     "SIGFIGS", "SIM_FLOOR", "OVERLAP_MIN",
 ]

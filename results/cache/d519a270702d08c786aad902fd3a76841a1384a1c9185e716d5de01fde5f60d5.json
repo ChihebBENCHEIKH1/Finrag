@@ -1,0 +1,21 @@
+{
+ "key": "d519a270702d08c786aad902fd3a76841a1384a1c9185e716d5de01fde5f60d5",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "d5218497a2b8adeca5af2909ffc6fcb7e2851c048e06785fd12fa4cfae048bab",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total value of Apple's common stock repurchased under the May 2025 program as of September 27, 2025?\n\nGOLD_ANSWER:\n$221 million\n\nGOLD_EVIDENCE:\n$221 million of the May 2025 program had been utilized.\n\nCANDIDATE_ANSWER:\nAs of September 27, 2025, $221 million of the May 2025 program had been utilized. The Company repurchased $89.3 billion of its common stock during 2025.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"$221 million of the May 2025 program had been utilized.\",\n  \"reason\": \"The candidate answer explicitly states the exact value of $221 million for the May 2025 program, matching the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 416,
+  "tok_out": 70,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:50:33+00:00"
+}

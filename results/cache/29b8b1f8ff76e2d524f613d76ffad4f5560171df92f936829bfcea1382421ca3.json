@@ -1,0 +1,21 @@
+{
+ "key": "29b8b1f8ff76e2d524f613d76ffad4f5560171df92f936829bfcea1382421ca3",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "7ee5dcded1f533466e535281afa121e89dff989453889f25b3b31a8f2de83f39",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-11-28, what types of revenue does Adobe derive from its operations?\n\nGOLD_ANSWER:\nCloud-enabled software subscriptions, cloud-hosted offerings, term-based, royalty, and perpetual software licenses, associated software maintenance and support plans, consulting services, training and technical support.\n\nGOLD_EVIDENCE:\nOur revenue is derived from the sale of cloud-enabled software subscriptions, cloud-hosted offerings, term-based, royalty, and perpetual  software  licenses,  associated  software  maintenance  and  support  plans,  consulting  services,  training  and  technical  support.\n\nCANDIDATE_ANSWER:\nAdobe's Digital Media ARR was approximately $19.20 billion as of November 28, 2025, and its Digital Experience revenue was $5.86 billion during fiscal 2025. The company also reported total Adobe ARR of approximately $25.20 billion as of November 28, 2025. Digital Media revenue increased by 11% to $17.65 billion in fiscal 2025, while Digital Experience revenue increased by 9% to $5.86 billion in fiscal 2025.\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer provides financial figures (ARR and revenue) for different segments, but it does not list the types of revenue Adobe derives from its operations as requested by the question and provided in the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 555,
+  "tok_out": 63,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:50:54+00:00"
+}

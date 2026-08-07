@@ -165,11 +165,47 @@ def test_g3_sigfig_rounding_is_symmetric():
     assert E._sigfig(0) == 0.0
 
 
-def test_extract_numbers_normalises_scale_and_currency():
-    assert E.extract_numbers("$1,234.5 million") == [1.2345e9]
-    assert E.extract_numbers("17.6 billion") == [1.76e10]
-    assert E.extract_numbers("16.2%") == [16.2]
+def test_extract_numbers_returns_scaled_and_bare_readings():
+    assert E.extract_numbers("$1,234.5 million") == [(1.2345e9, 1234.5)]
+    assert E.extract_numbers("17.6 billion") == [(1.76e10, 17.6)]
+    assert E.extract_numbers("16.2%") == [(16.2, 16.2)]
     assert E.extract_numbers("no figures here") == []
+
+
+# -------- regressions from the dev run: G3 blocked 13/40 correct answers -----
+
+def test_g3_ignores_inline_citation_markers():
+    """'[ADBE-0208]' is a chunk id, not a $208 figure."""
+    assert E.extract_numbers("Revenue rose. [ADBE-0208]") == []
+    assert ok("Net sales were $391,035 million. [AAPL-0038]", ["c1"]).ok
+
+
+def test_g3_ignores_dates():
+    """'September 27, 2025' must not contribute a figure of 27."""
+    assert E.extract_numbers("as of September 27, 2025") == []
+    assert E.extract_numbers("on 2025-09-27") == []
+    assert ok("As of September 27, 2025 the tax rate was 16.2%.", ["c2"]).ok
+
+
+def test_g3_accepts_a_scaled_figure_against_a_table_cell_in_millions():
+    """10-K tables declare units in the header: the cell says '11,205' while
+    the correct answer says '$11,205 million'. Both must count as grounded."""
+    chunks = {"t1": "(in millions) Operating lease right-of-use assets 11,205"}
+    v = enforce({"answer": "Operating lease right-of-use assets were $11,205 million.",
+                 "citations": ["t1"], "abstain": False}, ["t1"], chunks)
+    assert v.ok, v.reasons
+
+
+def test_g3_still_blocks_a_genuinely_absent_figure_despite_the_two_readings():
+    chunks = {"t1": "(in millions) Operating lease right-of-use assets 11,205"}
+    v = enforce({"answer": "Operating lease assets were $99,999 million.",
+                 "citations": ["t1"], "abstain": False}, ["t1"], chunks)
+    assert v.verdict == BLOCKED
+
+
+def test_strip_non_figures_leaves_real_figures_alone():
+    out = E.strip_non_figures("On May 5, 2025 sales were $391,035 million [AAPL-0001]")
+    assert "391,035" in out and "2025" not in out and "AAPL" not in out
 
 
 # ------------------------------------------------------------ G4 abstention --
@@ -245,3 +281,17 @@ def test_gate_order_abstention_before_numeric_grounding():
 def test_verdict_serialises_for_the_report():
     d = ok("Total net sales were $391,035 million.", ["c1"]).as_dict()
     assert set(d) == {"verdict", "reasons", "answer", "citations", "abstain"}
+
+
+@pytest.mark.parametrize("marker", [
+    "[ADBE-0208]", "(ADBE-0208)", "chunk_id: ADBE-0045", "ADBE-0045",
+])
+def test_g3_ignores_every_citation_marker_shape(marker):
+    """The model emits chunk ids in several shapes; none is a financial figure."""
+    assert E.extract_numbers(f"Revenue rose. {marker}") == []
+
+
+def test_citation_stripping_does_not_eat_a_real_figure_next_to_a_marker():
+    assert E.extract_numbers("Revenue was $391,035 million [AAPL-0038]") == [
+        (391035000000.0, 391035.0)
+    ]

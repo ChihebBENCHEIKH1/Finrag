@@ -1,0 +1,21 @@
+{
+ "key": "fbea54deeb987d83518acd357c796851526734c7e8844e4e8239c67866db17a7",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "8dae38c1db864e56950e906c3933b0bec2a59c0e91946ffb7cbba8c8f07fe0c4",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat is the end date of the five-year period used for comparing the cumulative total shareholder return of Costco common stock, the S&P 500 Index, and the S&P Retail Select Index?\n\nGOLD_ANSWER:\nAugust 31, 2025\n\nGOLD_EVIDENCE:\nAugust 31, 2025\n\nCANDIDATE_ANSWER:\nThe five-year period for comparing the cumulative total shareholder return of Costco common stock, the S&P 500 Index, and the S&P Retail Select Index ends on August 31, 2025. This comparison assumes an investment of $100 in each.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"August 31, 2025\",\n  \"reason\": \"The candidate answer directly states the end date of the five-year period, which matches the gold answer exactly.\"\n}",
+ "usage": {
+  "tok_in": 429,
+  "tok_out": 55,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:51:10+00:00"
+}

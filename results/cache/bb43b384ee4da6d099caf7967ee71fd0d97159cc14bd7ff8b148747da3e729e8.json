@@ -1,0 +1,21 @@
+{
+ "key": "bb43b384ee4da6d099caf7967ee71fd0d97159cc14bd7ff8b148747da3e729e8",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "09df44f91ee98354b418755e43193105e02ae34ae265fee0ae0d77f172e708cf",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the percentage of new hires at NVIDIA in fiscal year 2026 that resulted from employee referrals?\n\nGOLD_ANSWER:\nover 40 percent\n\nGOLD_EVIDENCE:\nover 40 percent of our new hires in fiscal year 2026 coming from employee referrals\n\nCANDIDATE_ANSWER:\nIn fiscal year 2026, over 40 percent of NVIDIA's new hires came from employee referrals. This is part of the company's focus on recruiting, developing, and retaining top global talent.\n",
+ "response_text": "{\n \"correct\": true,\n \"quote\": \"over 40 percent of NVIDIA's new hires came from employee referrals\",\n \"reason\": \"The candidate answer directly states the information provided in the gold answer and gold evidence, including the specific percentage and fiscal year.\"\n}",
+ "usage": {
+  "tok_in": 398,
+  "tok_out": 59,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:51:38+00:00"
+}

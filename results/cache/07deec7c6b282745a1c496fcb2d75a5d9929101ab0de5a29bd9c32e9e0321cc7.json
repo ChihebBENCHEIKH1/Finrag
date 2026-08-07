@@ -1,0 +1,21 @@
+{
+ "key": "07deec7c6b282745a1c496fcb2d75a5d9929101ab0de5a29bd9c32e9e0321cc7",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "eae51158d25e1b8b1fb6d843ee432e848e3850b4b20bb8126c5121d05c623faf",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-09-27, what is the primary performance obligation identified by Apple Inc. in arrangements involving the sale of its iPhone, Mac, and iPad products?\n\nGOLD_ANSWER:\nthe hardware and bundled software delivered at the time of sale\n\nGOLD_EVIDENCE:\nThe first  material  performance  obligation,  which  represents  the  substantial  portion  of  the  allocated  sales  price,  is  the  hardware  and bundled software delivered at the time of sale.\n---\nThe Company has identified the performance obligations regularly included in arrangements involving the sale of iPhone, Mac and iPad.\n\nCANDIDATE_ANSWER:\nThe primary performance obligation identified by Apple Inc. in arrangements involving the sale of iPhone, Mac, and iPad products is the hardware and bundled software delivered at the time of sale. This represents the substantial portion of the allocated sales price. chunk_id: [AAPL-0162]\n",
+ "response_text": "{\n \"correct\": true,\n \"quote\": \"The primary performance obligation identified by Apple Inc. in arrangements involving the sale of iPhone, Mac, and iPad products is the hardware and bundled software delivered at the time of sale.\",\n \"reason\": \"The candidate answer directly states the gold answer regarding the primary performance obligation for iPhone, Mac, and iPad products.\"\n}",
+ "usage": {
+  "tok_in": 487,
+  "tok_out": 76,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:57:31+00:00"
+}

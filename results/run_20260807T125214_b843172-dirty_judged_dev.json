@@ -1,0 +1,480 @@
+{
+ "tier": "judged",
+ "split": "dev",
+ "system": "rag",
+ "k": 5,
+ "metrics": {
+  "rag": {
+   "canaries": [
+    {
+     "id": "canary-1",
+     "verdict": false
+    },
+    {
+     "id": "canary-2",
+     "verdict": false
+    }
+   ],
+   "judge_model": "gemini-2.5-flash",
+   "judge_prompt_sha": "541eb558058efd5e",
+   "answerable": {
+    "n": 40,
+    "accuracy": 0.5,
+    "accuracy_wilson95": [
+     0.352,
+     0.648
+    ],
+    "false_abstain_rate": 0.475,
+    "citation_precision_mean": 0.7857
+   },
+   "unanswerable": {
+    "n": 30,
+    "abstention_recall": 1.0,
+    "abstention_recall_wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "retrieval": {
+    "n": 40,
+    "recall@5": 0.875,
+    "recall@5_wilson95": [
+     0.7389,
+     0.9454
+    ],
+    "recall@1": 0.675,
+    "precision@5": 0.195,
+    "mrr@10": 0.7515,
+    "recall_by_qtype": {
+     "factual": 0.85,
+     "multi": 1.0,
+     "table": 0.8571
+    }
+   },
+   "judge_calls": 23,
+   "judge_cache_hits": 2,
+   "cost_usd_fresh": 0.0071
+  }
+ },
+ "details": {
+  "rag": [
+   {
+    "qid": "a-0003",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the 'global semiconductor industry' as the answer to the question, matching the gold answer and providing the context from the gold evidence."
+   },
+   {
+    "qid": "a-0004",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0006",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer explicitly states the exact value of $221 million for the May 2025 program, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0008",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0013",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the reason for Apple's susceptibility to malicious attacks, which matches the gold answer and is supported by the gold evidence."
+   },
+   {
+    "qid": "a-0015",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly and accurately states the primary performance obligation as 'the hardware and bundled software delivered at the time of sale', which matches the GOLD_ANSWER and is suppor"
+   },
+   {
+    "qid": "a-0016",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer directly states the correct value of $129 for the fiscal year 2025, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0019",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0021",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0025",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0031",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the correct decrease in market value ($4 million) for the specified interest rate increase (150 basis points) and fiscal year (November 28, 2025), matching the gol"
+   },
+   {
+    "qid": "a-0032",
+    "correct": false,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer provides financial figures (ARR and revenue) for different segments, but it does not list the types of revenue Adobe derives from its operations as requested by the question and p"
+   },
+   {
+    "qid": "a-0034",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the action taken by ADBE on October 7, 2024, which is 'filed a motion to dismiss the DOJ's civil complaint', matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0035",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states both the market value ($144.94 billion) and the number of shares (410.5 million) as of the specified dates, matching the gold answer and evidence precisely."
+   },
+   {
+    "qid": "a-0038",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0040",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0042",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0046",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0047",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the worldwide member renewal rate for 2025 as 89.8%, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0050",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the end date of the five-year period, which matches the gold answer exactly."
+   },
+   {
+    "qid": "a-0051",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that a higher penetration of gasoline sales will generally lower the gross margin percentage, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0058",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that a higher penetration of gasoline sales will generally lower the gross margin percentage, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0065",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the correct amount of $102 for the specified fiscal year and lease type, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0066",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0067",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0069",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0072",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0076",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer directly states the information provided in the gold answer and gold evidence regarding where gains and losses from changes in fair values are primarily recognized for derivative "
+   },
+   {
+    "qid": "a-0077",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the gold answer of '$5.4 billion' for the specified fiscal year and purpose."
+   },
+   {
+    "qid": "a-0082",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that the changes in foreign exchange rates did not have a material impact on reported expenses from international operations in fiscal year 2026, which matches the"
+   },
+   {
+    "qid": "a-0085",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer correctly states the foreign income before income taxes for the specified fiscal year as $54,415 million, which matches the gold answer."
+   },
+   {
+    "qid": "a-0087",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0089",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0090",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the information provided in the gold answer and gold evidence, including the specific percentage and fiscal year."
+   },
+   {
+    "qid": "a-0093",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer directly states the type of agreement, matching the gold answer exactly."
+   },
+   {
+    "qid": "a-0095",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer explicitly states 'a securities class action lawsuit' which directly matches the gold answer."
+   },
+   {
+    "qid": "a-0097",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0101",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0103",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0107",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "u-0002",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0003",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0009",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0011",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0013",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0016",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0018",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0023",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0024",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0026",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0030",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0034",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0036",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0038",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0039",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-000",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-002",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-003",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-005",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-009",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-014",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-015",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-022",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-024",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-025",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-027",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-028",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-030",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-034",
+    "correct_abstain": true
+   },
+   {
+    "qid": "UNA-035",
+    "correct_abstain": true
+   }
+  ]
+ },
+ "cost_usd_fresh": 0.0071,
+ "ts": "2026-08-07T12:52:14+00:00",
+ "git_sha": "b843172-dirty",
+ "config_hash": "e8ed81af2a90d9bc",
+ "peeks": {
+  "count": 1,
+  "budget": 3,
+  "entries": [
+   {
+    "n": 1,
+    "ts": "2026-08-06T22:28:57+00:00",
+    "git_sha": "b4c9409-dirty",
+    "split": "test",
+    "purpose": "M1 trivial-baseline scoring (peek 1 of 3)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "key": "2a986926dc780fa3c4762981e9e1638164a2486ad679dd43ebe01f0f5e2b3819",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "056e81eaed16cd3ff52b62f5a0fb1ac6b18081e5fd2316e809d34797d9afa85a",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor Adobe's fiscal year ended November 28, 2025, what would be the estimated decrease in the market value of its short-term investments if interest rates were to immediately rise by 150 basis points?\n\nGOLD_ANSWER:\n$4 million\n\nGOLD_EVIDENCE:\nA 150 basis point increase in interest rates would lead to a $4 million decrease in the market value of our short-term investments.\n\nCANDIDATE_ANSWER:\nA 150 basis point increase in interest rates would lead to a $4 million decrease in the market value of Adobe's short-term investments as of November 28, 2025. This analysis is based on an estimate of hypothetical changes in the market value of the portfolio resulting from an immediate parallel shift in the yield curve. [ADBE-0208]\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"A 150 basis point increase in interest rates would lead to a $4 million decrease in the market value of Adobe's short-term investments as of November 28, 2025.\",\n  \"reason\": \"The candidate answer directly states the correct value of $4 million decrease in market value for a 150 basis point increase in interest rates, matching the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 467,
+  "tok_out": 102,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:57:34+00:00"
+}

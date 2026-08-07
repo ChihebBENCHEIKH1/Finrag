@@ -1,0 +1,21 @@
+{
+ "key": "a7c24a3db1a7644472e09be96d523f0990767ff73a1738032e3883826a36946c",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "7e8b259542e044fb3f1ceb8f804fcc32190d9a5d1f7d682678af6cd2cefe669c",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor Adobe Inc. (ADBE) in the fiscal year ended 2025-11-28, what was the total number of shares repurchased between September 27 and October 24?\n\nGOLD_ANSWER:\n2.3 million\n\nGOLD_EVIDENCE:\n2.3\n\nCANDIDATE_ANSWER:\nBetween September 27 and October 24, 2025, Adobe Inc. repurchased 2.3 million shares.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"Between September 27 and October 24, 2025, Adobe Inc. repurchased 2.3 million shares.\",\n  \"reason\": \"The candidate answer directly states the correct number of shares repurchased within the specified date range, matching the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 387,
+  "tok_out": 78,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:57:35+00:00"
+}

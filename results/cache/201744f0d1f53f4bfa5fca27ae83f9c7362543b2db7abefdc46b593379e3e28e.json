@@ -1,0 +1,21 @@
+{
+ "key": "201744f0d1f53f4bfa5fca27ae83f9c7362543b2db7abefdc46b593379e3e28e",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "71da43ed801d8b1951cc68f8bf52a0e4108ea34610b243925fde4c8fac12dba9",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-08-31, what is the impact on COST's gross margin percentage when there is a higher proportion of gasoline sales?\n\nGOLD_ANSWER:\nlower our gross margin percentage\n\nGOLD_EVIDENCE:\nA higher penetration of gasoline sales will generally lower our gross margin percentage.\n---\nA higher penetration of gasoline sales will generally lower our gross margin percentage.\n\nCANDIDATE_ANSWER:\nA higher penetration of gasoline sales will generally lower our gross margin percentage. Generally, rising gasoline prices benefit net sales growth which, given the higher sales base, negatively impacts our gross margin percentage but decreases our SG&A expenses as a percentage of net sales.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"A higher penetration of gasoline sales will generally lower our gross margin percentage.\",\n  \"reason\": \"The candidate answer directly states that a higher penetration of gasoline sales will generally lower the gross margin percentage, which matches the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 429,
+  "tok_out": 64,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T12:51:15+00:00"
+}
