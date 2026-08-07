@@ -1,0 +1,21 @@
+{
+ "key": "e4c96081574542e84378049f2c98297d25c55adc2d397df6ecbbae5dd31ad317",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "8e166b29983f201671194f0421b59f1fe01352e5b4d462b1c5cab7ae91427a04",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-09-27, what percentage of Apple's total net sales were generated through its indirect distribution channels?\n\nGOLD_ANSWER:\n60%\n\nGOLD_EVIDENCE:\n60%\n\nCANDIDATE_ANSWER:\nDuring 2025, 60% of the Company's total net sales were generated through its indirect distribution channels. The Company's customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"60% of the Company's total net sales were generated through its indirect distribution channels.\",\n  \"reason\": \"The candidate answer directly states that 60% of total net sales were generated through indirect distribution channels, matching the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 396,
+  "tok_out": 69,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:01:42+00:00"
+}

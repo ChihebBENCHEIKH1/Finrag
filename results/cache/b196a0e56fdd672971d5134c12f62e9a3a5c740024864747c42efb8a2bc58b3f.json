@@ -1,0 +1,21 @@
+{
+ "key": "b196a0e56fdd672971d5134c12f62e9a3a5c740024864747c42efb8a2bc58b3f",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "a4e749ccba90fe061893a57682816067929d5811314a41c2f3d6d5d3493c6226",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total value of Apple's long-lived assets in 2024?\n\nGOLD_ANSWER:\n$ 45,680\n\nGOLD_EVIDENCE:\n$ 45,680\n\nCANDIDATE_ANSWER:\nApple's total long-lived assets in 2024 were $ 45,680 million. This includes $ 35,664 million in the U.S., $ 4,797 million in China, and $ 5,219 million in other countries.\n",
+ "response_text": "{\n \"correct\": true,\n \"quote\": \"Apple's total long-lived assets in 2024 were $ 45,680 million.\",\n \"reason\": \"The candidate answer correctly states the total value of Apple's long-lived assets in 2024 as $45,680 million, which matches the GOLD_ANSWER. The additional information about the breakdown by country does not contradict the GOLD_ANSWER and is considered extra correct-but-irrelevant material.\"\n}",
+ "usage": {
+  "tok_in": 406,
+  "tok_out": 110,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:04+00:00"
+}

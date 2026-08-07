@@ -1,0 +1,20 @@
+{
+ "key": "7295e8691906cfc2a5dc17a4a5cfa70411bc5f331d8c42247113bfa938030aa4",
+ "model": "gemini-2.5-flash-lite",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "seed": 17
+ },
+ "prompt_sha256": "e0ba097cbbcd28cdeb500101fd682fd1945fb1981fe5cb94fc37e761182b2efd",
+ "prompt": "You answer questions about SEC 10-K filings using ONLY the excerpts provided.\n\nRules:\n1. Use only the excerpts below. If they do not contain the answer, abstain.\n2. Quote every figure EXACTLY as it appears in an excerpt. Never compute,\n   derive, convert or round a figure — no year-over-year deltas, no ratios,\n   no per-share arithmetic. If a question asks for a derived number and the\n   excerpts do not state it directly, abstain.\n3. Cite the chunk_id of every excerpt you used.\n4. Answer in at most two sentences.\n\nReturn ONLY a JSON object with exactly these keys:\n  \"answer\":     string — your answer, or the exact abstention string below\n  \"citations\":  array of chunk_id strings you used (empty if abstaining)\n  \"abstain\":    boolean\n  \"confidence\": number between 0 and 1\n\nThe exact abstention string is:\nI cannot answer this from the filings in this corpus.\n\nExcerpts:\n[AAPL-0232]\n|                         | 2025     | 2024     |\n|-------------------------|----------|----------|\n| Long-lived assets:      |          |          |\n| U.S.                    | $ 40,274 | $ 35,664 |\n| China (1)               | 3,617    | 4,797    |\n| Other countries         | 5,943    | 5,219    |\n| Total long-lived assets | $ 49,834 | $ 45,680 |\n\n[NVDA-0341]\n|                         | Jan 25, 2026   | Jan 26, 2025   |\n|-------------------------|----------------|----------------|\n| Long-lived assets:      | (In            | millions)      |\n| United States           | $ 5,125        | $ 3,626        |\n| Taiwan                  | 3,219          | 1,481          |\n| Israel                  | 1,471          | 840            |\n| Other                   | 568            | 336            |\n| Total long-lived assets | $ 10,383       | $ 6,283        |\n\n[COST-0178]\nAssets and liabilities recognized and disclosed at fair value on a nonrecurring basis include items such as financial assets measured at amortized cost and long-lived nonfinancial assets. These assets are measured at fair value if determined to be impaired. There were no material fair value adjustments to these items during 2025 and 2024. Please see Note 1 for additional information.\n\n[NVDA-0340]\nThe  following  table  presents  summarized  information  for  long-lived  assets  by  country.  Long-lived  assets  consist  of  property  and equipment and exclude other assets, operating lease assets, goodwill, and intangible assets.\n\n[AAPL-0230]\nThe following tables show net sales for 2025, 2024 and 2023 and long-lived assets as of September 27, 2025 and September 28, 2024 for  countries  that  individually  accounted  for  10%  or  more  of  the  respective  totals,  as  well  as  aggregate  amounts  for  the  remaining countries (in millions):\n\nQuestion: What was the total value of Apple's long-lived assets in 2024?\n",
+ "response_text": "{\n  \"answer\": \"Apple's total long-lived assets in 2024 were $ 45,680 million. This includes $ 35,664 million in the U.S., $ 4,797 million in China, and $ 5,219 million in other countries.\",\n  \"citations\": [\n    \"AAPL-0232\"\n  ],\n  \"abstain\": false,\n  \"confidence\": 1.0\n}",
+ "usage": {
+  "tok_in": 842,
+  "tok_out": 111,
+  "model_version": "gemini-2.5-flash-lite"
+ },
+ "ts": "2026-08-07T13:02:02+00:00"
+}

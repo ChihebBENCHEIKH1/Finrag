@@ -1,0 +1,21 @@
+{
+ "key": "f67297a257c2a416bef15c683a1f38f68ee44130ae045fb0e895f4b013927eb3",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "a0f67443f737f5468fa8845d9525455e57c154f01cb557f4567be7198b485d34",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the income tax benefit associated with share-based compensation for Apple in the fiscal year ending September 27, 2025?\n\nGOLD_ANSWER:\n$ (3,602)\n\nGOLD_EVIDENCE:\n$ (3,602)\n\nCANDIDATE_ANSWER:\nThe income tax benefit related to share-based compensation expense for Apple in the fiscal year ending September 27, 2025, was $ (3,602).\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"The income tax benefit related to share-based compensation expense for Apple in the fiscal year ending September 27, 2025, was $ (3,602).\",\n  \"reason\": \"The candidate answer directly states the income tax benefit associated with share-based compensation for the specified fiscal year and matches the GOLD_ANSWER exactly.\"\n}",
+ "usage": {
+  "tok_in": 388,
+  "tok_out": 89,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:02+00:00"
+}

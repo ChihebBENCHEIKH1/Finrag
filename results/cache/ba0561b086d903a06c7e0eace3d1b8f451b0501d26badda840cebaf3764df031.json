@@ -1,0 +1,21 @@
+{
+ "key": "ba0561b086d903a06c7e0eace3d1b8f451b0501d26badda840cebaf3764df031",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "a4ff754cf1f66ea55bdde6302125eb2cf380051cd034218149a72c9ee95b313b",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was the total amount of dividends and dividend equivalents declared by Apple for the fiscal year ending September 27, 2025?\n\nGOLD_ANSWER:\n$ (15,413)\n\nGOLD_EVIDENCE:\n(15,413)\n\nCANDIDATE_ANSWER:\nFor the year ended September 27, 2025, Apple declared dividends and dividend equivalents of $15.4 billion. The quarterly cash dividend was $0.26 per share as of September 27, 2025.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"For the year ended September 27, 2025, Apple declared dividends and dividend equivalents of $15.4 billion.\",\n  \"reason\": \"The candidate answer provides the correct amount of dividends and dividend equivalents for the specified fiscal year. While the gold answer is in millions and negative, the candidate's '15.4 billion' is equivalent to 15,400 million, which is within the acceptable precision for 15,413 million. The negative sign in the gold answer typically indicates an outflow of cash, which is implied by 'declared dividends'.\"\n}",
+ "usage": {
+  "tok_in": 404,
+  "tok_out": 140,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:01:58+00:00"
+}

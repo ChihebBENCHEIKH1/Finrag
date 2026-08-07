@@ -1,5 +1,5 @@
 {
- "count": 1,
+ "count": 2,
  "budget": 3,
  "entries": [
   {
@@ -8,6 +8,13 @@
    "git_sha": "b4c9409-dirty",
    "split": "test",
    "purpose": "M1 trivial-baseline scoring (peek 1 of 3)"
+  },
+  {
+   "n": 2,
+   "ts": "2026-08-07T13:01:36+00:00",
+   "git_sha": "a051405-dirty",
+   "split": "test",
+   "purpose": "M3 headline: RAG + guardrails after the G3 false-block fixes (peek 2 of 3)"
   }
  ]
 }

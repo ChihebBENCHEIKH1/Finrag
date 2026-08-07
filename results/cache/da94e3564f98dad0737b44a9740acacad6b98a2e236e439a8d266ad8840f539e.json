@@ -1,0 +1,20 @@
+{
+ "key": "da94e3564f98dad0737b44a9740acacad6b98a2e236e439a8d266ad8840f539e",
+ "model": "gemini-2.5-flash-lite",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "seed": 17
+ },
+ "prompt_sha256": "f02210419ed96a44fa78d30ffeb1696552ec865cdc4f17954fabeb2b735ee94e",
+ "prompt": "You answer questions about SEC 10-K filings using ONLY the excerpts provided.\n\nRules:\n1. Use only the excerpts below. If they do not contain the answer, abstain.\n2. Quote every figure EXACTLY as it appears in an excerpt. Never compute,\n   derive, convert or round a figure — no year-over-year deltas, no ratios,\n   no per-share arithmetic. If a question asks for a derived number and the\n   excerpts do not state it directly, abstain.\n3. Cite the chunk_id of every excerpt you used.\n4. Answer in at most two sentences.\n\nReturn ONLY a JSON object with exactly these keys:\n  \"answer\":     string — your answer, or the exact abstention string below\n  \"citations\":  array of chunk_id strings you used (empty if abstaining)\n  \"abstain\":    boolean\n  \"confidence\": number between 0 and 1\n\nThe exact abstention string is:\nI cannot answer this from the filings in this corpus.\n\nExcerpts:\n[ADBE-0347]\nBasic  net  income  per  share  is  computed  using  the  weighted  average  number  of  common  shares  outstanding  for  the  period, excluding unvested stock-based awards and purchase rights. Diluted net income per share is based upon the weighted average common shares outstanding for the period plus dilutive potential common shares, including unvested restricted stock units, stock purchase rights and performance share awards using the treasury stock method. Performance share awards are included based on the number of shares that would be issued as if the end of the reporting period was the end of the performance period and the result was dilutive.\n\nThe following table sets forth the computation of basic and diluted net income per share for fiscal 2025, 2024 and 2023:\n\n[MSFT-0226]\nBasic  earnings  per  share  ('EPS')  is  computed  based  on  the  weighted  average  number  of  shares  of  common  stock outstanding during the period. Diluted EPS is computed based on the weighted average number of shares of common stock plus the effect of dilutive potential common shares outstanding during the period using the treasury stock method. Dilutive potential common shares include outstanding stock options and stock awards.\n\nThe components of basic and diluted EPS were as follows:\n\n[NVDA-0229]\nBasic net income per share is computed using the weighted average number of common shares outstanding during the period. Diluted net income per share is computed using the weighted average number of common and potentially dilutive shares outstanding during the period, using the treasury stock method. Any anti-dilutive effect of equity awards outstanding is not included in the computation of diluted net income per share.\n\n[COST-0166]\nThe computation of basic net income per share uses the weighted average number of shares that were outstanding during the period. The computation of diluted net income per share uses the weighted average number of shares in the basic net income per share calculation plus the number of common shares that would be issued assuming vesting of all potentially dilutive common shares outstanding using the treasury stock method for shares subject to RSUs.\n\n[NVDA-0260]\n(1)    Net income divided by basic weighted average shares.\n\n(2)    Net income divided by diluted weighted average shares.\n\nQuestion: For Apple's fiscal year ending in 2025, what was the total number of weighted-average diluted shares?\n",
+ "response_text": "{\n  \"answer\": \"I cannot answer this from the filings in this corpus.\",\n  \"citations\": [],\n  \"abstain\": true,\n  \"confidence\": 1.0\n}",
+ "usage": {
+  "tok_in": 775,
+  "tok_out": 43,
+  "model_version": "gemini-2.5-flash-lite"
+ },
+ "ts": "2026-08-07T13:01:58+00:00"
+}
