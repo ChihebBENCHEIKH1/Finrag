@@ -1,0 +1,21 @@
+{
+ "key": "8cbed2dcb88347200a860ece0c0d579a2a65a906d1c4b5b2cd5af4f49409bf8a",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "8f3871b05014cb06539eed98c7bcbfb3ac24a1f92f69f7951d18fd21b312a5aa",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2026-06-30, what factors, besides the availability, reliability, and cost of electrical power, could restrict Microsoft's ability to expand its datacenter capacity?\n\nGOLD_ANSWER:\nLand availability, zoning restrictions, environmental reviews, permitting requirements, and other regulatory approvals.\n\nGOLD_EVIDENCE:\nOur infrastructure capacity depends on the availability of permitted and buildable land, predictable and affordable energy, networking supplies, and servers, including graphics processing units and other components.\n---\nOur  ability  to  develop  additional  capacity  is  also  subject  to  land  availability,  zoning  restrictions,  environmental  reviews, permitting  requirements,  and  other  regulatory  approvals.\n\nCANDIDATE_ANSWER:\nMicrosoft's ability to expand datacenter capacity could be restricted by the availability of permitted and buildable land, networking supplies, servers (including graphics processing units and other components), and skilled technical, engineering, construction, and operational personnel. Additionally, labor shortages, competition for talent, wage inflation, labor disputes, immigration restrictions, or shortages of specialized contractors could increase costs and extend project timelines. Supply chain issues, including shortages of semiconductors, networking equipment, power systems, and cooling equipment, also pose a risk.\n",
+ "response_text": "{\n  \"correct\": false,\n  \"quote\": \"\",\n  \"reason\": \"The candidate answer includes 'networking supplies, servers (including graphics processing units and other components), and skilled technical, engineering, construction, and operational personnel' as factors, which are not present in the gold answer. While it does mention 'availability of permitted and buildable land', it also includes other factors not listed in the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 553,
+  "tok_out": 89,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:03:22+00:00"
+}

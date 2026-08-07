@@ -1,0 +1,21 @@
+{
+ "key": "06ab80ceb294a3c3ba60e8943363c30b82993ab450a706278786c0276979fe58",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "1aaf9f697267db23fd856e6dc2df77f4218cd0ef47935628b7cbe7dfb3aee149",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat is the purpose of Adobe's AI agents and agentic solutions within their Acrobat offerings, and how do they contribute to expanding the user base for the fiscal year ended 2025-11-28?\n\nGOLD_ANSWER:\nThey streamline workflows, drive efficiency, unlock productivity, and accelerate time to value, which expands the user base by reducing the need for traditional onboarding and training to unlock the value of AI solutions.\n\nGOLD_EVIDENCE:\nOur agents and agentic solutions in our Acrobat offerings streamline workflows, drive efficiency, unlock productivity and accelerate time to value.\n---\nOur agents and agentic solutions are expanding our user base across our customer groups by reducing the need for traditional onboarding and training to unlock the value of AI solutions.\n\nCANDIDATE_ANSWER:\nAdobe's AI agents and agentic solutions in their Acrobat offerings streamline workflows, drive efficiency, unlock productivity, and accelerate time to value. These solutions are expanding the user base by reducing the need for traditional onboarding and training to unlock the value of AI solutions.\n",
+ "response_text": "{\n \"correct\": true,\n \"quote\": \"Adobe's AI agents and agentic solutions in their Acrobat offerings streamline workflows, drive efficiency, unlock productivity, and accelerate time to value. These solutions are expanding the user base by reducing the need for traditional onboarding and training to unlock the value of AI solutions.\",\n \"reason\": \"The candidate answer accurately and completely states the purpose and contribution of Adobe's AI agents and agentic solutions as described in the GOLD_ANSWER and GOLD_EVIDENCE. It covers all aspects of the question.\"\n}",
+ "usage": {
+  "tok_in": 499,
+  "tok_out": 113,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:22+00:00"
+}

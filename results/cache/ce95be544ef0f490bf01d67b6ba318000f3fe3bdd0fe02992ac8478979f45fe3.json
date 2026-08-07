@@ -1,0 +1,21 @@
+{
+ "key": "ce95be544ef0f490bf01d67b6ba318000f3fe3bdd0fe02992ac8478979f45fe3",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "2da244c14fdbdca2f42415f0996883ad1ef75655adba00f954f90d5486f76e9e",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat was COST's net cash provided by operating activities for the fiscal year ending in 2025?\n\nGOLD_ANSWER:\n$ 13,335\n\nGOLD_EVIDENCE:\n$ 13,335\n\nCANDIDATE_ANSWER:\nFor the fiscal year ending in 2025, COST's net cash provided by operating activities was $ 13,335.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"For the fiscal year ending in 2025, COST's net cash provided by operating activities was $ 13,335.\",\n  \"reason\": \"The candidate answer directly states the net cash provided by operating activities for the fiscal year ending in 2025 as $13,335, which matches the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 374,
+  "tok_out": 93,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:59+00:00"
+}

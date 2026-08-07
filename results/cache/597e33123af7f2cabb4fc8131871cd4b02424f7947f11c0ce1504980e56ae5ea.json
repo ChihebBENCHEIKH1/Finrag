@@ -1,0 +1,21 @@
+{
+ "key": "597e33123af7f2cabb4fc8131871cd4b02424f7947f11c0ce1504980e56ae5ea",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "30b5ab43eb2420c5666f1286ac7e556ac4550917d65a51dce34308252997415a",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2026-06-30, what type of sales activities does Microsoft use to serve large multinational enterprises and public sector organizations?\n\nGOLD_ANSWER:\nDirect sales activities\n\nGOLD_EVIDENCE:\nDirect sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses.\n\nCANDIDATE_ANSWER:\nMicrosoft utilizes direct sales activities to serve customers ranging from large multinational enterprises and public sector organizations. These direct sales activities are complemented by indirect sales activities that reach customers through a network of partners. [MSFT-0034]\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"Microsoft utilizes direct sales activities to serve customers ranging from large multinational enterprises and public sector organizations.\",\n  \"reason\": \"The candidate answer explicitly states 'direct sales activities' as the type of sales activities used to serve large multinational enterprises and public sector organizations, which directly matches the gold answer and is supported by the gold evidence.\"\n}",
+ "usage": {
+  "tok_in": 410,
+  "tok_out": 81,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:03:07+00:00"
+}

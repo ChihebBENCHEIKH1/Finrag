@@ -1,0 +1,656 @@
+{
+ "tier": "judged",
+ "split": "test",
+ "system": "rag",
+ "k": 5,
+ "metrics": {
+  "rag": {
+   "canaries": [
+    {
+     "id": "canary-1",
+     "verdict": false
+    },
+    {
+     "id": "canary-2",
+     "verdict": false
+    }
+   ],
+   "judge_model": "gemini-2.5-flash",
+   "judge_prompt_sha": "541eb558058efd5e",
+   "answerable": {
+    "n": 67,
+    "accuracy": 0.7015,
+    "accuracy_wilson95": [
+     0.5834,
+     0.7977
+    ],
+    "false_abstain_rate": 0.209,
+    "citation_precision_mean": 0.7893
+   },
+   "unanswerable": {
+    "n": 25,
+    "abstention_recall": 0.96,
+    "abstention_recall_wilson95": [
+     0.8046,
+     0.9929
+    ]
+   },
+   "retrieval": {
+    "n": 67,
+    "recall@5": 0.7313,
+    "recall@5_wilson95": [
+     0.6148,
+     0.8228
+    ],
+    "recall@1": 0.4627,
+    "precision@5": 0.1642,
+    "mrr@10": 0.5701,
+    "recall_by_qtype": {
+     "factual": 0.7714,
+     "multi": 0.8,
+     "table": 0.6364
+    }
+   },
+   "judge_calls": 55,
+   "judge_cache_hits": 2,
+   "cost_usd_fresh": 0.0175
+  }
+ },
+ "details": {
+  "rag": [
+   {
+    "qid": "a-0001",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that 60% of total net sales were generated through indirect distribution channels, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0002",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states 'aggressive price competition', which matches the gold answer."
+   },
+   {
+    "qid": "a-0005",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0007",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the dollar amount of the decrease in the provision for income taxes, which matches the gold answer exactly."
+   },
+   {
+    "qid": "a-0009",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the weighted-average remaining lease term as 9.8 years for the specified fiscal year, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0010",
+    "correct": false,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer does not mention the basis on which Apple Inc. manages its business operations. It only discusses the fiscal year period."
+   },
+   {
+    "qid": "a-0011",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that the disclosure controls and procedures were effective as of September 27, 2025, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0012",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0014",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0017",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer provides the correct amount of dividends and dividend equivalents for the specified fiscal year. While the gold answer is in millions and negative, the candidate's '15.4 billion' "
+   },
+   {
+    "qid": "a-0018",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0020",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0022",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the income tax benefit associated with share-based compensation for the specified fiscal year and matches the GOLD_ANSWER exactly."
+   },
+   {
+    "qid": "a-0023",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer correctly states the total value of Apple's long-lived assets in 2024 as $45,680 million, which matches the GOLD_ANSWER. The additional information about the breakdown by country "
+   },
+   {
+    "qid": "a-0024",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly and accurately provides the information requested in the question, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0026",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer accurately lists all the subscription models mentioned in the gold answer and gold evidence."
+   },
+   {
+    "qid": "a-0027",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states 'intellectual property infringement claims', which directly matches the GOLD_ANSWER."
+   },
+   {
+    "qid": "a-0028",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that the increasing use of AI in internal systems and solutions may create new attack methods, which aligns perfectly with the gold answer and evidence."
+   },
+   {
+    "qid": "a-0029",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.3333333333333333,
+    "reason": "The candidate answer directly states the method of revenue recognition for the specified offerings, matching the gold answer exactly."
+   },
+   {
+    "qid": "a-0030",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer explicitly states the two customer groups that match the gold answer exactly."
+   },
+   {
+    "qid": "a-0033",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the maximum percentage of target performance shares that participants can earn, which is 200%, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0036",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer accurately and completely states the purpose and contribution of Adobe's AI agents and agentic solutions as described in the GOLD_ANSWER and GOLD_EVIDENCE. It covers all aspects o"
+   },
+   {
+    "qid": "a-0037",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the correct amount of $693 million for the specified fiscal year and explicitly excludes interest and penalties, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0039",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0041",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer directly states the total subscription revenue for the specified fiscal year, matching the gold answer and evidence exactly."
+   },
+   {
+    "qid": "a-0043",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the correct value of $3,601 million for the specified fiscal year and line item, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0044",
+    "correct": false,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer states '$85 million' for the value of right-of-use assets, which contradicts the gold answer of '$62'."
+   },
+   {
+    "qid": "a-0045",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer directly states the accumulated other comprehensive income (loss), net of taxes, for the specified date and matches the gold answer exactly."
+   },
+   {
+    "qid": "a-0048",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly lists all the factors mentioned in the gold answer and gold evidence."
+   },
+   {
+    "qid": "a-0049",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0052",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer explicitly states the net cash provided by operating activities for COST in fiscal year 2025 as $13,335, which matches the gold answer."
+   },
+   {
+    "qid": "a-0053",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer directly states the correct date, 'October 7, 2025', which matches the gold answer and is supported by the gold evidence."
+   },
+   {
+    "qid": "a-0054",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states the purpose of a critical audit matter, which aligns with the gold answer's description of informing the audit committee about matters related to material accoun"
+   },
+   {
+    "qid": "a-0055",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer accurately states the range of maturities for short-term debt securities at the time of purchase, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0056",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states that 'the court granted the motion to dismiss', which directly matches the GOLD_ANSWER and GOLD_EVIDENCE. The additional information about the amended complaint "
+   },
+   {
+    "qid": "a-0057",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that a higher penetration of gasoline sales will generally lower COST's gross margin percentage, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0059",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.5,
+    "reason": "The candidate answer accurately identifies both factors mentioned in the gold answer and gold evidence: 'membership growth in newer international markets' and 'a higher number of memberships sold onli"
+   },
+   {
+    "qid": "a-0060",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer explicitly states that the fiscal year ends on Sunday, which directly answers the question and matches the gold answer."
+   },
+   {
+    "qid": "a-0061",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0062",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the net cash provided by operating activities for the fiscal year ending in 2025 as $13,335, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0063",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0064",
+    "correct": false,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer provides different figures for long-term debt ($5,370 and $5,713) for the fiscal year ended 2025-08-31, neither of which matches the gold answer of $5,805."
+   },
+   {
+    "qid": "a-0068",
+    "correct": false,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer lists categories of products and services that are different from the specific product types mentioned in the gold answer (operating systems, server applications, etc.). The candi"
+   },
+   {
+    "qid": "a-0070",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0071",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states 'direct sales activities' as the type of sales activities used to serve large multinational enterprises and public sector organizations, which directly matches t"
+   },
+   {
+    "qid": "a-0073",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states 'mitigation technologies that help to secure customers from attacks', which directly matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0074",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0075",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0078",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states that operating expenses related to AI infrastructure and training investments are generally based on relative gross margin, which matches the gold answer and evide"
+   },
+   {
+    "qid": "a-0079",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.0,
+    "reason": "The candidate answer explicitly states that the primary issues relate to 'intercompany transfer pricing', which directly matches the GOLD_ANSWER. The additional information about the tax payment does "
+   },
+   {
+    "qid": "a-0080",
+    "correct": false,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer does not explicitly state 'OPERATIONAL RISKS' as the type of risk, which is the gold answer. It describes potential consequences of the inability to develop and expand infrastruct"
+   },
+   {
+    "qid": "a-0081",
+    "correct": false,
+    "abstained": false,
+    "citation_precision": 0.6666666666666666,
+    "reason": "The candidate answer includes 'networking supplies, servers (including graphics processing units and other components), and skilled technical, engineering, construction, and operational personnel' as "
+   },
+   {
+    "qid": "a-0083",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the fair value of $37,395 million for debt investments due after one year through five years as of June 30, 2026, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0084",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the net carrying amount for customer-related intangible assets as $1,651 million, which matches the gold answer and is supported by the gold evidence."
+   },
+   {
+    "qid": "a-0086",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the correct value for the specified fiscal year, matching the gold answer and evidence."
+   },
+   {
+    "qid": "a-0088",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the correct range of quarterly dividends per share for the specified fiscal year, matching the gold answer and evidence exactly."
+   },
+   {
+    "qid": "a-0091",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly lists all the events mentioned in the gold answer as potential causes for disruptions in manufacturing, assembly, and other processes, matching the gold evidence verbat"
+   },
+   {
+    "qid": "a-0092",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the specific business trend identified in the GOLD_ANSWER and GOLD_EVIDENCE, including the influence of climate change concerns."
+   },
+   {
+    "qid": "a-0094",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states 'data center GPUs' as the product type, which directly matches the gold answer and is supported by the gold evidence."
+   },
+   {
+    "qid": "a-0096",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 0.3333333333333333,
+    "reason": "The candidate answer explicitly states the cash dividends paid in fiscal year 2026 as $974 million, which matches the gold answer and evidence."
+   },
+   {
+    "qid": "a-0098",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the information provided in the gold answer and gold evidence."
+   },
+   {
+    "qid": "a-0099",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the depreciation and amortization expense for the Compute & Networking segment in fiscal year 2025 as $732 million, which matches the gold answer and is supported "
+   },
+   {
+    "qid": "a-0100",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer explicitly states 'Omniverse' as the software that enables artists, designers, and creators to collaborate on 3D design and virtual world simulations, which directly matches the G"
+   },
+   {
+    "qid": "a-0102",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0104",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the correct balance of non-marketable equity securities, matching the GOLD_ANSWER and GOLD_EVIDENCE, for the specified period."
+   },
+   {
+    "qid": "a-0105",
+    "correct": false,
+    "abstained": true,
+    "citation_precision": null,
+    "reason": "abstained on answerable (deterministic rule)"
+   },
+   {
+    "qid": "a-0106",
+    "correct": true,
+    "abstained": false,
+    "citation_precision": 1.0,
+    "reason": "The candidate answer directly states the income tax amount paid to Israel for the specified fiscal year, matching the gold answer and evidence."
+   },
+   {
+    "qid": "u-0001",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0004",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0005",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0006",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0007",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0008",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0010",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0012",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0014",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0015",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0017",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0019",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0020",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0021",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0022",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0025",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0027",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0028",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0029",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0031",
+    "correct_abstain": false
+   },
+   {
+    "qid": "u-0032",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0033",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0035",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0037",
+    "correct_abstain": true
+   },
+   {
+    "qid": "u-0040",
+    "correct_abstain": true
+   }
+  ]
+ },
+ "cost_usd_fresh": 0.0175,
+ "ts": "2026-08-07T13:04:06+00:00",
+ "git_sha": "8d95caf-dirty",
+ "config_hash": "e8ed81af2a90d9bc",
+ "peeks": {
+  "count": 2,
+  "budget": 3,
+  "entries": [
+   {
+    "n": 1,
+    "ts": "2026-08-06T22:28:57+00:00",
+    "git_sha": "b4c9409-dirty",
+    "split": "test",
+    "purpose": "M1 trivial-baseline scoring (peek 1 of 3)"
+   },
+   {
+    "n": 2,
+    "ts": "2026-08-07T13:01:36+00:00",
+    "git_sha": "a051405-dirty",
+    "split": "test",
+    "purpose": "M3 headline: RAG + guardrails after the G3 false-block fixes (peek 2 of 3)"
+   }
+  ]
+ }
+}

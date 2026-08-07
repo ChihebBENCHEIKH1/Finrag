@@ -1,0 +1,21 @@
+{
+ "key": "96f229e1a2c872ba872262df4a22b46dc25227b81d5b4d6200249d93ccb58bae",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "e09695ccb38cc07cb53fcf266615542297a7b1131735e92a50846f785270fb8c",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-08-31, what specific internal and external factors influence COST's ability to manage its labor and benefit expenses?\n\nGOLD_ANSWER:\nregulatory changes, prevailing wage rates, union relations and healthcare and other insurance costs\n\nGOLD_EVIDENCE:\nOur ability to control labor and benefit  costs  is  subject  to  numerous  internal  and  external  factors,  including  regulatory  changes,  prevailing  wage  rates, union relations and healthcare and other insurance costs.\n\nCANDIDATE_ANSWER:\nThe internal and external factors that influence Costco's ability to control labor and benefit costs include regulatory changes, prevailing wage rates, union relations, and healthcare and other insurance costs. These factors are subject to numerous internal and external influences.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"regulatory changes, prevailing wage rates, union relations, and healthcare and other insurance costs\",\n  \"reason\": \"The candidate answer explicitly lists all the factors mentioned in the gold answer and gold evidence.\"\n}",
+ "usage": {
+  "tok_in": 452,
+  "tok_out": 56,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:36+00:00"
+}

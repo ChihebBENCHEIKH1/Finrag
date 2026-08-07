@@ -1,0 +1,21 @@
+{
+ "key": "ee4dad2adb98feb30aa8520b2569b7c30108effed92d47c3b84d82215b3b10dd",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "b2e320d8c090d4ebb8291fb7b3e4e454675d5dd0e1088e326ce4c880a52044d2",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ending August 31, 2025, what is the specific day of the week that COST's fiscal year concludes?\n\nGOLD_ANSWER:\nSunday\n\nGOLD_EVIDENCE:\nOur fiscal year ends on the Sunday closest to August 31.\n---\nReferences to 2025 and 2024 relate to the 52-week fiscal years ended August 31, 2025, and September 1, 2024.\n\nCANDIDATE_ANSWER:\nThe Company's fiscal year ends on the Sunday closest to August 31. For the fiscal year ended August 31, 2025, the fiscal year concluded on that Sunday.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"The Company's fiscal year ends on the Sunday closest to August 31. For the fiscal year ended August 31, 2025, the fiscal year concluded on that Sunday.\",\n  \"reason\": \"The candidate answer explicitly states that the fiscal year ends on Sunday, which directly answers the question and matches the gold answer.\"\n}",
+ "usage": {
+  "tok_in": 444,
+  "tok_out": 87,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:55+00:00"
+}

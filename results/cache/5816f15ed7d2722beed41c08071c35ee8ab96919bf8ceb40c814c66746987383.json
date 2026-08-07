@@ -1,0 +1,21 @@
+{
+ "key": "5816f15ed7d2722beed41c08071c35ee8ab96919bf8ceb40c814c66746987383",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "a76920f7d54a34edd2c5e6f207d31402a1c44c2e59bce3993df9cd2cbec76d87",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor the fiscal year ended 2025-11-28, what are the two primary customer groups that ADBE targets with its product innovation and go-to-market strategy?\n\nGOLD_ANSWER:\nBusiness Professionals & Consumers and Creative & Marketing Professionals\n\nGOLD_EVIDENCE:\nSpanning  both  our  Digital  Media  and  Digital  Experience  segments,  we  drove  continued  business  success  through  audiencespecific product innovation and go-to-market strategy focused on the following two customer groups:\n\n- Business  Professionals  &amp;  Consumers  desire  web  and  mobile  apps  with  easy-to-use AI  capabilities,  and  are  increasingly benefiting from using Adobe Acrobat and Adobe Express. Revenue associated with the Business Professionals &amp; Consumers customer group consists of Adobe Acrobat offerings and Adobe Express, all of which are part of Digital Media.\n- Creative  &amp;  Marketing  Professionals  require  agile  and  comprehensive  solutions  to  create  high  volumes  of  compelling content,  infused  with  commercially  safe  AI  capabilities;  and  are  benefiting  from  investments  in  powerful,  integrated workflows  through  offerings  such  as  Adobe  Firefly  and  Adobe  GenStudio.  Revenue  associated  with  the  Creative  &amp; Marketing Professionals customer group consists of Digital Experience offerings as well as Creative Cloud flagship apps such as Photoshop, Lightroom and Illustrator within Digital Media.\n\nCANDIDATE_ANSWER:\nThe two primary customer groups that ADBE targets with its product innovation and go-to-market strategy are Business Professionals & Consumers and Creative & Marketing Professionals. These groups are focused on specific product needs and benefit from tailored solutions.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"Business Professionals & Consumers and Creative & Marketing Professionals\",\n  \"reason\": \"The candidate answer explicitly states the two customer groups that match the gold answer exactly.\"\n}",
+ "usage": {
+  "tok_in": 669,
+  "tok_out": 48,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:17+00:00"
+}

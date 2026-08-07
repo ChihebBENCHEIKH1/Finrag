@@ -1,0 +1,21 @@
+{
+ "key": "003e01b5f94fc172164c5f9f1cbf4e4f96518591706de616a7023f82215afe0a",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "c404defd9de5381e370fa6467b3f4a470d359d80664bfad16c17124f1065adc0",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor COST's fiscal year ended 2025-08-31, what factors negatively affect the company's global membership renewal rate?\n\nGOLD_ANSWER:\nmembership growth in newer international markets and a higher penetration of memberships sold online, including through digital membership promotions\n\nGOLD_EVIDENCE:\nOur worldwide renewal rate is adversely impacted by membership growth in newer international markets and a higher penetration of memberships sold online, including through digital membership promotions, which renew at a slightly lower rate on average.\n---\nOur worldwide renewal rate is adversely impacted by membership growth in newer international markets and a higher penetration of memberships sold online, including through digital membership promotions, which renew at a slightly lower rate on average.\n\nCANDIDATE_ANSWER:\nThe global membership renewal rate is negatively impacted by a higher number of memberships sold online, including through digital promotions, and by membership growth in newer international markets. Memberships sold online renew at a slightly lower rate on average.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"The global membership renewal rate is negatively impacted by a higher number of memberships sold online, including through digital promotions, and by membership growth in newer international markets. Memberships sold online renew at a slightly lower rate on average.\",\n  \"reason\": \"The candidate answer accurately identifies both factors mentioned in the gold answer and gold evidence: 'membership growth in newer international markets' and 'a higher number of memberships sold online, including through digital promotions'.\"\n}",
+ "usage": {
+  "tok_in": 481,
+  "tok_out": 105,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:53+00:00"
+}

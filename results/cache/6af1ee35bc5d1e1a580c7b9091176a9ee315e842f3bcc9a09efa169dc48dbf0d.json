@@ -1,0 +1,21 @@
+{
+ "key": "6af1ee35bc5d1e1a580c7b9091176a9ee315e842f3bcc9a09efa169dc48dbf0d",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "442bc618d7da5a99dbe88ab0c580b914e88012c7c958b15b16851c69190172fe",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nFor Costco Wholesale Corporation's fiscal year ended 2025-08-31, what is the purpose of communicating a critical audit matter?\n\nGOLD_ANSWER:\nto inform the audit committee about matters arising from the current period audit of the consolidated financial statements that relate to material accounts or disclosures and involved especially challenging, subjective, or complex judgments\n\nGOLD_EVIDENCE:\nThe critical audit matter communicated below is a matter arising from the current period audit of the consolidated financial statements  that  was  communicated  or  required  to  be  communicated  to  the  audit  committee  and  that:  (1)  relates  to accounts  or  disclosures  that  are  material  to  the  consolidated  financial  statements  and  (2)  involved  our  especially challenging, subjective, or complex judgments.\n\nCANDIDATE_ANSWER:\nThe communication of a critical audit matter does not alter the auditor's opinion on the consolidated financial statements as a whole. It is a matter arising from the current period audit that relates to material accounts or disclosures and involved especially challenging, subjective, or complex judgments. [COST-0117]\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"It is a matter arising from the current period audit that relates to material accounts or disclosures and involved especially challenging, subjective, or complex judgments.\",\n  \"reason\": \"The candidate answer explicitly states the purpose of a critical audit matter, which aligns with the gold answer's description of informing the audit committee about matters related to material accounts or disclosures involving challenging, subjective, or complex judgments.\"\n}",
+ "usage": {
+  "tok_in": 534,
+  "tok_out": 94,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:02:44+00:00"
+}

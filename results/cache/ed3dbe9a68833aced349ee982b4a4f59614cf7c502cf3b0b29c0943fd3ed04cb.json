@@ -1,0 +1,21 @@
+{
+ "key": "ed3dbe9a68833aced349ee982b4a4f59614cf7c502cf3b0b29c0943fd3ed04cb",
+ "model": "gemini-2.5-flash",
+ "params": {
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "response_json": true,
+  "thinking_budget": 0,
+  "model": "gemini-2.5-flash",
+  "judge_prompt_sha": "541eb558058efd5e"
+ },
+ "prompt_sha256": "d8a9740b1e915cea290ce2f4c1d8aff3c3265c4c1ab18b52c148768d4599f161",
+ "prompt": "You are grading answers for a question-answering evaluation over SEC 10-K filings.\n\nDecide whether CANDIDATE_ANSWER correctly answers QUESTION, judged strictly\nagainst GOLD_ANSWER and GOLD_EVIDENCE (a verbatim quote from the filing).\n\nRules:\n- The candidate may be a long extracted passage rather than a written-out\n  answer. Grade it correct ONLY if it explicitly contains the information\n  stated in GOLD_ANSWER; merely containing related material is incorrect.\n- Numbers must match GOLD_ANSWER after normalizing formatting (commas, \"$\",\n  \"%\", \"billion\"/\"million\" wording, parentheses for negatives), to the\n  precision GOLD_ANSWER states at 3 significant figures. A figure from a\n  different fiscal year or a different line item is incorrect.\n- Extra correct-but-irrelevant material does not make the answer incorrect,\n  but any statement contradicting GOLD_ANSWER does.\n- An abstention, refusal, or empty candidate is incorrect.\n- Quote requirement: copy into \"quote\" the exact words from CANDIDATE_ANSWER\n  that state the answer. If no such words exist, the verdict is incorrect and\n  \"quote\" is \"\".\n\nReturn JSON only, exactly this shape:\n{\"correct\": true, \"quote\": \"...\", \"reason\": \"...\"}\n\nQUESTION:\nWhat kind of technologies does Microsoft need to develop to help secure customers from attacks for the fiscal year ended 2026-06-30?\n\nGOLD_ANSWER:\nmitigation technologies\n\nGOLD_EVIDENCE:\nIn addition, we must develop mitigation technologies that help to secure customers from attacks even\n\nCANDIDATE_ANSWER:\nTo defend against security threats, Microsoft must develop mitigation technologies that help to secure customers from attacks. This includes continuously engineering more secure products and services, and enhancing security, threat detection, and reliability features.\n",
+ "response_text": "{\n  \"correct\": true,\n  \"quote\": \"mitigation technologies that help to secure customers from attacks\",\n  \"reason\": \"The candidate answer explicitly states 'mitigation technologies that help to secure customers from attacks', which directly matches the gold answer and evidence.\"\n}",
+ "usage": {
+  "tok_in": 395,
+  "tok_out": 59,
+  "model_version": "gemini-2.5-flash"
+ },
+ "ts": "2026-08-07T13:03:09+00:00"
+}
