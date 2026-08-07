@@ -15,12 +15,17 @@ import json
 import subprocess
 import time
 from datetime import datetime, timezone
+import os
 from pathlib import Path
 
 import requests
 
-PROJECT = "YOUR_GCP_PROJECT"
-LOCATION = "global"
+# Set FINRAG_GCP_PROJECT to your own Vertex project. Only the judged tier and
+# eval-set generation call Vertex at all; the deterministic tier, the guardrail
+# suite and `make repro` run from the committed cache with no project and no
+# network, so the repo is fully reproducible without any GCP account.
+PROJECT = os.environ.get("FINRAG_GCP_PROJECT", "")
+LOCATION = os.environ.get("FINRAG_GCP_LOCATION", "global")
 ENDPOINT = (
     "https://aiplatform.googleapis.com/v1/projects/{project}"
     "/locations/{location}/publishers/google/models/{model}:generateContent"
@@ -106,6 +111,11 @@ class VertexClient:
         }
         if response_json:
             body["generationConfig"]["responseMimeType"] = "application/json"
+        if not PROJECT:
+            raise SystemExit(
+                "FINRAG_GCP_PROJECT is unset. Only the judged tier needs it; the "
+                "deterministic tier and `make repro` run from the committed cache."
+            )
         url = ENDPOINT.format(project=PROJECT, location=LOCATION, model=self.model)
 
         last_err = None
