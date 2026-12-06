@@ -6,6 +6,8 @@ figures — and the eval predates the system: a pre-registered protocol whose
 deterministic tier runs on dev for $0, whose judged tier runs on demand, and
 whose test set is touched at most three logged times (counter committed).
 
+[How I evaluated RAG retrieval on financial filings](https://www.chihebbencheikh.com/case-studies/finrag-retrieval-evaluation/)
+
 > Status: M0–M3 complete (corpus, eval protocol + audited eval set,
 > retrieval comparison, generation + `enforce.py`). The eval was committed
 > before the system it grades — that ordering is the point, and it is what
