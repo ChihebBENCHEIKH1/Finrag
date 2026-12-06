@@ -13,7 +13,7 @@ whose test set is touched at most three logged times (counter committed).
 > before the system it grades — that ordering is the point, and it is what
 > made the findings below findable.
 
-## Headline: three of five pre-registered targets missed
+## Held-out test results
 
 Test split, n=67 answerable / 25 unanswerable. Peek **2 of 3**, logged.
 
